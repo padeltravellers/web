@@ -107,8 +107,12 @@ function registrarTanda_(log) {
     log.pendientes || 0, log.cuota || '', log.aviso || log.error || '']);
 }
 
-/** Estado actual de una fila del CRM: el valor más a la derecha de Estado 1/2/3. */
+/** Estado actual de una fila del CRM. 2026-11-22 (Oriol): la columna W «Estado 2027» manda; si está vacía,
+ * el valor más a la derecha de Estado 1/2/3 (historial 2025-2026). */
+const CRM_COL_ESTADO_2027 = 23; // W
 function estadoActual_(fila) {
+  const w = String(fila[CRM_COL_ESTADO_2027 - 1] || '').trim();
+  if (w) return w;
   let e = '';
   CRM_COL_ESTADOS.forEach((c) => { const v = String(fila[c - 1] || '').trim(); if (v) e = v; });
   return e;
@@ -116,7 +120,7 @@ function estadoActual_(fila) {
 
 /** 2026-11-18 (Oriol): «No cumple» en CUALQUIERA de Estado 1/2/3 excluye (se aplica el más restrictivo). */
 function tieneNoCumple_(fila) {
-  return CRM_COL_ESTADOS.some((c) => String(fila[c - 1] || '').trim().toLowerCase() === 'no cumple');
+  return CRM_COL_ESTADOS.concat([CRM_COL_ESTADO_2027]).some((c) => String(fila[c - 1] || '').trim().toLowerCase() === 'no cumple');
 }
 
 function estadoExcluido_(estado) {
