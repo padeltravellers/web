@@ -31,8 +31,10 @@ function aliasCampanaOk_() {
   return GmailApp.getAliases().map((a) => String(a).toLowerCase()).indexOf(CAMPANA_FROM) >= 0;
 }
 
+// 2026-11-22 (Oriol): SIN adjunto. El PDF (3,7 MB) en un envío masivo aumenta el riesgo de spam/Promociones;
+// el email ya enlaza al programa en padeltravellers.com/folleto/. `pdf` se ignora si llega.
 function optsCampana_(html, pdf) {
-  return { from: CAMPANA_FROM, replyTo: CAMPANA_FROM, name: 'Padel Travellers', htmlBody: html, attachments: [pdf] };
+  return { from: CAMPANA_FROM, replyTo: CAMPANA_FROM, name: 'Padel Travellers', htmlBody: html };
 }
 const PRUEBA_PERMITIDOS = ['oriol@padeltravellers.com', 'padeltravellers@gmail.com', 'miriam.padeltravellers@gmail.com'];
 
@@ -149,7 +151,7 @@ function campanaPrueba_(p) {
   const nombre = String(p.nombre || 'Oriol');
   const v = CAMPANA_V[Number(p.v)] ? Number(p.v) : CAMPANA_VERSION;
   const html = htmlCampana_(nombre, para, registrarEnvio_(para, nombre + ' (prueba v' + v + ')'), v);
-  const pdf = DriveApp.getFileById(PDF_BALI_2027).getAs(MimeType.PDF).setName('Viaje Padel y Bali 2027.pdf');
+  const pdf = null; // sin adjunto (2026-11-22)
   GmailApp.sendEmail(para, '[PRUEBA] ' + CAMPANA_V[v].asunto, CAMPANA_V[v].texto, optsCampana_(html, pdf));
   return json_({ ok: true, enviado_a: para, desde: CAMPANA_FROM, version: v });
 }
@@ -204,7 +206,7 @@ function campanaEnvio_(p) {
       ? bajasSh.getRange(2, 2, bajasSh.getLastRow() - 1, 1).getValues().map((r) => String(r[0]).trim().toLowerCase())
       : []);
     const filas = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues() : [];
-    const pdf = DriveApp.getFileById(PDF_BALI_2027).getAs(MimeType.PDF).setName('Viaje Padel y Bali 2027.pdf');
+    const pdf = null; // sin adjunto (2026-11-22)
     const crm = crmEnvio_();
     const texto = 'Fechas Bali 2027: 8 salidas de junio a octubre, 14 días de pádel, cultura y aventura. Mira el viaje y reserva en https://padeltravellers.com/bali/';
     for (let i = 0; i < filas.length; i++) {
