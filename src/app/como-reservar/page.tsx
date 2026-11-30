@@ -102,14 +102,14 @@ export default function ReservarPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-pt-ink to-pt-ink/10" />
                   <div className="absolute top-4 left-4">
                     <span className={`px-3 py-1.5 rounded-full text-[10px] font-display uppercase tracking-[0.22em] ${d.status === "open" ? "bg-white/20 backdrop-blur text-white" : "bg-pt-clay text-white"}`}>
-                      {d.status === "open" ? "Disponible 2027" : "Próximamente"}
+                      {d.status === "open" ? "Disponible 2027" : d.status === "info" ? "Nuevo 2027" : "Próximamente"}
                     </span>
                   </div>
                   <div className="absolute left-5 right-5 bottom-5 text-white">
                     <h3 className="font-display font-medium text-5xl mb-2">{d.name}</h3>
                     <p className="text-white/90 text-sm mb-4">{d.shortPitch}</p>
                     <span className="inline-flex items-center gap-2 font-display font-semibold text-sm group-hover:gap-3 transition-all">
-                      {d.status === "open" ? "Reservar" : "Lista de espera"}
+                      {d.status === "open" ? "Reservar" : d.status === "info" ? "Ver el viaje" : "Lista de espera"}
                       <span aria-hidden>→</span>
                     </span>
                   </div>

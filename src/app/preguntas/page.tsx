@@ -52,7 +52,7 @@ const groups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "¿Organizáis viajes a otros destinos?",
-        a: "Sí. Estamos preparando un viaje a Filipinas (Moalboal, Siargao y Bohol) y rutas por otras zonas de Indonesia: Yogyakarta, Bromo, Lombok y Komodo. Puedes apuntarte a la lista de espera en su página.",
+        a: "Sí. En 2027 tenemos también el viaje Pádel e Indonesia: 16 días por Java, Lombok y Komodo, con salidas del 24 de julio al 8 de agosto y del 11 al 26 de septiembre. Tienes todo el itinerario en su página. Y estamos preparando un viaje a Filipinas (Moalboal, Siargao y Bohol), con lista de espera abierta.",
       },
     ],
   },

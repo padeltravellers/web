@@ -175,8 +175,8 @@ export default function Home() {
                   <Img src={d.hero} alt={d.heroAlt} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:1024px) 100vw, 50vw" />
                   <div className="absolute inset-0 bg-gradient-to-t from-pt-ink via-pt-ink/30 to-transparent" />
                   {d.status !== "open" && (
-                    <span className="absolute top-5 left-5 px-3 py-1.5 rounded-full bg-pt-clay/85 backdrop-blur text-white text-[11px] font-display uppercase tracking-[0.22em]">
-                      Próximamente
+                    <span className={`absolute top-5 left-5 px-3 py-1.5 rounded-full backdrop-blur text-white text-[11px] font-display uppercase tracking-[0.22em] ${d.status === "info" ? "bg-pt-green/85" : "bg-pt-clay/85"}`}>
+                      {d.status === "info" ? "Nuevo 2027" : "Próximamente"}
                     </span>
                   )}
                   <div className="absolute left-6 right-6 bottom-6 text-white">
@@ -192,7 +192,7 @@ export default function Home() {
                       )}
                     </div>
                     <div className="inline-flex items-center gap-2 font-display font-semibold text-base group-hover:gap-3 transition-all">
-                      {d.status === "open" ? "Ver destino" : "Lista de espera"}
+                      {d.status === "comingsoon" ? "Lista de espera" : "Ver destino"}
                       <span aria-hidden>→</span>
                     </div>
                   </div>

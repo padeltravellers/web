@@ -341,7 +341,7 @@ export default function BookingFlow() {
                       <Img src={d.hero} alt={d.name} fill sizes="(max-width:768px) 100vw, 33vw" className={`object-cover transition-transform duration-700 ${open ? "group-hover:scale-105" : "grayscale-[60%]"}`} />
                       <div className="absolute inset-0 bg-gradient-to-t from-pt-ink/90 via-pt-ink/25 to-transparent" />
                       <span className={`absolute top-4 left-4 px-3 py-1.5 rounded-full text-[10px] font-display uppercase tracking-[0.22em] ${open ? "bg-white text-pt-green" : "bg-white/20 backdrop-blur text-white"}`}>
-                        {open ? "Reserva abierta 2027" : "Próximamente"}
+                        {open ? "Reserva abierta 2027" : d.status === "info" ? "Nuevo 2027" : "Próximamente"}
                       </span>
                       <div className="absolute left-6 right-6 bottom-6 text-white">
                         <h3 className="font-display font-medium text-5xl leading-none">{d.name}</h3>
@@ -351,7 +351,7 @@ export default function BookingFlow() {
                             Reservar {d.name} <span aria-hidden>→</span>
                           </span>
                         ) : (
-                          <span className="inline-block mt-6 font-display font-semibold text-base text-white/80">Lista de espera en su página</span>
+                          <span className="inline-block mt-6 font-display font-semibold text-base text-white/80">{d.status === "info" ? "Reserva por WhatsApp, info en su página" : "Lista de espera en su página"}</span>
                         )}
                       </div>
                     </button>
