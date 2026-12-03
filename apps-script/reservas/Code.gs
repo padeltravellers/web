@@ -435,7 +435,7 @@ function bloquePago_(cfg, m) {
     : '';
   const pagoBanco = tieneBanco
     ? '<div style="border:1px solid ' + C_.linea + ';border-radius:14px;padding:16px 18px;margin:0 0 12px">' +
-      '<div style="font-size:15px;font-weight:bold;color:' + C_.verde + '">' + (cfg.revolut_revtag ? 'Opción 2 · ' : '') + 'Transferencia desde tu banco</div>' +
+      '<div style="font-size:15px;font-weight:bold;color:' + C_.verde + '">' + (cfg.revolut_revtag ? 'Opción 2 · ' : '') + 'Transferencia desde tu banco <span style="font-weight:normal;color:' + C_.arcilla + ';font-size:13px">(sujeta a comisiones de tu banco)</span></div>' +
       '<p style="margin:8px 0 10px;font-size:13px;line-height:1.55;color:' + C_.gris + '">Es una <b style="color:' + C_.tinta + '">transferencia internacional en euros</b> (SWIFT) a nuestra cuenta de Estados Unidos. En tu banco elige «transferencia internacional» o «al extranjero», moneda EUR, y copia estos datos:</p>' +
       '<table role="presentation" style="border-collapse:collapse;width:100%">' +
       dato('Beneficiario', cfg.banco_titular || 'PADEL WORLD EXPERIENCE LLC') +
@@ -456,7 +456,7 @@ function bloquePago_(cfg, m) {
   // Oriol 3-dic-2026 (caso Alberto: le llegaron 74 € de 100 € por SWIFT): recomendar Revolut de forma visible.
   const recomiendaRevolut = cfg.revolut_revtag && tieneBanco
     ? '<div style="background:' + C_.crema + ';border-left:4px solid ' + C_.arcilla + ';border-radius:10px;padding:14px 16px;margin:0 0 14px">' +
-      '<div style="font-size:15px;font-weight:bold;color:' + C_.verde + '">Te recomendamos pagar con Revolut</div>' +
+      '<div style="font-size:16px;font-weight:bold;color:' + C_.verde + '">Te recomendamos pagar con Revolut, <span style="color:' + C_.arcilla + '">sin comisiones</span></div>' +
       '<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:' + C_.tinta + '">Con Revolut pagas sin comisiones y el pago nos llega al momento. Una transferencia internacional desde tu banco puede tener comisiones de 20 € o más, entre lo que cobra tu banco y los bancos intermediarios, y tarda varios días en llegar.</p>' +
       '</div>'
     : '';
