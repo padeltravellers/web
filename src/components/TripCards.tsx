@@ -2,8 +2,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-// Plazas reales de cada salida, leídas del Sheet "Reservas PT 2027" a través del Apps Script.
-// El contador aparece cuando ya hay 4 reservas (quedan 8 o menos); en color tierra cuando quedan 4 o menos.
+// Plazas reales de cada salida, leídas en directo del Sheet "Reservas PT 2027" a través del Apps Script
+// (se actualizan solas en cada visita: en cuanto entra una reserva, la web la cuenta).
+// Cada tarjeta muestra 12 «plazas» que se llenan con las reservas y «Quedan X de 12 plazas».
+// La salida con más reservas lleva la etiqueta «La más reservada»; con 4 o menos libres, «Últimas plazas» en color tierra.
 // Sin endpoint (o si falla), las tarjetas se muestran sin contador.
 const ENDPOINT = process.env.NEXT_PUBLIC_BOOKING_ENDPOINT || "";
 const MAX = 12;
@@ -13,47 +15,112 @@ type Plaza = { codigo: string; libres: number; estado: string };
 
 export default function TripCards({ trips, prefix = "BALI", bookHref = "/reservar/" }: { trips: Trip[]; prefix?: string; bookHref?: string }) {
   const [plazas, setPlazas] = useState<Record<string, Plaza>>({});
+  const [lit, setLit] = useState(false); // dispara la animación de las plazas al llegar los datos
 
   useEffect(() => {
     if (!ENDPOINT) return;
     fetch(`${ENDPOINT}?action=plazas`)
       .then((r) => r.json())
       .then((d: { ok: boolean; salidas?: Plaza[] }) => {
-        if (d.ok && d.salidas) setPlazas(Object.fromEntries(d.salidas.map((s) => [s.codigo, s])));
+        if (d.ok && d.salidas) {
+          setPlazas(Object.fromEntries(d.salidas.map((s) => [s.codigo, s])));
+          requestAnimationFrame(() => requestAnimationFrame(() => setLit(true)));
+        }
       })
       .catch(() => {});
   }, []);
 
+  const takenOf = (n: number) => {
+    const p = plazas[`${prefix}-${n}`];
+    return p ? MAX - Math.min(MAX, Math.max(0, p.libres)) : 0;
+  };
+  const maxTaken = Math.max(0, ...trips.map((t) => takenOf(t.n)));
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-5 lg:gap-x-4 lg:gap-y-6 pt-2">
       {trips.map((t) => {
         const p = plazas[`${prefix}-${t.n}`];
-        const left = p ? Math.max(0, p.libres) : undefined;
+        const left = p ? Math.min(MAX, Math.max(0, p.libres)) : undefined;
+        const taken = left === undefined ? 0 : MAX - left;
         const full = left === 0;
         const urgent = left !== undefined && left > 0 && left <= 4;
-        const counted = left !== undefined && left > 0 && left <= MAX - 4;
-        const fillPct = left === undefined || left > MAX - 4 ? 0 : ((MAX - left) / MAX) * 100;
+        const popular = !urgent && !full && taken >= 2 && taken === maxTaken;
+        const tone = urgent ? "clay" : "green";
+
+        const badge = full ? null : urgent ? "Últimas plazas" : popular ? "La más reservada" : null;
+
         const body = (
           <>
+            {badge && (
+              <span
+                className={`absolute -top-2.5 left-5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-display font-semibold uppercase tracking-[0.14em] text-white shadow-md ${
+                  urgent ? "bg-pt-clay shadow-pt-clay/30" : "bg-pt-green shadow-pt-green/30"
+                }`}
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                </span>
+                {badge}
+              </span>
+            )}
             <div className="flex items-baseline justify-between mb-3">
               <span className={`font-display font-light text-4xl ${urgent ? "text-pt-clay" : "text-pt-green"}`}>{String(t.n).padStart(2, "0")}</span>
               <span className="font-display uppercase tracking-[0.22em] text-[10px] text-pt-muted">{t.month}</span>
             </div>
             <div className="font-display font-semibold text-pt-ink leading-tight">{t.range}</div>
-            <div className="text-xs text-pt-muted mt-1 mb-4">14 días</div>
+            <div className="text-xs text-pt-muted mt-1 mb-5">14 días</div>
+
             <div className="mt-auto">
-              {fillPct > 0 && (
-                <div className="flex-1 h-1.5 bg-pt-green-pale rounded-full overflow-hidden mb-2">
-                  <div className={`h-full transition-all duration-700 ${urgent || full ? "bg-pt-clay" : "bg-pt-green"}`} style={{ width: `${fillPct}%` }} />
+              {left !== undefined && (
+                <div
+                  className="grid grid-cols-12 gap-[5px] mb-3"
+                  role="img"
+                  aria-label={full ? "Salida completa" : `${taken} de ${MAX} plazas reservadas`}
+                >
+                  {Array.from({ length: MAX }).map((_, i) => {
+                    const on = i < taken;
+                    return (
+                      <span
+                        key={i}
+                        className={`relative aspect-square rounded-full border ${
+                          full ? "border-pt-ink/15" : tone === "clay" ? "border-pt-clay/35" : "border-pt-green/20"
+                        }`}
+                      >
+                        <span
+                          className={`absolute inset-[-1px] rounded-full transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] ${
+                            full ? "bg-pt-ink/30" : tone === "clay" ? "bg-pt-clay" : "bg-pt-green"
+                          } ${on && lit ? "scale-100" : "scale-0"}`}
+                          style={{ transitionDelay: `${150 + i * 70}ms` }}
+                        />
+                      </span>
+                    );
+                  })}
                 </div>
               )}
-              <div className={`text-xs font-display font-semibold ${full ? "text-pt-ink/50" : urgent ? "text-pt-clay" : "text-pt-green"}`}>
-                {full ? "Completo" : counted ? (left === 1 ? "Última plaza" : `Quedan ${left} plazas`) : "Plazas disponibles"}
-              </div>
+
+              {full ? (
+                <div className="text-xs font-display font-semibold text-pt-ink/50">Completo</div>
+              ) : left === undefined ? (
+                <div className="text-xs font-display font-semibold text-pt-green">Plazas disponibles</div>
+              ) : (
+                <div className={`font-display leading-none ${urgent ? "text-pt-clay" : "text-pt-green"}`}>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] block mb-1 opacity-80">
+                    {taken === 0 ? "Plazas libres" : left === 1 ? "Última plaza" : "Quedan"}
+                  </span>
+                  <span className="text-2xl font-semibold tabular-nums">{left}</span>
+                  <span className="text-sm font-medium opacity-60"> de {MAX} plazas</span>
+                  {taken > 0 && (
+                    <span className="block mt-2 text-[11px] font-body font-normal text-pt-muted">
+                      {taken === 1 ? "1 viajero ya apuntado" : `${taken} viajeros ya apuntados`}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </>
         );
-        const base = "group flex flex-col rounded-2xl border p-5 transition-all duration-300";
+        const base = "relative group flex flex-col rounded-2xl border p-5 transition-all duration-300";
         return full ? (
           <div key={t.n} className={`${base} bg-pt-ink/[0.03] border-pt-green/10 opacity-70`} aria-disabled="true">
             {body}
@@ -62,7 +129,13 @@ export default function TripCards({ trips, prefix = "BALI", bookHref = "/reserva
           <Link
             key={t.n}
             href={`${bookHref}?viaje=${t.n}`}
-            className={`${base} hover:-translate-y-0.5 ${urgent ? "bg-pt-clay/5 border-pt-clay/30 hover:border-pt-clay hover:shadow-xl" : "bg-white border-pt-green/10 hover:border-pt-green hover:shadow-xl"}`}
+            className={`${base} hover:-translate-y-0.5 ${
+              urgent
+                ? "bg-pt-clay/5 border-pt-clay/30 hover:border-pt-clay hover:shadow-xl"
+                : popular
+                ? "bg-pt-green-pale/40 border-pt-green/30 hover:border-pt-green hover:shadow-xl"
+                : "bg-white border-pt-green/10 hover:border-pt-green hover:shadow-xl"
+            }`}
           >
             {body}
           </Link>
