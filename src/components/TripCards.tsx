@@ -64,10 +64,7 @@ export default function TripCards({ trips, prefix = "BALI", bookHref = "/reserva
                 {badge}
               </span>
             )}
-            <div className="flex items-baseline justify-between mb-3">
-              <span className={`font-display font-light text-4xl ${urgent ? "text-pt-clay" : "text-pt-green"}`}>{String(t.n).padStart(2, "0")}</span>
-              <span className="font-display uppercase tracking-[0.22em] text-[10px] text-pt-muted">{t.month}</span>
-            </div>
+            <div className={`font-display font-light text-3xl mb-3 ${urgent ? "text-pt-clay" : "text-pt-green"}`}>Viaje {t.n}</div>
             <div className="font-display font-semibold text-pt-ink leading-tight">{t.range}</div>
             <div className="text-xs text-pt-muted mt-1 mb-5">14 días</div>
 
@@ -110,11 +107,6 @@ export default function TripCards({ trips, prefix = "BALI", bookHref = "/reserva
                   </span>
                   <span className="text-2xl font-semibold tabular-nums">{left}</span>
                   <span className="text-sm font-medium opacity-60"> de {MAX} plazas</span>
-                  {taken > 0 && (
-                    <span className="block mt-2 text-[11px] font-body font-normal text-pt-muted">
-                      {taken === 1 ? "1 viajero ya apuntado" : `${taken} viajeros ya apuntados`}
-                    </span>
-                  )}
                 </div>
               )}
             </div>
