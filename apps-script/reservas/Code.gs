@@ -31,6 +31,18 @@ function doGet(e) {
     if (e.parameter.k !== CAMPANA_KEY) return json_({ ok: false });
     return json_(Object.assign({ ok: true }, revisarRebotes()));
   }
+  if (action === 'pagos_marcar') {
+    if (e.parameter.k !== CAMPANA_KEY) return json_({ ok: false });
+    const r = leerReservas_().filas.find((x) => x.id === String(e.parameter.id || ''));
+    return json_(r ? Object.assign({ ok: true }, marcarComprado_(r)) : { ok: false, error: 'no existe' });
+  }
+  if (action === 'pagos_prueba' || action === 'pagos_aviso' || action === 'pagos_instalar' || action === 'pagos_revisar') {
+    if (e.parameter.k !== CAMPANA_KEY) return json_({ ok: false });
+    if (action === 'pagos_prueba') return json_(pruebaPagos_(e.parameter.id));
+    if (action === 'pagos_aviso') return json_(avisoPlazo_(String(e.parameter.id || '')));
+    if (action === 'pagos_instalar') return json_({ ok: true, msg: instalarPagos() });
+    return json_({ ok: true, hecho: revisarPagos() });
+  }
   if (action === 'folleto') {
     try {
       registrarFolleto_(e.parameter);
@@ -214,9 +226,10 @@ function crearReserva_(p) {
       'Aceptación contrato': ahora,
       'Origen': 'Web',
       'Comentarios': pax === 2 ? 'Reserva conjunta con ' + acompanante : '',
+      'Plazo pago': plazoPago_(ahora),
     };
     escribirFila_(sh, header, rowIndex, values);
-    creados.push({ id: id, email: clean_(v.email), nombre: clean_(v.nombre), habTexto: habTexto, pdf: pdf,
+    creados.push({ id: id, email: clean_(v.email), nombre: clean_(v.nombre), habTexto: habTexto, pdf: pdf, plazo: plazoPago_(ahora),
       completo: nombreCompleto, telefono: clean_(v.telefono), nivel: clean_(v.nivel), ciudad: clean_(v.ciudad), salud: clean_(v.salud) });
   });
 
@@ -351,6 +364,63 @@ function emailHtml_(cfg, r, m) {
     '<tr><td style="padding:5px 12px 5px 0;font-size:13px;color:' + C_.gris + ';white-space:nowrap;vertical-align:top">' + esc_(k) +
     '</td><td style="padding:5px 0;font-size:14px;color:' + C_.tinta + ';font-weight:bold;word-break:break-word' + (copiar ? ';font-family:Menlo,Consolas,monospace;letter-spacing:.02em' : '') + '">' + esc_(v) + '</td></tr>';
 
+  const pago = bloquePago_(cfg, m);
+
+  return '' +
+    '<div style="background:' + C_.crema + ';padding:28px 12px;font-family:Helvetica,Arial,sans-serif;color:' + C_.tinta + '">' +
+    '<div style="max-width:580px;margin:0 auto;background:#ffffff;border-radius:22px;overflow:hidden">' +
+    // Cabecera con logo
+    '<div style="background:' + C_.verde + ';padding:30px 28px 26px;text-align:center">' +
+    '<img src="' + esc_(logo) + '" alt="Padel Travellers" width="190" style="display:block;margin:0 auto;width:190px;max-width:70%;height:auto;border:0">' +
+    '<div style="margin-top:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#FEFAE0;opacity:.75">' + esc_(m.viaje) + ' · ' + esc_(r.salida.etiqueta) + '</div>' +
+    '</div>' +
+    // Cuerpo
+    '<div style="padding:30px 28px 8px">' +
+    '<div style="font-size:26px;line-height:1.25;font-weight:bold;color:' + C_.verde + '">¡Tu plaza está reservada, ' + esc_(r.nombre) + '!</div>' +
+    '<p style="margin:12px 0 0;font-size:15px;line-height:1.6">Gracias por confiar en nosotros. Aquí tienes el resumen de tu reserva y cómo pagarla. Adjunta va la confirmación con todas las condiciones del viaje.</p>' +
+    // Resumen
+    '<div style="background:' + C_.palido + ';border-radius:16px;padding:16px 18px;margin:22px 0 0">' +
+    '<table role="presentation" style="border-collapse:collapse;width:100%">' +
+    dato('Código de reserva', r.id) + dato('Viaje', m.viaje) + dato('Fechas', r.salida.etiqueta) + dato('Habitación', r.habTexto) + dato('Precio total', eur_(r.precio)) +
+    '</table></div>' +
+    // Pago de la reserva
+    h2('El pago de la reserva') +
+    '<p style="margin:0 0 14px;font-size:15px;line-height:1.6">Para dejar tu plaza confirmada solo falta el pago de la reserva, de <b style="color:' + C_.arcilla + '">' + eur_(m.reserva) + '</b>. Es reembolsable hasta que se confirme el grupo. Puedes hacerlo de dos formas, la que te vaya mejor:</p>' +
+    (r.plazo ? '<p style="margin:-4px 0 14px;font-size:15px;line-height:1.6">Te guardamos la plaza <b>7 días</b>, hasta el <b>' + esc_(fechaLargaDia_(r.plazo)) + '</b>, para que hagas el pago con calma. Si tienes cualquier problema para hacerlo, escríbenos y te ayudamos.</p>' : '') +
+    pago +
+    // Calendario
+    h2('Calendario de pagos') +
+    '<table role="presentation" style="border-collapse:collapse;width:100%">' +
+    filaPago('Ahora, para reservar', eur_(m.reserva), 'Reembolsable hasta que se confirme el grupo') +
+    filaPago('Al confirmarse el grupo', eur_(m.segundo), 'Te avisamos cuando lleguemos a 8 viajeros') +
+    filaPago('Antes del ' + fechaLarga_(m.finalFecha), eur_(m.resto), 'Pago final') +
+    '</table>' +
+    // Próximos pasos
+    h2('Próximos pasos') +
+    '<ol style="padding-left:20px;margin:0;font-size:14px;line-height:1.65">' +
+    '<li>Realizar el pago de la reserva. Cuando lo recibamos, te lo confirmamos.</li>' +
+    '<li>Te avisamos en cuanto el grupo llegue a 8 viajeros. Entonces ya puedes comprar tus vuelos.</li>' +
+    '<li>Contrata tu seguro de viaje (obligatorio, que cubra la práctica de pádel) y envíanos una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el <a href="' + (cfg.iati_url || 'https://www.iatiseguros.com/seguros-viaje/21841/seguro-de-viaje-mochilero/?r=09220966471371') + '" style="color:' + C_.verde + '">seguro Mochilero de IATI</a>.</li>' +
+    '</ol>' +
+    // Contacto
+    '<div style="text-align:center;margin:30px 0 6px">' +
+    '<a href="' + wa + '" style="display:inline-block;background:' + C_.verde + ';color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:13px 26px;border-radius:999px">¿Dudas? Escríbenos por WhatsApp</a>' +
+    '<div style="font-size:13px;color:' + C_.gris + ';margin-top:10px">o responde a este email</div></div>' +
+    '<p style="margin:26px 0 0;font-size:15px;line-height:1.5">Nos vemos en ' + esc_(r.salida.destino) + ',<br><b style="color:' + C_.verde + '">Equipo Padel Travellers</b></p>' +
+    '</div>' +
+    // Pie
+    '<div style="padding:20px 28px 24px;margin-top:22px;border-top:1px solid ' + C_.linea + ';font-size:11px;line-height:1.6;color:' + C_.gris + '">' +
+    'Al reservar en padeltravellers.com has aceptado las condiciones del viaje (las tienes adjuntas en PDF).<br>' +
+    'Padel Travellers · Padel World Experience LLC · <a href="https://padeltravellers.com" style="color:' + C_.gris + '">padeltravellers.com</a>' +
+    '</div>' +
+    '</div></div>';
+}
+
+/** Bloque «cómo pagar la reserva» (Revolut / transferencia / IBAN). Lo usan el email de reserva y los recordatorios de pago. */
+function bloquePago_(cfg, m) {
+  const dato = (k, v, copiar) =>
+    '<tr><td style="padding:5px 12px 5px 0;font-size:13px;color:' + C_.gris + ';white-space:nowrap;vertical-align:top">' + esc_(k) +
+    '</td><td style="padding:5px 0;font-size:14px;color:' + C_.tinta + ';font-weight:bold;word-break:break-word' + (copiar ? ';font-family:Menlo,Consolas,monospace;letter-spacing:.02em' : '') + '">' + esc_(v) + '</td></tr>';
   const tieneBanco = cfg.banco_cuenta && cfg.banco_swift;
   const pagoRevolut = cfg.revolut_revtag
     ? '<div style="border:1px solid ' + C_.linea + ';border-radius:14px;padding:16px 18px;margin:0 0 12px">' +
@@ -388,53 +458,7 @@ function emailHtml_(cfg, r, m) {
       '<p style="margin:4px 0 0;font-size:14px;line-height:1.55;color:' + C_.tinta + '">Pon siempre el concepto <b>' + esc_(m.concepto) + '</b> para que sepamos de quién es el pago. Cuando lo recibamos, te lo confirmamos.</p>'
     : '<p style="margin:0;font-size:14px;color:' + C_.tinta + '">' + esc_(cfg.instrucciones_pago || '') + '</p>';
 
-  return '' +
-    '<div style="background:' + C_.crema + ';padding:28px 12px;font-family:Helvetica,Arial,sans-serif;color:' + C_.tinta + '">' +
-    '<div style="max-width:580px;margin:0 auto;background:#ffffff;border-radius:22px;overflow:hidden">' +
-    // Cabecera con logo
-    '<div style="background:' + C_.verde + ';padding:30px 28px 26px;text-align:center">' +
-    '<img src="' + esc_(logo) + '" alt="Padel Travellers" width="190" style="display:block;margin:0 auto;width:190px;max-width:70%;height:auto;border:0">' +
-    '<div style="margin-top:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#FEFAE0;opacity:.75">' + esc_(m.viaje) + ' · ' + esc_(r.salida.etiqueta) + '</div>' +
-    '</div>' +
-    // Cuerpo
-    '<div style="padding:30px 28px 8px">' +
-    '<div style="font-size:26px;line-height:1.25;font-weight:bold;color:' + C_.verde + '">¡Tu plaza está reservada, ' + esc_(r.nombre) + '!</div>' +
-    '<p style="margin:12px 0 0;font-size:15px;line-height:1.6">Gracias por confiar en nosotros. Aquí tienes el resumen de tu reserva y cómo pagarla. Adjunta va la confirmación con todas las condiciones del viaje.</p>' +
-    // Resumen
-    '<div style="background:' + C_.palido + ';border-radius:16px;padding:16px 18px;margin:22px 0 0">' +
-    '<table role="presentation" style="border-collapse:collapse;width:100%">' +
-    dato('Código de reserva', r.id) + dato('Viaje', m.viaje) + dato('Fechas', r.salida.etiqueta) + dato('Habitación', r.habTexto) + dato('Precio total', eur_(r.precio)) +
-    '</table></div>' +
-    // Pago de la reserva
-    h2('El pago de la reserva') +
-    '<p style="margin:0 0 14px;font-size:15px;line-height:1.6">Para dejar tu plaza confirmada solo falta el pago de la reserva, de <b style="color:' + C_.arcilla + '">' + eur_(m.reserva) + '</b>. Es reembolsable hasta que se confirme el grupo. Puedes hacerlo de dos formas, la que te vaya mejor:</p>' +
-    pago +
-    // Calendario
-    h2('Calendario de pagos') +
-    '<table role="presentation" style="border-collapse:collapse;width:100%">' +
-    filaPago('Ahora, para reservar', eur_(m.reserva), 'Reembolsable hasta que se confirme el grupo') +
-    filaPago('Al confirmarse el grupo', eur_(m.segundo), 'Te avisamos cuando lleguemos a 8 viajeros') +
-    filaPago('Antes del ' + fechaLarga_(m.finalFecha), eur_(m.resto), 'Pago final') +
-    '</table>' +
-    // Próximos pasos
-    h2('Próximos pasos') +
-    '<ol style="padding-left:20px;margin:0;font-size:14px;line-height:1.65">' +
-    '<li>Realizar el pago de la reserva. Cuando lo recibamos, te lo confirmamos.</li>' +
-    '<li>Te avisamos en cuanto el grupo llegue a 8 viajeros. Entonces ya puedes comprar tus vuelos.</li>' +
-    '<li>Contrata tu seguro de viaje (obligatorio, que cubra la práctica de pádel) y envíanos una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el <a href="' + (cfg.iati_url || 'https://www.iatiseguros.com/seguros-viaje/21841/seguro-de-viaje-mochilero/?r=09220966471371') + '" style="color:' + C_.verde + '">seguro Mochilero de IATI</a>.</li>' +
-    '</ol>' +
-    // Contacto
-    '<div style="text-align:center;margin:30px 0 6px">' +
-    '<a href="' + wa + '" style="display:inline-block;background:' + C_.verde + ';color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:13px 26px;border-radius:999px">¿Dudas? Escríbenos por WhatsApp</a>' +
-    '<div style="font-size:13px;color:' + C_.gris + ';margin-top:10px">o responde a este email</div></div>' +
-    '<p style="margin:26px 0 0;font-size:15px;line-height:1.5">Nos vemos en ' + esc_(r.salida.destino) + ',<br><b style="color:' + C_.verde + '">Equipo Padel Travellers</b></p>' +
-    '</div>' +
-    // Pie
-    '<div style="padding:20px 28px 24px;margin-top:22px;border-top:1px solid ' + C_.linea + ';font-size:11px;line-height:1.6;color:' + C_.gris + '">' +
-    'Al reservar en padeltravellers.com has aceptado las condiciones del viaje (las tienes adjuntas en PDF).<br>' +
-    'Padel Travellers · Padel World Experience LLC · <a href="https://padeltravellers.com" style="color:' + C_.gris + '">padeltravellers.com</a>' +
-    '</div>' +
-    '</div></div>';
+  return pago;
 }
 
 function emailTexto_(cfg, r, m) {
@@ -452,6 +476,7 @@ function emailTexto_(cfg, r, m) {
     'Reserva ' + r.id + ' · ' + m.viaje + ' · ' + r.salida.etiqueta + '\n' +
     'Habitación: ' + r.habTexto + ' · Precio total: ' + eur_(r.precio) + '\n\n' +
     'PAGO DE LA RESERVA (' + eur_(m.reserva) + ', reembolsable hasta que se confirme el grupo)\n' +
+    (r.plazo ? 'Te guardamos la plaza 7 días, hasta el ' + fechaLargaDia_(r.plazo) + ', para que hagas el pago con calma. Si tienes cualquier problema para hacerlo, escríbenos y te ayudamos.\n' : '') +
     (revolut || banco ? revolut + banco + 'Concepto: ' + m.concepto + '\n' : (cfg.instrucciones_pago || '') + '\n') +
     '\nCalendario de pagos: ' + eur_(m.reserva) + ' ahora, ' + eur_(m.segundo) + ' al confirmarse el grupo y ' + eur_(m.resto) + ' antes del ' + fechaLarga_(m.finalFecha) + '.\n' +
     '\nTe adjuntamos la confirmación de tu reserva con las condiciones del viaje. Cualquier duda, responde a este email o escríbenos por WhatsApp al +34 686 17 63 86.\n\nEquipo Padel Travellers';
