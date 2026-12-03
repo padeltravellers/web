@@ -19,15 +19,24 @@ export default function TripCards({ trips, prefix = "BALI", bookHref = "/reserva
 
   useEffect(() => {
     if (!ENDPOINT) return;
-    fetch(`${ENDPOINT}?action=plazas`)
-      .then((r) => r.json())
-      .then((d: { ok: boolean; salidas?: Plaza[] }) => {
-        if (d.ok && d.salidas) {
+    let cancelled = false;
+    // El Apps Script a veces falla en frío: hasta 3 intentos (0 s, 2 s, 5 s) antes de quedarse sin contador.
+    const load = (attempt: number) =>
+      fetch(`${ENDPOINT}?action=plazas`)
+        .then((r) => r.json())
+        .then((d: { ok: boolean; salidas?: Plaza[] }) => {
+          if (!d.ok || !d.salidas) throw new Error("sin datos");
+          if (cancelled) return;
           setPlazas(Object.fromEntries(d.salidas.map((s) => [s.codigo, s])));
           requestAnimationFrame(() => requestAnimationFrame(() => setLit(true)));
-        }
-      })
-      .catch(() => {});
+        })
+        .catch(() => {
+          if (!cancelled && attempt < 2) setTimeout(() => load(attempt + 1), attempt === 0 ? 2000 : 5000);
+        });
+    load(0);
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const takenOf = (n: number) => {
