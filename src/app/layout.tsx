@@ -314,6 +314,9 @@ export default function RootLayout({
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "b7a423fbe46f4e85886ea64e60622727"}'
         />
+        {/* Medición de visitas propia (Oryx, 2026-12-03): sin cookies ni datos personales, cuenta también a quien
+            rechaza las cookies. Script y datos en el worker oryx-website (src/analytics.js, OA_CROSS_SITES). */}
+        <script defer src="https://oryxtechnologysolutions.com/_a/oa.js?x=1&v=2" />
       </head>
       <body className="min-h-full flex flex-col bg-white text-pt-ink">
         {children}

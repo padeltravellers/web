@@ -65,6 +65,11 @@ export default function Cookies() {
             <td><a href="https://www.facebook.com/about/privacy" target="_blank" rel="noreferrer">Política Meta</a></td>
           </tr>
           <tr>
+            <td>Medición de visitas propia (sin cookies)</td>
+            <td>Contar las visitas de forma agregada (páginas vistas, de dónde llegan, tipo de dispositivo). No usa cookies ni guarda tu IP ni ningún dato que te identifique; la presta Oryx Technology Solutions como encargado del tratamiento. Respeta la opción «No rastrear» de tu navegador.</td>
+            <td>—</td>
+          </tr>
+          <tr>
             <td>Google Fonts / CDN</td>
             <td>Servir fuentes tipográficas e infraestructura del sitio.</td>
             <td><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Política Google</a></td>
