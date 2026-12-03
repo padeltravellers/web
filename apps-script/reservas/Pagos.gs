@@ -279,13 +279,13 @@ function avisoInterno_(cfg, asunto, cuerpo) {
 }
 
 /** Pruebas: envía los 5 emails con los datos de una reserva real, pero SOLO a copia_a (Oriol). No toca la hoja. */
-function pruebaPagos_(id) {
+function pruebaPagos_(id, tipo) {
   const cfg = config_(); const ctx = leerReservas_();
   const r = Object.assign({}, ctx.filas.find((x) => x.id === id) || ctx.filas[0]);
   const sal = salidas_().find((s) => s.codigo === r.salida);
   r.plazo = plazoPago_(new Date());
   const destino = cfg.copia_a || Session.getEffectiveUser().getEmail();
-  ['aviso', 'recordatorio', 'ultimo', 'anulada', 'recibido'].forEach((tipo) => enviarPago_(cfg, r, sal, tipo, destino));
+  (tipo ? [tipo] : ['aviso', 'recordatorio', 'ultimo', 'anulada', 'recibido']).forEach((t) => enviarPago_(cfg, r, sal, t, destino));
   return { ok: true, enviados_a: destino, reserva: r.id };
 }
 

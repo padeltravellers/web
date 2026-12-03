@@ -38,7 +38,7 @@ function doGet(e) {
   }
   if (action === 'pagos_prueba' || action === 'pagos_aviso' || action === 'pagos_instalar' || action === 'pagos_revisar') {
     if (e.parameter.k !== CAMPANA_KEY) return json_({ ok: false });
-    if (action === 'pagos_prueba') return json_(pruebaPagos_(e.parameter.id));
+    if (action === 'pagos_prueba') return json_(pruebaPagos_(e.parameter.id, e.parameter.tipo));
     if (action === 'pagos_aviso') return json_(avisoPlazo_(String(e.parameter.id || '')));
     if (action === 'pagos_instalar') return json_({ ok: true, msg: instalarPagos() });
     return json_({ ok: true, hecho: revisarPagos() });
@@ -424,7 +424,7 @@ function bloquePago_(cfg, m) {
   const tieneBanco = cfg.banco_cuenta && cfg.banco_swift;
   const pagoRevolut = cfg.revolut_revtag
     ? '<div style="border:1px solid ' + C_.linea + ';border-radius:14px;padding:16px 18px;margin:0 0 12px">' +
-      '<div style="font-size:15px;font-weight:bold;color:' + C_.verde + '">Opción 1 · Con Revolut <span style="font-weight:normal;color:' + C_.gris + ';font-size:13px">(la más rápida)</span></div>' +
+      '<div style="font-size:15px;font-weight:bold;color:' + C_.verde + '">Opción 1 · Con Revolut <span style="font-weight:normal;color:' + C_.gris + ';font-size:13px">(sin comisiones y al momento)</span></div>' +
       '<ol style="margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.6;color:' + C_.tinta + '">' +
       '<li>Abre la app de Revolut y toca <b>Enviar</b>.</li>' +
       '<li>Busca nuestra Revtag: <b style="font-family:Menlo,Consolas,monospace;color:' + C_.verde + '">' + esc_(cfg.revolut_revtag) + '</b> (Padel World Experience LLC).</li>' +
@@ -447,14 +447,21 @@ function bloquePago_(cfg, m) {
       dato('Importe', eur_(m.reserva)) +
       dato('Concepto', m.concepto) +
       '</table>' +
-      '<p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:' + C_.gris + '">Algunos bancos cobran una comisión por las transferencias internacionales. Si tienes Revolut, mejor usa la opción 1.</p>' +
+      '<p style="margin:12px 0 0;font-size:13px;line-height:1.55;color:' + C_.tinta + ';background:' + C_.crema + ';border-radius:10px;padding:10px 12px"><b>Si pagas por transferencia</b>, elige en tu banco que las comisiones las pagas tú (opción «OUR», gastos a cargo del ordenante). Así nos llega el importe completo y no tendremos que pedirte la diferencia después.</p>' +
       '</div>'
     : '';
   const pagoIban = !tieneBanco && cfg.iban
     ? '<table role="presentation" style="border-collapse:collapse;width:100%">' + dato('Titular', 'PADEL WORLD EXPERIENCE LLC') + dato('IBAN', cfg.iban, true) + (cfg.bic ? dato('BIC', cfg.bic, true) : '') + dato('Concepto', m.concepto) + '</table>'
     : '';
+  // Oriol 3-dic-2026 (caso Alberto: le llegaron 74 € de 100 € por SWIFT): recomendar Revolut de forma visible.
+  const recomiendaRevolut = cfg.revolut_revtag && tieneBanco
+    ? '<div style="background:' + C_.crema + ';border-left:4px solid ' + C_.arcilla + ';border-radius:10px;padding:14px 16px;margin:0 0 14px">' +
+      '<div style="font-size:15px;font-weight:bold;color:' + C_.verde + '">Te recomendamos pagar con Revolut</div>' +
+      '<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:' + C_.tinta + '">Con Revolut pagas sin comisiones y el pago nos llega al momento. Una transferencia internacional desde tu banco puede tener comisiones de 20 € o más, entre lo que cobra tu banco y los bancos intermediarios, y tarda varios días en llegar.</p>' +
+      '</div>'
+    : '';
   const pago = pagoRevolut || pagoBanco || pagoIban
-    ? pagoRevolut + pagoBanco + pagoIban +
+    ? recomiendaRevolut + pagoRevolut + pagoBanco + pagoIban +
       '<p style="margin:4px 0 0;font-size:14px;line-height:1.55;color:' + C_.tinta + '">Pon siempre el concepto <b>' + esc_(m.concepto) + '</b> para que sepamos de quién es el pago. Cuando lo recibamos, te lo confirmamos.</p>'
     : '<p style="margin:0;font-size:14px;color:' + C_.tinta + '">' + esc_(cfg.instrucciones_pago || '') + '</p>';
 
@@ -469,9 +476,10 @@ function emailTexto_(cfg, r, m) {
       '  Nº de cuenta: ' + cfg.banco_cuenta + '\n' +
       (cfg.banco_ruta ? '  Nº de ruta: ' + cfg.banco_ruta + '\n' : '') +
       '  SWIFT/BIC: ' + cfg.banco_swift + '\n' +
-      (cfg.banco_intermediario ? '  BIC intermediario: ' + cfg.banco_intermediario + '\n' : '')
+      (cfg.banco_intermediario ? '  BIC intermediario: ' + cfg.banco_intermediario + '\n' : '') +
+      '  Elige que las comisiones las pagas tú (opción OUR) para que nos llegue el importe completo y no tengamos que pedirte la diferencia.\n'
     : (cfg.iban ? 'IBAN: ' + cfg.iban + '\n' : '');
-  const revolut = cfg.revolut_revtag ? 'Con Revolut: envía ' + eur_(m.reserva) + ' a la Revtag ' + cfg.revolut_revtag + '. ¿No tienes Revolut? Crea tu cuenta aquí: ' + (cfg.revolut_referral || 'https://www.revolut.com/referral/?referral-code=josepojqv%21JUN2-24-AR') + '\n' : '';
+  const revolut = cfg.revolut_revtag ? 'Te recomendamos pagar con Revolut, sin comisiones y al momento. Una transferencia internacional desde tu banco puede tener comisiones de 20 € o más y tarda varios días.\n' + 'Con Revolut: envía ' + eur_(m.reserva) + ' a la Revtag ' + cfg.revolut_revtag + '. ¿No tienes Revolut? Crea tu cuenta aquí: ' + (cfg.revolut_referral || 'https://www.revolut.com/referral/?referral-code=josepojqv%21JUN2-24-AR') + '\n' : '';
   return '¡Tu plaza está reservada, ' + r.nombre + '!\n\n' +
     'Reserva ' + r.id + ' · ' + m.viaje + ' · ' + r.salida.etiqueta + '\n' +
     'Habitación: ' + r.habTexto + ' · Precio total: ' + eur_(r.precio) + '\n\n' +
