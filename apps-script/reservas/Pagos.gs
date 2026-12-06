@@ -15,7 +15,7 @@
  * Historial completo en la pestaña «Seguimiento pagos».
  *
  * Columnas nuevas en Viajeros: «Plazo pago», «Avisos pago», «Resultado reserva».
- * Activador: revisarPagos() cada día a las 10:00 (Madrid) → instalarPagos().
+ * Activador: revisarPagos() cada día a las 9:00 y a las 21:00 (Madrid) → instalarPagos().
  */
 const PLAZO_DIAS = 7;
 const DIA_RECORDATORIO = 3;
@@ -39,8 +39,11 @@ function dm_(d) { return Utilities.formatDate(new Date(d), 'Europe/Madrid', 'dd/
 
 function instalarPagos() {
   ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === 'revisarPagos').forEach((t) => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('revisarPagos').timeBased().everyDays(1).atHour(10).nearMinute(5).inTimezone('Europe/Madrid').create();
-  return 'Activador revisarPagos instalado (cada día ~10:05 Madrid)';
+  // Oriol 6-dic-2026: dos veces al día (9:00 y 21:00) para que un pago apuntado durante el día llegue al CRM y al bot
+  // esa misma noche. Los recordatorios, el «último día» y las anulaciones salen en la pasada de las 9:00 (van por días
+  // y cada aviso se anota una sola vez); la de las 21:00 solo recoge los pagos nuevos.
+  [9, 21].forEach((h) => ScriptApp.newTrigger('revisarPagos').timeBased().everyDays(1).atHour(h).nearMinute(0).inTimezone('Europe/Madrid').create());
+  return 'Activadores revisarPagos instalados (cada día ~9:00 y ~21:00 Madrid)';
 }
 
 function asegurarColumnas_(sh) {
@@ -173,7 +176,7 @@ function revisarPagos(opciones) {
         avisoInterno_(cfg, '⏰ Mañana se anula ' + r.id + ' si no apuntas el pago',
           r.nombre + ' ' + r.apellidos + ' (' + r.salida + ', ' + r.fechas + ') no tiene el pago de la reserva apuntado.\n' +
           'Si ya ha pagado, pon el importe en «Pago reserva €». Si quieres darle más tiempo, escribe «Pausado» en «Resultado reserva».\n' +
-          'Si no haces nada, mañana a las 10:00 se le envía el email de anulación y la plaza se libera.');
+          'Si no haces nada, mañana a las 9:00 se le envía el email de anulación y la plaza se libera.');
         log.push(r.id + ' último día'); return;
       }
       // 4) día 3 → recordatorio
@@ -312,6 +315,25 @@ function marcarComprado_(r) {
           res.crm++;
         }
       });
+    }
+    // Oriol 6-dic-2026 (Roger PT27-007, acompañante de Ana): quien reserva sin haber pasado por un anuncio (sobre todo
+    // el acompañante en las reservas de 2 personas) no está en el CRM → se añade como «Comprado» para que entre en la
+    // audiencia de clientes de Meta (semilla del LAL) y se excluya de la prospección (sync nocturno del bot).
+    if (cEstado && res.crm === 0 && (digitos9_(r.telefono).length === 9 || r.email)) {
+      const fila = header.map(() => '');
+      const pon = (h, v) => { const c = header.indexOf(h); if (c >= 0) fila[c] = v; };
+      pon('Hora', Utilities.formatDate(new Date(), 'Europe/Madrid', 'yyyy-MM-dd HH:mm:ss'));
+      pon('Nombre Anuncio', '—');
+      pon('Nombre Campaña', 'Reserva web');
+      pon('Nombre Formulario', 'Reserva ' + r.id + (r.acompanante ? ' (acompañante)' : ''));
+      pon('Nombre', (r.nombre + ' ' + r.apellidos).trim());
+      pon(header.find((h) => /^telefono/i.test(h)) || 'Telefono', r.telefono.replace(/\s+/g, ''));
+      pon('Mail', r.email);
+      pon('Notas', 'Reserva ' + r.id + ' · ' + r.salida + (r.fechas ? ' (' + r.fechas + ')' : '') + ' · pagada' +
+        (r.acompanante ? ' · habitación compartida con ' + r.acompanante : ''));
+      pon('Estado 2027', 'Comprado');
+      sh.appendRow(fila);
+      res.crm = 'añadido';
     }
   } catch (err) { console.error('CRM comprado ' + r.id + ': ' + err); }
   try {
