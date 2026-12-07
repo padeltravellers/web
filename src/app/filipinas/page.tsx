@@ -129,7 +129,7 @@ export default function FilipinasPage() {
                 <span className="accent text-pt-clay inline-block mt-1">y mucho pádel</span>
               </h2>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
-                14 días recorriendo Filipinas con un grupo de gente como tú (de 28 a 55 años), con ganas de jugar a pádel,
+                14 días recorriendo Filipinas con un grupo de gente como tú, con ganas de jugar a pádel,
                 descubrir y vivir una aventura de verdad.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">

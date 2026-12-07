@@ -638,7 +638,7 @@ export const destinations: Destination[] = [
     hero: "/photos/filipinas/2026/siargao-costa.jpg",
     heroAlt: "Palmeras y playa de arena blanca en Filipinas",
     duration: "14 días",
-    groupSize: "Grupo de 28 a 55 años",
+    groupSize: "Grupo reducido",
     basePrice: "Por confirmar",
     solo: "Por confirmar",
     deposit: "100€",
