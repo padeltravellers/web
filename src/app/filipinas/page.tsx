@@ -352,7 +352,7 @@ export default function FilipinasPage() {
               que las sonrisas pesan más que el marcador y cenas entre desconocidos que acaban siendo amigos.
             </p>
             <p className="text-pt-muted text-lg leading-relaxed">
-              Filipinas es mar, islas y trayectos entre ellas. Habrá excursiones de día entero, de 8:00 a 17:00, y quizá
+              Filipinas es mar, islas y trayectos entre ellas. Habrá excursiones de día entero y quizá
               algún chaparrón tropical que cambie los planes. Si eso también te parece parte de la aventura, este viaje es
               para ti.
             </p>
