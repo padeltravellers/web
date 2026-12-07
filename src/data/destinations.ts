@@ -497,6 +497,79 @@ const indonesiaNotIncluded = [
   "Todo lo que no se mencione en «Incluido»",
 ];
 
+// === FILIPINAS 2027 (4-17 julio). Precio por confirmar. Sin fotos propias de cada actividad todavía. ===
+const F = "/photos/filipinas";
+export const filipinasTrips2027 = [
+  { n: 1, range: "4 – 17 julio", month: "Julio" },
+];
+
+export const filipinasStops: { region: string; days: string; text: string; spots: Experience[] }[] = [
+  {
+    region: "Bohol",
+    days: "4 noches · Alona Beach",
+    text: "Playas, Balicasag, las Chocolate Hills y pádel en Bohol Padel Club.",
+    spots: [
+      { slug: "bohol-padel", group: "padel", title: "Pádel en Bohol", short: "3 días de partidos", text: "Tres días de partidos con el grupo en Bohol Padel Club.", photos: [`${F}/spots/bohol.jpg`] },
+      { slug: "balicasag", group: "actividades", title: "Balicasag", short: "Isla y snorkel", text: "Día de isla en Balicasag, con snorkel, y pádel por la tarde.", photos: [`${F}/2.jpg`] },
+      { slug: "tour-bohol", group: "turismo", title: "Tour por Bohol", short: "En van, con las Chocolate Hills", text: "Recorrido por la isla en van con las Chocolate Hills y otras paradas, y pádel.", photos: [`${F}/spots/bohol.jpg`] },
+    ],
+  },
+  {
+    region: "Moalboal",
+    days: "3 noches",
+    text: "Sardinas, tortugas, barranquismo y vistas desde el Osmeña Peak.",
+    spots: [
+      { slug: "sardine-run", group: "actividades", title: "Sardine Run y tortugas", short: "Buceo opcional", text: "Snorkel junto al banco de sardinas de Moalboal y con tortugas. Quien quiera puede hacer buceo opcional.", photos: [`${F}/spots/moalboal.jpg`] },
+      { slug: "kawasan", group: "actividades", title: "Kawasan Falls", short: "Barranquismo y tirolina", text: "Barranquismo en las cascadas de Kawasan Falls y tirolina. Por la tarde, subida al Osmeña Peak.", photos: [`${F}/7.jpg`] },
+    ],
+  },
+  {
+    region: "Siargao",
+    days: "5 noches · General Luna",
+    text: "Lagunas, bancos de arena, playas y 4 días de pádel en Padel and Palms.",
+    spots: [
+      { slug: "siargao-padel", group: "padel", title: "Pádel en Siargao", short: "4 días de partidos", text: "Cuatro días de partidos con el grupo en Padel and Palms, en General Luna.", photos: [`${F}/spots/siargao.jpg`] },
+      { slug: "island-hopping", group: "actividades", title: "Island hopping", short: "En barco entre islas", text: "Un día en barco saltando entre islas, con pádel después.", photos: [`${F}/4.jpg`] },
+      { slug: "ruta-siargao", group: "turismo", title: "Ruta por la isla", short: "Coconut road, Magpupungko…", text: "Coconut road, plantación de coco, Maasin River, Magpupungko y Trogon's Perch.", photos: [`${F}/10.jpg`] },
+      { slug: "sugba", group: "actividades", title: "Sugba Lagoon y Kawhagan", short: "Van y barco", text: "Sugba Lagoon, el banco de arena de Kawhagan y la playa de Pamomoan, en van y barco.", photos: [`${F}/spots/siargao.jpg`] },
+    ],
+  },
+];
+
+const filipinasItinerary: ItineraryDay[] = [
+  { day: 1, weekday: "", subtitle: "Manila", title: "Llegada a Manila", tags: ["social"], photo: `${F}/10.jpg`, highlights: [], description: "Llegada a Manila, donde empieza el viaje. Noche en la ciudad antes de partir hacia Bohol." },
+  { day: 2, weekday: "", subtitle: "Bohol", title: "Llegada a Bohol y primer pádel", tags: ["padel"], photo: `${F}/spots/bohol.jpg`, highlights: [], description: "Viajamos a **Bohol**, a la zona de **Alona Beach**. El vuelo Manila – Bohol no está incluido.\n\nPrimer día de **pádel** en **Bohol Padel Club**." },
+  { day: 3, weekday: "", subtitle: "Bohol", title: "Balicasag y pádel", tags: ["playa", "naturaleza", "padel"], photo: `${F}/2.jpg`, highlights: [], description: "Excursión a la isla de **Balicasag**, con **snorkel**. Después, **pádel**." },
+  { day: 4, weekday: "", subtitle: "Bohol", title: "Tour por Bohol y pádel", tags: ["naturaleza", "cultura", "padel"], photo: `${F}/spots/bohol.jpg`, highlights: [], description: "Tour por la isla en **van**, con las **Chocolate Hills** y otras paradas. Después, **pádel**." },
+  { day: 5, weekday: "", subtitle: "Bohol", title: "Día libre en Bohol", tags: ["libre", "playa"], photo: `${F}/4.jpg`, highlights: [], description: "Día libre en la zona de Alona Beach para descansar, bañarte o hacer lo que te apetezca." },
+  { day: 6, weekday: "", subtitle: "Moalboal", title: "Ferry a Oslob y van a Moalboal", tags: ["naturaleza"], photo: `${F}/spots/moalboal.jpg`, highlights: [], description: "Dejamos Bohol: **ferry** de Panglao a Oslob y trayecto en **van** hasta **Moalboal**." },
+  { day: 7, weekday: "", subtitle: "Moalboal", title: "Sardine Run y tortugas", tags: ["naturaleza"], photo: `${F}/spots/moalboal.jpg`, highlights: [], description: "Día de mar en Moalboal: el **Sardine Run**, el gran banco de sardinas, y las **tortugas**. **Buceo opcional** para quien quiera (no incluido)." },
+  { day: 8, weekday: "", subtitle: "Moalboal", title: "Kawasan Falls y Osmeña Peak", tags: ["naturaleza"], photo: `${F}/7.jpg`, highlights: [], description: "**Barranquismo** en **Kawasan Falls** y **tirolina**. Después, subida al **Osmeña Peak**." },
+  { day: 9, weekday: "", subtitle: "Siargao", title: "Vuelo a Siargao y pádel", tags: ["padel"], photo: `${F}/spots/siargao.jpg`, highlights: [], description: "Vuelo a **Siargao** y llegada a **General Luna**. El vuelo no está incluido.\n\nPrimer día de **pádel** en **Padel and Palms**." },
+  { day: 10, weekday: "", subtitle: "Siargao", title: "Island hopping y pádel", tags: ["playa", "padel"], photo: `${F}/4.jpg`, highlights: [], description: "Día de **island hopping** en barco por las islas de Siargao. Después, **pádel**." },
+  { day: 11, weekday: "", subtitle: "Siargao", title: "Ruta por la isla y pádel", tags: ["naturaleza", "padel"], photo: `${F}/10.jpg`, highlights: [], description: "Ruta por Siargao: la **coconut road**, una **plantación de coco**, el **Maasin River**, **Magpupungko** y **Trogon's Perch**. Después, **pádel**." },
+  { day: 12, weekday: "", subtitle: "Siargao", title: "Sugba Lagoon, Kawhagan y Pamomoan", tags: ["playa", "naturaleza", "padel"], photo: `${F}/7.jpg`, highlights: [], description: "En van y barco: **Sugba Lagoon**, el banco de arena de **Kawhagan** y la playa de **Pamomoan**. Después, **pádel**." },
+  { day: 13, weekday: "", subtitle: "Siargao", title: "Día libre en Siargao", tags: ["libre", "playa"], photo: `${F}/2.jpg`, highlights: [], description: "Día libre: surf, playa, compras o piscina." },
+  { day: 14, weekday: "", subtitle: "Siargao", title: "Vuelo a Cebú y fin del viaje", tags: ["social"], photo: `${F}/10.jpg`, highlights: [], description: "Vuelo de Siargao a Cebú (no incluido). Fin del viaje." },
+];
+
+const filipinasIncluded = [
+  "Alojamiento en habitaciones privadas, máximo 2 personas, nunca con desconocidos",
+  "Van y traslados, y todos los ferrys",
+  "Todas las excursiones y actividades, con sus entradas",
+  "7 días de partidos de pádel: 3 en Bohol Padel Club y 4 en Padel and Palms (General Luna, Siargao)",
+  "Coordinador de Padel Travellers durante todo el viaje",
+];
+
+const filipinasNotIncluded = [
+  "Vuelos internacionales",
+  "Vuelos internos (Manila – Bohol, Cebú – Siargao y Siargao – Cebú)",
+  "Desayuno (se paga aparte en los alojamientos)",
+  "Comidas y cenas",
+  "Seguro de viaje (obligatorio)",
+  "Buceo opcional",
+];
+
 export const destinations: Destination[] = [
   {
     slug: "bali",
@@ -557,30 +630,30 @@ export const destinations: Destination[] = [
   {
     slug: "filipinas",
     name: "Filipinas",
-    status: "comingsoon",
-    shortPitch: "Próximamente — Moalboal, Siargao y Bohol.",
-    cardTagline: "Pádel · Moalboal · Siargao · Bohol",
+    status: "info",
+    shortPitch: "14 días por Bohol, Moalboal y Siargao: islas, snorkel, pádel y aventura.",
+    cardTagline: "Pádel · Bohol · Moalboal · Siargao",
     description:
-      "Pádel y travesía por las islas de Filipinas: Moalboal y su banco de sardinas, el surf de Siargao y las Chocolate Hills de Bohol. Lo estamos diseñando. Lista de espera abierta.",
-    hero: "/photos/filipinas/1.jpg",
-    heroAlt: "Aguas turquesas de Filipinas",
-    duration: "Por confirmar",
-    groupSize: "8–12 personas",
+      "14 días recorriendo Filipinas en grupo: Bohol y las Chocolate Hills, Moalboal y su banco de sardinas, y Siargao, la isla del surf. Con 7 días de partidos de pádel repartidos entre Bohol y Siargao.",
+    hero: "/photos/filipinas/10.jpg",
+    heroAlt: "Palmeras y playa de arena blanca en Filipinas",
+    duration: "14 días",
+    groupSize: "Grupo de 28 a 55 años",
     basePrice: "Por confirmar",
     solo: "Por confirmar",
-    deposit: "—",
-    trips: [],
+    deposit: "100€",
+    trips: filipinasTrips2027,
     highlights: [
-      { icon: "🤿", title: "Moalboal", text: "El banco de sardinas, las tortugas y las vistas desde el Osmeña Peak." },
-      { icon: "🏄", title: "Siargao", text: "La capital del surf de Filipinas: olas, lagunas y ambiente isleño." },
-      { icon: "🏝️", title: "Bohol", text: "Las Chocolate Hills, los tarseros y las playas de Panglao." },
+      { icon: "🏝️", title: "Bohol", text: "Balicasag, las Chocolate Hills y 3 días de pádel en Bohol Padel Club." },
+      { icon: "🤿", title: "Moalboal", text: "El banco de sardinas, las tortugas, Kawasan Falls y el Osmeña Peak." },
+      { icon: "🏄", title: "Siargao", text: "Island hopping, Sugba Lagoon, Magpupungko y 4 días de pádel en Padel and Palms." },
     ],
-    experiences: [],
-    itinerary: [],
-    gallery: ["/photos/filipinas/1.jpg", "/photos/filipinas/2.jpg", "/photos/filipinas/3.jpg"],
+    experiences: filipinasStops.flatMap((s) => s.spots),
+    itinerary: filipinasItinerary,
+    gallery: ["/photos/filipinas/10.jpg", "/photos/filipinas/2.jpg", "/photos/filipinas/4.jpg"],
     faqs: [],
-    included: [],
-    notIncluded: [],
+    included: filipinasIncluded,
+    notIncluded: filipinasNotIncluded,
   },
 ];
 

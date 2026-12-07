@@ -150,7 +150,7 @@ export default function LeadForm() {
           >
             <option value="bali">Bali 2027</option>
             <option value="indonesia">Indonesia 2027</option>
-            <option value="filipinas">Filipinas (lista de espera)</option>
+            <option value="filipinas">Filipinas 2027</option>
             <option value="aun-no-se">Aún no lo sé</option>
           </select>
         </label>
