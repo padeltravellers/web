@@ -8,7 +8,7 @@ import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { getDestination, filipinasStops, Experience } from "@/data/destinations";
 
-// Programa Pádel y Filipinas 2027 (4-17 julio). Precio por confirmar. Fotos provisionales (faltan las del viaje 2026).
+// Programa Pádel y Filipinas 2027 (4-17 julio). Precio por confirmar. Fotos del viaje 2026 en /photos/filipinas/2026.
 
 const TAG_LABEL: Record<string, { label: string; color: string }> = {
   padel:      { label: "Pádel",       color: "bg-pt-green text-white" },
@@ -20,9 +20,10 @@ const TAG_LABEL: Record<string, { label: string; color: string }> = {
 };
 
 const heroSlides = [
-  { src: "/photos/filipinas/10.jpg", alt: "Palmeras y playa de arena blanca en Filipinas" },
-  { src: "/photos/filipinas/2.jpg", alt: "Playa de aguas turquesas en Filipinas" },
-  { src: "/photos/filipinas/4.jpg", alt: "Playa en Filipinas" },
+  { src: "/photos/filipinas/2026/siargao-costa.jpg", alt: "Costa de Siargao con palmeras" },
+  { src: "/photos/filipinas/2026/chocolate-hills.jpg", alt: "Chocolate Hills en Bohol" },
+  { src: "/photos/filipinas/2026/osmena-peak.jpg", alt: "Vistas desde Osmeña Peak, Cebú" },
+  { src: "/photos/filipinas/2026/kawasan-grupo.jpg", alt: "El grupo en Kawasan Falls" },
 ];
 
 const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(msg)}`;
@@ -32,6 +33,9 @@ export const metadata = {
   title: "Filipinas · 14 días",
   description:
     "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 7 días de partidos de pádel, Sardine Run, Kawasan Falls e island hopping.",
+  openGraph: {
+    images: [{ url: "https://padeltravellers.com/og/filipinas.jpg", width: 1200, height: 630, alt: "Costa de Siargao — viaje Pádel y Filipinas 2027" }],
+  },
 };
 
 function SpotCard({ e }: { e: Experience }) {
@@ -141,7 +145,7 @@ export default function FilipinasPage() {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <div className="grid grid-cols-2 gap-3 lg:gap-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/filipinas/spots/moalboal.jpg" alt="Moalboal" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/filipinas/2026/kawasan-grupo.jpg" alt="El grupo en Kawasan Falls, Moalboal" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
                   <Img src="/photos/filipinas/spots/siargao.jpg" alt="Siargao" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
