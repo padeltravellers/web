@@ -32,7 +32,7 @@ const WA_INFO = wa("Hola! Me interesa el viaje Pádel y Filipinas 2027 (4-17 jul
 export const metadata = {
   title: "Filipinas · 14 días",
   description:
-    "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 7 días de partidos de pádel, Sardine Run, Kawasan Falls e island hopping.",
+    "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 6 días de partidos de pádel, snorkel con sardinas, Kawasan Falls e island hopping.",
   openGraph: {
     images: [{ url: "https://padeltravellers.com/og/filipinas.jpg", width: 1200, height: 630, alt: "Costa de Siargao — viaje Pádel y Filipinas 2027" }],
   },
@@ -107,7 +107,7 @@ export default function FilipinasPage() {
             {[
               ["14 días", "Bohol, Moalboal y Siargao"],
               ["4 – 17 julio", "una sola salida"],
-              ["7 días", "de partidos de pádel"],
+              ["6 días", "de partidos de pádel"],
               ["Coordinador", "con el grupo todo el viaje"],
             ].map(([a, b]) => (
               <div key={a}>
@@ -145,10 +145,10 @@ export default function FilipinasPage() {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <div className="grid grid-cols-2 gap-3 lg:gap-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/filipinas/2026/kawasan-grupo.jpg" alt="El grupo en Kawasan Falls, Moalboal" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/filipinas/2026/intro-kawasan.jpg" alt="El grupo en el cañón de Kawasan Falls, Moalboal" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/filipinas/spots/siargao.jpg" alt="Siargao" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/filipinas/2026/intro-maasin.jpg" alt="El grupo en canoa por el Maasin River, Siargao" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function FilipinasPage() {
                   <span className="font-display font-semibold text-pt-clay text-base md:text-xl shrink-0">{s.days}</span>
                 </div>
                 <p className="text-pt-muted mb-6 max-w-3xl">{s.text}</p>
-                <div className={`grid gap-5 lg:gap-6 sm:grid-cols-2 ${s.spots.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                <div className={`grid gap-5 lg:gap-6 sm:grid-cols-2 ${s.spots.length === 4 ? "lg:grid-cols-4" : s.spots.length === 2 ? "max-w-4xl mx-auto" : "lg:grid-cols-3"}`}>
                   {s.spots.map((e) => <SpotCard key={e.slug} e={e} />)}
                 </div>
               </div>
@@ -246,12 +246,12 @@ export default function FilipinasPage() {
             <div className="lg:col-span-6">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">El pádel</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl leading-[1.05] text-pt-green mb-6">
-                7 días de partidos
+                6 días de partidos
                 <br />
                 <span className="accent text-pt-clay">en dos islas</span>
               </h2>
               <p className="text-pt-muted text-lg leading-relaxed mb-4">
-                Jugamos 3 días en Bohol Padel Club y 4 días en Padel and Palms, en General Luna (Siargao). Son solo
+                Jugamos 2 días en Bohol Padel Club y 4 días en Padel and Palms, en General Luna (Siargao). Son solo
                 partidos con el grupo, sin clases.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed">
@@ -261,10 +261,10 @@ export default function FilipinasPage() {
             </div>
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 lg:gap-4">
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                <Img src="/photos/hero/5-grupo-padel.jpg" alt="Grupo de Padel Travellers jugando al pádel" fill className="object-cover" sizes="(max-width:1024px) 50vw, 25vw" style={{ objectPosition: "50% 80%" }} />
+                <Img src="/photos/filipinas/2026/padel-bohol-grupo.jpg" alt="El grupo en Bohol Padel Club" fill className="object-cover" sizes="(max-width:1024px) 50vw, 25vw" />
               </div>
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                <Img src="/photos/filipinas/spots/siargao.jpg" alt="Siargao" fill className="object-cover" sizes="(max-width:1024px) 50vw, 25vw" />
+                <Img src="/photos/filipinas/2026/padel-palms-pista.jpg" alt="Pista de Padel and Palms en Siargao" fill className="object-cover" sizes="(max-width:1024px) 50vw, 25vw" />
               </div>
             </div>
           </div>
