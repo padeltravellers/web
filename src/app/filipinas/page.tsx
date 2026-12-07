@@ -21,7 +21,7 @@ const TAG_LABEL: Record<string, { label: string; color: string }> = {
 
 const heroSlides = [
   { src: "/photos/filipinas/2026/siargao-costa.jpg", alt: "Costa de Siargao con palmeras" },
-  { src: "/photos/filipinas/2026/chocolate-hills.jpg", alt: "Chocolate Hills en Bohol" },
+  { src: "/photos/filipinas/web/chocolate-hills-2.jpg", alt: "Chocolate Hills en Bohol" },
   { src: "/photos/filipinas/2026/osmena-peak.jpg", alt: "Vistas desde Osmeña Peak, Cebú" },
   { src: "/photos/filipinas/2026/kawasan-grupo.jpg", alt: "El grupo en Kawasan Falls" },
 ];
@@ -50,6 +50,14 @@ function SpotCard({ e }: { e: Experience }) {
     </article>
   );
 }
+
+const A = "/photos/filipinas/web";
+const ALOJAMIENTOS = [
+  { zona: "Manila", noches: "1 noche", text: "Hotel en la ciudad para la primera noche, antes de volar a Bohol.", photos: [`${A}/manila-bahia.jpg`] },
+  { zona: "Bohol · Alona Beach", noches: "4 noches", text: "Hotel en la zona de Alona Beach, en Panglao.", photos: [`${A}/aloj-bohol.jpg`, `${A}/aloj-bohol-2.jpg`] },
+  { zona: "Moalboal", noches: "3 noches", text: "Resort frente al mar, con piscina.", photos: [`${A}/aloj-moalboal.jpg`, `${A}/aloj-moalboal-2.jpg`] },
+  { zona: "Siargao · General Luna", noches: "5 noches", text: "Alojamiento entre palmeras, con piscina, en General Luna.", photos: [`${A}/aloj-siargao.jpg`, `${A}/aloj-siargao-2.jpg`, `${A}/aloj-siargao-3.jpg`] },
+];
 
 const STEPS = [
   ["Escríbenos", "Cuéntanos qué te interesa y resolvemos todas tus dudas por WhatsApp."],
@@ -232,11 +240,6 @@ export default function FilipinasPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-8 text-sm text-pt-muted text-center max-w-2xl mx-auto">
-              La mayoría de las excursiones son de 8:00 a 17:00. Los vuelos internacionales e internos (Manila – Bohol,
-              Cebú – Siargao y Siargao – Cebú) no están incluidos. El orden de las actividades puede variar según el tiempo
-              y el mar.
-            </p>
           </div>
         </section>
 
@@ -272,13 +275,26 @@ export default function FilipinasPage() {
 
         {/* ALOJAMIENTO */}
         <section className="py-12 lg:py-14 px-6 lg:px-12 bg-pt-cream/40">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Alojamiento</p>
-            <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05] mb-5">13 noches en habitación privada</h2>
-            <p className="text-pt-muted text-lg leading-relaxed">
-              1 noche en Manila, 4 en Bohol (zona de Alona Beach), 3 en Moalboal y 5 en Siargao (General Luna). Habitaciones
-              privadas, con un máximo de 2 personas y nunca con desconocidos. El desayuno no está incluido.
-            </p>
+          <div className="max-w-7xl mx-auto">
+            <div className="max-w-3xl mx-auto text-center mb-10">
+              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Alojamiento</p>
+              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05] mb-5">13 noches en habitación privada</h2>
+              <p className="text-pt-muted text-lg leading-relaxed">
+                Habitaciones privadas, con un máximo de 2 personas y nunca con desconocidos. El desayuno no está incluido.
+              </p>
+            </div>
+            <div className="grid gap-5 lg:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {ALOJAMIENTOS.map((a) => (
+                <article key={a.zona} className="bg-white border border-pt-green/10 rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                  <PhotoCarousel photos={a.photos} alt={`Alojamiento en ${a.zona}`} aspectClass="aspect-[4/5] rounded-none" sizes="(max-width:1024px) 50vw, 25vw" />
+                  <div className="p-6">
+                    <p className="font-display uppercase tracking-[0.22em] text-[10px] text-pt-clay mb-2">{a.noches}</p>
+                    <h3 className="font-display font-bold text-xl text-pt-green mb-3 leading-tight">{a.zona}</h3>
+                    <p className="text-sm text-pt-muted leading-relaxed">{a.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
