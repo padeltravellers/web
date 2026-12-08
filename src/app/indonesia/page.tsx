@@ -22,17 +22,17 @@ const TAG_LABEL: Record<string, { label: string; color: string }> = {
 const heroSlides = [
   { src: "/photos/indonesia/ruta/bromo-humo.jpg", alt: "Volcán Bromo al amanecer" },
   { src: "/photos/indonesia/ruta/lombok-sur-aerea.jpg", alt: "Costa sur de Lombok" },
-  { src: "/photos/indonesia/spots/komodo.jpg", alt: "Parque Nacional de Komodo" },
+  { src: "/photos/indonesia/ruta/gili-aerea.jpg", alt: "Gili Trawangan desde el aire" },
   { src: "/photos/indonesia/spots/yogyakarta.jpg", alt: "Templo de Borobudur al amanecer" },
 ];
 
 const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(msg)}`;
-const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lombok y Komodo). ¿Me contáis más?");
+const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lombok y Gili T). ¿Me contáis más?");
 
 export const metadata = {
-  title: "Indonesia · 16 días",
+  title: "Indonesia · 14 días",
   description:
-    "Pádel e Indonesia 2027: 16 días en grupo por Java, Lombok y Komodo. Borobudur, el amanecer en el Bromo, 4 días de pádel en Lombok y 3 días en barco por Komodo. Salidas en julio y septiembre.",
+    "Pádel e Indonesia 2027: 14 días en grupo por Java, Lombok y Gili T. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 días de pádel. Salidas en julio y septiembre.",
   openGraph: {
     images: [{ url: "https://padeltravellers.com/og/indonesia.jpg", width: 1200, height: 630, alt: "Volcán Bromo al amanecer — viaje Pádel e Indonesia 2027" }],
   },
@@ -56,8 +56,7 @@ const STAYS = [
   { where: "Bromo", nights: "1 noche", text: "Hotel de madera de estilo javanés en las faldas del volcán, a unos 15 minutos de la entrada del parque, con vistas a las montañas." },
   { where: "Surabaya", nights: "1 noche", text: "Hotel de 4 estrellas en el centro de la ciudad, con piscina, restaurante, spa y gimnasio." },
   { where: "Kuta, Lombok", nights: "6 noches", text: "Hotel boutique de 4 estrellas de estilo mediterráneo y tropical, a pocos minutos a pie de la playa, con piscinas." },
-  { where: "Labuan Bajo", nights: "2 noches", text: "Hotel en pleno centro, con piscina en la azotea y un bar con vistas al mar y puestas de sol espectaculares." },
-  { where: "Parque Nacional de Komodo", nights: "2 noches", text: "Phinisi, el velero de madera tradicional de Indonesia, con camarotes con baño privado y aire acondicionado, pensión completa, snorkel y paddle board." },
+  { where: "Gili T", nights: "2 noches", text: "Hotel en Gili Trawangan, una isla sin coches donde todo se recorre a pie o en bici, entre playas y atardeceres." },
 ];
 
 const STEPS = [
@@ -74,7 +73,7 @@ export default function IndonesiaPage() {
   const blocks = [
     ["Java · 5 días", d.itinerary.slice(0, 5)],
     ["Lombok · 6 días", d.itinerary.slice(5, 11)],
-    ["Komodo · 5 días", d.itinerary.slice(11, 16)],
+    ["Gili T · 3 días", d.itinerary.slice(11, 14)],
   ] as const;
 
   return (
@@ -116,9 +115,9 @@ export default function IndonesiaPage() {
         <section className="bg-pt-green text-white">
           <div className="max-w-6xl mx-auto px-6 lg:px-12 py-5 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6 text-center">
             {[
-              ["16 días", "Java, Lombok y Komodo"],
+              ["14 días", "Java, Lombok y Gili T"],
               ["2 salidas", "julio y septiembre"],
-              ["4 días", "de pádel en Lombok"],
+              ["5 días", "de pádel"],
               ["Coordinador", "con el grupo todo el viaje"],
             ].map(([a, b]) => (
               <div key={a}>
@@ -140,13 +139,13 @@ export default function IndonesiaPage() {
                 <span className="accent text-pt-clay inline-block mt-1">de Bali</span>
               </h2>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
-                Esto no es un viaje organizado de los de siempre. Son 16 días recorriendo Indonesia con un grupo de gente
+                Esto no es un viaje organizado de los de siempre. Son 14 días recorriendo Indonesia con un grupo de gente
                 como tú, con ganas de jugar a pádel, descubrir y vivir una aventura de verdad.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
                 Empezamos en Java, entre los templos de Borobudur y Prambanan y el amanecer sobre el volcán Bromo. Seguimos
-                en Lombok, con pádel, playas, cascadas y las Secret Gili. Y terminamos navegando 3 días por el Parque
-                Nacional de Komodo.
+                en Lombok, con pádel, playas, cascadas y las Secret Gili. Y terminamos en Gili T, una pequeña isla sin
+                coches, con más pádel, snorkel entre tortugas y atardeceres frente al mar.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed">
                 Durante todo el viaje te acompaña un coordinador de Padel Travellers que vive en Bali y juega al pádel: en
@@ -159,7 +158,7 @@ export default function IndonesiaPage() {
                   <Img src="/photos/indonesia/ruta/prambanan.jpg" alt="Templo de Prambanan" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/indonesia/ruta/pink-beach.jpg" alt="Pink Beach, Komodo" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/indonesia/ruta/gili-columpio.jpg" alt="Atardecer en Gili T" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
               </div>
             </div>
@@ -193,7 +192,7 @@ export default function IndonesiaPage() {
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 text-center">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Itinerario</p>
-              <h2 className="font-display font-medium text-4xl md:text-6xl text-pt-green leading-tight">16 días. Día a día.</h2>
+              <h2 className="font-display font-medium text-4xl md:text-6xl text-pt-green leading-tight">14 días. Día a día.</h2>
               <p className="text-pt-muted mt-3">Pulsa cada día para ver el detalle.</p>
             </div>
 
@@ -244,8 +243,8 @@ export default function IndonesiaPage() {
               ))}
             </div>
             <p className="mt-8 text-sm text-pt-muted text-center max-w-2xl mx-auto">
-              Los vuelos internos (Surabaya – Lombok y Lombok – Labuan Bajo) no están incluidos. El orden de las actividades
-              puede variar según el tiempo y el mar.
+              El vuelo interno Surabaya – Lombok no está incluido. El orden de las actividades puede cambiar para
+              aprovechar mejor cada día.
             </p>
           </div>
         </section>
@@ -256,9 +255,9 @@ export default function IndonesiaPage() {
             <div className="lg:col-span-6">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">El pádel</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl leading-[1.05] text-pt-green mb-6">
-                4 días de partidos
+                5 días de pádel
                 <br />
-                <span className="accent text-pt-clay">en Lombok</span>
+                <span className="accent text-pt-clay">en Lombok y Gili T</span>
               </h2>
               <p className="text-pt-muted text-lg leading-relaxed mb-4">
                 Jugamos en Padel La Reunion, el primer club de pádel de Kuta, con 6 pistas panorámicas cubiertas e
@@ -266,7 +265,7 @@ export default function IndonesiaPage() {
               </p>
               <p className="text-pt-muted text-lg leading-relaxed">
                 Sea cual sea tu nivel, formamos parejas equilibradas para que cada partido sea igualado y todos disfruten.
-                Combinamos el pádel con playas, cascadas y excursiones. Y después, algo fresco en la cafetería del club.
+                Combinamos el pádel con playas, cascadas y excursiones, y el último día de pádel lo jugamos en Gili T.
               </p>
             </div>
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 lg:gap-4">
@@ -285,7 +284,7 @@ export default function IndonesiaPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-10">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Alojamiento</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">13 noches de hotel y 2 en barco</h2>
+              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">13 noches de hotel</h2>
               <p className="text-pt-muted mt-4 max-w-2xl mx-auto">Todos los hoteles con desayuno. Habitación compartida con tu acompañante o privada, como prefieras.</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -356,9 +355,8 @@ export default function IndonesiaPage() {
               que las sonrisas pesan más que el marcador y cenas entre desconocidos que acaban siendo amigos.
             </p>
             <p className="text-pt-muted text-lg leading-relaxed">
-              Indonesia es su gente, su cultura y su ritmo. Habrá algún trayecto largo, un madrugón para ver amanecer en el
-              Bromo y quizá un chaparrón tropical que cambie los planes. Si eso también te parece parte de la aventura, este
-              viaje es para ti.
+              Indonesia es su gente, su cultura y su ritmo: templos, volcanes, islas de agua turquesa y atardeceres que no se
+              olvidan. Si te apetece descubrirla jugando al pádel y en buena compañía, este viaje es para ti.
             </p>
           </div>
         </section>
@@ -393,7 +391,7 @@ export default function IndonesiaPage() {
           <div className="relative max-w-5xl mx-auto">
             <div className="text-center mb-10">
               <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/70">Salidas 2027</span>
-              <h2 className="font-display font-medium text-3xl md:text-5xl mt-2 leading-tight">Dos fechas, 16 días</h2>
+              <h2 className="font-display font-medium text-3xl md:text-5xl mt-2 leading-tight">Dos fechas, 14 días</h2>
             </div>
             <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
               {d.trips.map((t) => (
@@ -407,7 +405,7 @@ export default function IndonesiaPage() {
                     <span className="font-display uppercase tracking-[0.22em] text-[10px] text-pt-muted">{t.month}</span>
                   </div>
                   <div className="font-display font-semibold text-2xl leading-tight">{t.range}</div>
-                  <div className="text-sm text-pt-muted mt-1 mb-5">16 días · Java, Lombok y Komodo</div>
+                  <div className="text-sm text-pt-muted mt-1 mb-5">14 días · Java, Lombok y Gili T</div>
                   <span className="mt-auto inline-flex items-center gap-2 font-display font-semibold text-pt-clay group-hover:gap-3 transition-all">
                     Pedir información <span aria-hidden>→</span>
                   </span>

@@ -418,11 +418,11 @@ const baliGallery = [
 ];
 
 
-// === INDONESIA 2027 (programa Rev1, 2026-11-30). Precio pendiente de cerrar. ===
+// === INDONESIA 2027 (Rev1 30-nov; 8-dic: Gili T en lugar de Komodo, 14 días). Precio pendiente de cerrar. ===
 const R = "/photos/indonesia/ruta";
 export const indonesiaTrips2027 = [
-  { n: 1, range: "24 julio – 8 agosto", month: "Julio" },
-  { n: 2, range: "11 – 26 septiembre", month: "Septiembre" },
+  { n: 1, range: "24 julio – 6 agosto", month: "Julio" },
+  { n: 2, range: "12 – 25 septiembre", month: "Septiembre" },
 ];
 
 export const indonesiaStops: { region: string; days: string; text: string; spots: Experience[] }[] = [
@@ -433,7 +433,7 @@ export const indonesiaStops: { region: string; days: string; text: string; spots
     spots: [
       { slug: "borobudur", group: "turismo", title: "Borobudur, Mendut y Pawon", short: "Patrimonio de la Humanidad", text: "El templo budista más grande del mundo: nueve plataformas, más de 2.600 relieves y unas 500 estatuas de Buda, con los volcanes del valle de fondo. Junto a él, los pequeños templos de Mendut y Pawon.", photos: ["/photos/indonesia/spots/yogyakarta.jpg", `${R}/borobudur.jpg`] },
       { slug: "yogyakarta", group: "turismo", title: "Kraton, Taman Sari y Prambanan", short: "El corazón de Yogyakarta", text: "El palacio donde aún vive el sultán, su antiguo castillo de agua con piscinas y una mezquita subterránea, y Prambanan, el mayor conjunto de templos hindúes de Indonesia, con torres de casi 50 metros.", photos: [`${R}/prambanan.jpg`, `${R}/taman-sari.jpg`] },
-      { slug: "bromo", group: "actividades", title: "Amanecer en el Bromo", short: "Jeep 4x4 y guía local", text: "A las 2 de la madrugada salimos en jeep hacia el mirador de Penanjakan para ver amanecer sobre la caldera del Tengger, con el Bromo humeante en el centro y el Semeru al fondo. Después, el mar de arena y el borde del cráter.", photos: [`${R}/bromo-aerea.jpg`, `${R}/bromo-humo.jpg`, `${R}/bromo-crater.jpg`] },
+      { slug: "bromo", group: "actividades", title: "Amanecer en el Bromo", short: "Jeep 4x4 y guía local", text: "Subimos en jeep al mirador de Penanjakan para ver amanecer sobre la caldera del Tengger, con el Bromo humeante en el centro y el Semeru al fondo. Después, el mar de arena y el borde del cráter.", photos: [`${R}/bromo-aerea.jpg`, `${R}/bromo-humo.jpg`, `${R}/bromo-crater.jpg`] },
     ],
   },
   {
@@ -448,13 +448,13 @@ export const indonesiaStops: { region: string; days: string; text: string; spots
     ],
   },
   {
-    region: "Komodo",
-    days: "5 días",
-    text: "Tres días y dos noches navegando en un velero tradicional por el Parque Nacional de Komodo, saliendo desde Labuan Bajo.",
+    region: "Gili T",
+    days: "3 días",
+    text: "Terminamos el viaje en Gili Trawangan, una pequeña isla sin coches frente a la costa de Lombok, con pádel, playa y atardeceres.",
     spots: [
-      { slug: "padar", group: "actividades", title: "Padar y Pink Beach", short: "La vista más famosa de Indonesia", text: "Subida al mirador de Padar al amanecer, con tres bahías de colores entre colinas, y baño en Pink Beach, una de las pocas playas de arena rosa del mundo.", photos: [`${R}/padar.jpg`, `${R}/pink-beach.jpg`, `${R}/padar-atardecer-rosa.jpg`] },
-      { slug: "dragones", group: "actividades", title: "Dragones y mantas", short: "Komodo, Taka Makassar y Manta Point", text: "Paseo con ranger por la isla de Komodo para ver al dragón en su hábitat, baño en el banco de arena de Taka Makassar y snorkel donde se alimentan las mantas gigantes.", photos: [`${R}/dragon-komodo.jpg`, "/photos/indonesia/spots/komodo.jpg"] },
-      { slug: "barco", group: "actividades", title: "Noches a bordo", short: "Kalong, Sebayur y Kanawa", text: "Al atardecer, miles de murciélagos gigantes salen de los manglares de Kalong. Dormir fondeados entre islas, snorkel en los arrecifes de Sebayur y un último baño en Kanawa.", photos: [`${R}/kalong-murcielagos.jpg`, `${R}/labuan-bajo-atardecer.jpg`] },
+      { slug: "gili-padel", group: "actividades", title: "Pádel, playa y atardecer", short: "Llegada a la isla", text: "Cruzamos en barco a Gili T y pasamos el día entre pádel y playa. Al caer el sol, atardecer frente al mar con el volcán Agung de Bali en el horizonte.", photos: [`${R}/gili-aerea.jpg`, `${R}/gili-columpio.jpg`, `${R}/gili-playa.jpg`] },
+      { slug: "gili-snorkel", group: "actividades", title: "Snorkel entre tortugas", short: "Arrecifes y agua turquesa", text: "Las aguas de las Gili son famosas por sus tortugas marinas. Snorkel entre corales y peces de colores a pocos metros de la orilla.", photos: [`${R}/gili-tortuga.jpg`, `${R}/gili-aerea2.jpg`] },
+      { slug: "gili-bici", group: "actividades", title: "En bici por la isla", short: "Sin coches ni motos", text: "Gili T se recorre en bici: caminos de arena, playas tranquilas y pequeños cafés. Y para cerrar, el último atardecer todos juntos.", photos: [`${R}/gili-atardecer.jpg`, `${R}/gili-playa.jpg`] },
     ],
   },
 ];
@@ -463,35 +463,32 @@ const indonesiaItinerary: ItineraryDay[] = [
   { day: 1, weekday: "", subtitle: "Java", title: "Llegada a Yogyakarta", tags: ["cultura", "social"], photo: `${R}/taman-sari.jpg`, highlights: [], description: "Llegada a Yogyakarta, donde el coordinador os da la bienvenida. Check-in en el hotel y primer paseo por la ciudad más cultural de Java, con su batik, su arte y su vida callejera.\n\nPrimera cena con el grupo y a descansar." },
   { day: 2, weekday: "", subtitle: "Java", title: "Borobudur, Mendut y Pawon", tags: ["cultura"], photo: "/photos/indonesia/spots/yogyakarta.jpg", highlights: [], description: "Visitamos **Borobudur**, el templo budista más grande del mundo y Patrimonio de la Humanidad, con sus 2.600 relieves y unas 500 estatuas de Buda. Completamos el conjunto sagrado con los templos de **Mendut** y **Pawon**.\n\nPor la tarde, de vuelta en Yogyakarta, paseo por **Malioboro**, su calle más animada." },
   { day: 3, weekday: "", subtitle: "Java", title: "Kraton, Taman Sari y Prambanan", tags: ["cultura"], photo: `${R}/prambanan.jpg`, highlights: [], description: "Recorremos el **Kraton**, el palacio donde aún vive el sultán, y **Taman Sari**, su antiguo castillo de agua. Después de comer, **Prambanan**, el mayor complejo de templos hindúes de Indonesia, con torres de casi 50 metros.\n\nAl caer la tarde, regreso al hotel." },
-  { day: 4, weekday: "", subtitle: "Java", title: "Ruta hacia el Bromo", tags: ["naturaleza"], photo: `${R}/bromo-humo.jpg`, highlights: [], description: "Salimos de Yogyakarta en van privada, con paradas para comer y tomar un café. Por la tarde llegamos a nuestro hotel en **Cemoro Lawang**, en las faldas del Bromo y rodeado de montañas.\n\nToca acostarse pronto: el despertador suena de madrugada." },
-  { day: 5, weekday: "", subtitle: "Java", title: "Amanecer en el Bromo y Surabaya", tags: ["naturaleza"], photo: `${R}/bromo-aerea.jpg`, highlights: [], description: "A las 2 de la madrugada salimos en **jeep 4x4 con guía local** hacia el mirador de **Penanjakan** para ver amanecer sobre la caldera del Tengger. Después cruzamos el **mar de arena** y subimos a pie hasta el borde del cráter.\n\nDesayuno en el hotel y, a media mañana, traslado a **Surabaya**, donde pasamos la noche." },
+  { day: 4, weekday: "", subtitle: "Java", title: "Ruta hacia el Bromo", tags: ["naturaleza"], photo: `${R}/bromo-humo.jpg`, highlights: [], description: "Salimos de Yogyakarta en van privada, con paradas para comer y tomar un café. Por la tarde llegamos a nuestro hotel en **Cemoro Lawang**, en las faldas del Bromo y rodeado de montañas.\n\nCena tranquila y a descansar para el día siguiente." },
+  { day: 5, weekday: "", subtitle: "Java", title: "Amanecer en el Bromo y Surabaya", tags: ["naturaleza"], photo: `${R}/bromo-aerea.jpg`, highlights: [], description: "Subimos en **jeep 4x4 con guía local** al mirador de **Penanjakan** para ver amanecer sobre la caldera del Tengger. Después cruzamos el **mar de arena** y subimos a pie hasta el borde del cráter.\n\nDesayuno en el hotel y, a media mañana, traslado a **Surabaya**, donde pasamos la noche." },
   { day: 6, weekday: "", subtitle: "Lombok", title: "Vuelo a Lombok, beach club y pádel", tags: ["padel", "playa"], photo: `${R}/lombok-sur-aerea.jpg`, highlights: [], description: "Volamos a **Lombok** y nos instalamos en **Kuta**, nuestra base en la costa sur durante 6 noches. Descanso en un beach club y primera tarde de **pádel** con el grupo en **Padel La Reunion**." },
   { day: 7, weekday: "", subtitle: "Lombok", title: "Selong Belanak, Lancing y pádel", tags: ["playa", "padel"], photo: `${R}/selong-belanak.jpg`, highlights: [], description: "Mañana de playas: **Selong Belanak**, una bahía de aguas tranquilas perfecta para bañarse o probar el surf, y **Lancing**, salvaje y poco conocida. Comida en un warung local y, por la tarde, **pádel**." },
   { day: 8, weekday: "", subtitle: "Lombok", title: "Secret Gili", tags: ["playa", "naturaleza"], photo: `${R}/secret-gili.jpg`, highlights: [], description: "Día en barca por las **Secret Gili**, pequeñas islas de arena blanca lejos de las multitudes, con paradas para hacer **snorkel** entre corales y bañarse en playas casi desiertas.\n\nTerminamos con una **cena frente al mar** viendo la puesta de sol." },
   { day: 9, weekday: "", subtitle: "Lombok", title: "Cascadas de Tetebatu y Benang Kelambu", tags: ["naturaleza", "padel"], photo: `${R}/benang-kelambu.jpg`, highlights: [], description: "Paseo entre arrozales en terrazas a los pies del volcán Rinjani hasta las cascadas de **Tetebatu**, con baño en sus pozas, y visita a **Benang Kelambu**, una de las cascadas más bonitas de Lombok.\n\nVolvemos a la costa para jugar al **pádel** por la tarde." },
   { day: 10, weekday: "", subtitle: "Lombok", title: "Tanjung Aan y pádel", tags: ["playa", "padel"], photo: `${R}/tanjung-aan.jpg`, highlights: [], description: "Mañana en **Tanjung Aan**, una gran bahía de arena fina y agua turquesa. Justo al lado, la colina de **Merese**, uno de los mejores miradores de la isla.\n\nPor la tarde, último día de **pádel** con el grupo." },
   { day: 11, weekday: "", subtitle: "Lombok", title: "Día libre", tags: ["libre"], photo: `${R}/lombok-palmeras.jpg`, highlights: [], description: "Día para disfrutar Lombok a tu manera: **surf** en las escuelas de Kuta, un **masaje** o una tarde de spa, una clase de **yoga**, más **pádel** en La Reunion o un **beach club** hasta el atardecer.\n\nEstas actividades no están incluidas. El coordinador os ayuda con toda la información." },
-  { day: 12, weekday: "", subtitle: "Komodo", title: "Vuelo a Labuan Bajo y atardecer", tags: ["social"], photo: `${R}/labuan-bajo-atardecer.jpg`, highlights: [], description: "Volamos a **Labuan Bajo**, en la isla de Flores, la puerta del Parque Nacional de Komodo. Noche en un hotel del centro con piscina en la azotea y una de las mejores puestas de sol del viaje." },
-  { day: 13, weekday: "", subtitle: "Komodo", title: "Barco: Kelor, Menjerite y Kalong", tags: ["naturaleza", "playa"], photo: `${R}/kalong-murcielagos.jpg`, highlights: [], description: "Embarcamos en un **phinisi**, el velero de madera tradicional de Indonesia. Primeras vistas del parque desde **Kelor** y snorkel entre corales en **Menjerite**.\n\nAl atardecer, frente a **Kalong**, miles de murciélagos gigantes salen de los manglares. Cena y primera noche a bordo." },
-  { day: 14, weekday: "", subtitle: "Komodo", title: "Barco: Padar, Pink Beach y Komodo", tags: ["naturaleza", "playa"], photo: `${R}/padar.jpg`, highlights: [], description: "Amanecer en el mirador de **Padar**, la vista más famosa de Indonesia. Baño en **Pink Beach**, paseo con ranger por la **isla de Komodo** para ver al dragón, el banco de arena de **Taka Makassar** y snorkel en **Manta Point**.\n\nCena y segunda noche a bordo." },
-  { day: 15, weekday: "", subtitle: "Komodo", title: "Barco: Sebayur, Kanawa y Labuan Bajo", tags: ["playa"], photo: `${R}/playa-turquesa.jpg`, highlights: [], description: "Snorkel en los arrecifes de **Sebayur** y último baño en **Kanawa**, una pequeña isla de arena blanca. Por la tarde desembarcamos en Labuan Bajo para una última puesta de sol todos juntos." },
-  { day: 16, weekday: "", subtitle: "Komodo", title: "Vuelo de regreso", tags: ["social"], photo: `${R}/padar-atardecer-rosa.jpg`, highlights: [], description: "Fin del viaje. Vuelo de regreso a casa con nuevos amigos y muchos recuerdos." },
+  { day: 12, weekday: "", subtitle: "Gili T", title: "Gili T: pádel, playa y atardecer", tags: ["padel", "playa"], photo: `${R}/gili-columpio.jpg`, highlights: [], description: "Cruzamos en barco a **Gili Trawangan**, una pequeña isla sin coches frente a la costa de Lombok. Día de **pádel** y **playa** con el grupo.\n\nAl caer el sol, **atardecer** frente al mar con el volcán Agung de Bali en el horizonte." },
+  { day: 13, weekday: "", subtitle: "Gili T", title: "Snorkel, bici y atardecer", tags: ["playa", "naturaleza"], photo: `${R}/gili-tortuga.jpg`, highlights: [], description: "**Snorkel** entre corales y tortugas marinas en las aguas turquesa de la isla. Después, recorremos la isla en **bici** por sus caminos de arena.\n\nTerminamos con el último **atardecer** todos juntos." },
+  { day: 14, weekday: "", subtitle: "Gili T", title: "Regreso a casa", tags: ["social"], photo: `${R}/gili-aerea.jpg`, highlights: [], description: "Barco de vuelta a Lombok y traslado al aeropuerto. Fin del viaje: regreso a casa con nuevos amigos y muchos recuerdos." },
 ];
 
 const indonesiaIncluded = [
-  "13 noches de hotel con desayuno y 2 noches en barco por Komodo",
-  "4 días de partidos de pádel con el grupo en Padel La Reunion (Lombok)",
-  "Barco de 3 días con pensión completa, guía local y equipo de snorkel",
+  "13 noches de hotel con desayuno",
+  "5 días de pádel con el grupo: 4 en Padel La Reunion (Lombok) y 1 en Gili T",
   "Van privada con conductor y todos los traslados por tierra de la ruta",
   "Jeep 4x4 y guía local para el amanecer en el Bromo",
-  "Todas las actividades y entradas, incluidas las tasas del Parque Nacional de Komodo",
+  "Todas las actividades y entradas del programa",
   "Coordinador de Padel Travellers durante todo el viaje",
 ];
 
 const indonesiaNotIncluded = [
   "Vuelos internacionales de ida y vuelta",
-  "Vuelos internos (Surabaya – Lombok y Lombok – Labuan Bajo)",
-  "Comidas, cenas y bebidas (salvo en el barco)",
+  "Vuelo interno Surabaya – Lombok",
+  "Comidas, cenas y bebidas",
   "Seguro de viaje (obligatorio)",
   "Visado de Indonesia (unos 30 €)",
   "Todo lo que no se mencione en «Incluido»",
@@ -603,13 +600,13 @@ export const destinations: Destination[] = [
     slug: "indonesia",
     name: "Indonesia",
     status: "info",
-    shortPitch: "16 días por Java, Lombok y Komodo: templos, volcanes, pádel y 3 días en barco.",
-    cardTagline: "Pádel · Java · Lombok · Komodo",
+    shortPitch: "14 días por Java, Lombok y Gili T: templos, volcanes, playas y pádel.",
+    cardTagline: "Pádel · Java · Lombok · Gili T",
     description:
-      "16 días recorriendo Indonesia en grupo: los templos de Borobudur y Prambanan, el amanecer sobre el volcán Bromo, playas, cascadas y pádel en Lombok, y 3 días en barco por el Parque Nacional de Komodo.",
+      "14 días recorriendo Indonesia en grupo: los templos de Borobudur y Prambanan, el amanecer sobre el volcán Bromo, playas, cascadas y pádel en Lombok, y un final de viaje en Gili T, la isla sin coches.",
     hero: "/photos/indonesia/ruta/bromo-humo.jpg",
     heroAlt: "Volcán Bromo al amanecer",
-    duration: "16 días",
+    duration: "14 días",
     groupSize: "Mínimo 8 personas",
     basePrice: "Por confirmar",
     solo: "Por confirmar",
@@ -618,11 +615,11 @@ export const destinations: Destination[] = [
     highlights: [
       { icon: "🛕", title: "Java", text: "Borobudur, Prambanan y el amanecer sobre el volcán Bromo." },
       { icon: "🎾", title: "Lombok", text: "Playas, cascadas, las Secret Gili y 4 días de pádel en Padel La Reunion." },
-      { icon: "🦎", title: "Komodo", text: "3 días en barco: Padar, Pink Beach, los dragones y snorkel con mantas." },
+      { icon: "🐢", title: "Gili T", text: "Pádel, snorkel entre tortugas, bici por la isla y atardeceres." },
     ],
     experiences: indonesiaStops.flatMap((s) => s.spots),
     itinerary: indonesiaItinerary,
-    gallery: ["/photos/indonesia/ruta/padar.jpg", "/photos/indonesia/ruta/bromo-aerea.jpg", "/photos/indonesia/ruta/tanjung-aan.jpg"],
+    gallery: ["/photos/indonesia/ruta/gili-aerea.jpg", "/photos/indonesia/ruta/bromo-aerea.jpg", "/photos/indonesia/ruta/tanjung-aan.jpg"],
     faqs: [],
     included: indonesiaIncluded,
     notIncluded: indonesiaNotIncluded,
