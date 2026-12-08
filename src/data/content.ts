@@ -127,7 +127,7 @@ export const baliExperiences = [
     short: "Luwak, té y vistas",
     text:
       "Visita a una plantación tradicional con cata de cafés y tés locales. Pequeña, sin masas turísticas, justo lo que toca tras una mañana de pádel.",
-    photos: ["/photos/bali/plantacion-cafe/1.jpg", "/photos/bali/plantacion-cafe/2.jpg"],
+    photos: ["/photos/bali/cafe/1.jpg", "/photos/bali/cafe/2.jpg"],
   },
   {
     slug: "surf",
