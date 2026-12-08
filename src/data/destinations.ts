@@ -487,7 +487,7 @@ const indonesiaIncluded = [
 
 const indonesiaNotIncluded = [
   "Vuelos internacionales de ida y vuelta",
-  "Vuelo interno Surabaya – Lombok",
+  "Vuelo interno Surabaya – Lombok (55 €)",
   "Comidas, cenas y bebidas",
   "Seguro de viaje (obligatorio)",
   "Visado de Indonesia (unos 30 €)",
