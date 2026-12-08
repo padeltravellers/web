@@ -55,11 +55,11 @@ const HT = "/photos/indonesia/hoteles";
 const STAYS = [
   {
     where: "Yogyakarta",
-    name: "FortunaSuites Malioboro",
+    name: "1O1 STYLE Yogyakarta Malioboro",
     nights: "3 noches",
-    text: "Hotel de 4 estrellas a unos 15 minutos a pie de Malioboro, con piscina infinita en la azotea y vistas a toda la ciudad.",
-    tags: ["Piscina infinita", "Spa", "Gimnasio"],
-    photos: [`${HT}/yogya-piscina.jpg`, `${HT}/yogya-habitacion.jpg`, `${HT}/yogya-lobby.jpg`],
+    text: "Hotel de 4 estrellas en pleno centro, cerca de Malioboro, con piscina en lo alto y vistas a toda la ciudad, gimnasio y un buen desayuno buffet.",
+    tags: ["Piscina con vistas", "Gimnasio", "Desayuno buffet"],
+    photos: [`${HT}/yogya-piscina.jpg`, `${HT}/yogya-habitacion.jpg`, `${HT}/yogya-lobby.jpg`, `${HT}/yogya-hotel.jpg`],
     wide: false,
   },
   {
@@ -91,11 +91,11 @@ const STAYS = [
   },
   {
     where: "Gili T",
-    name: "Dejavu Hotel",
+    name: "Home Dejavu",
     nights: "2 noches",
-    text: "En Gili Trawangan, junto a la playa, con piscina y jardín. Una isla sin coches donde todo se recorre a pie o en bici, entre playas y atardeceres.",
-    tags: ["Piscina", "Junto a la playa", "Isla sin coches"],
-    photos: [`${HT}/gili-piscina.jpg`, `${HT}/gili-habitacion.jpg`, "/photos/indonesia/ruta/gili-atardecer.jpg"],
+    text: "Hotel con encanto de madera y piedra entre jardines tropicales, cerca de la playa y del puerto de Gili Trawangan, con piscina, jacuzzi y habitaciones con terraza. Sus huéspedes le dan un 9 sobre 10.",
+    tags: ["Piscina", "Jacuzzi", "9/10 en Booking"],
+    photos: [`${HT}/gili-piscina.jpg`, `${HT}/gili-habitacion.jpg`, `${HT}/gili-noche.jpg`, `${HT}/gili-bano.jpg`],
     wide: true,
   },
 ];
