@@ -33,7 +33,7 @@ const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lo
 export const metadata = {
   title: "Indonesia · 14 días",
   description:
-    "Pádel e Indonesia 2027: 14 días en grupo por Java, Lombok y Gili Trawangan. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 días de pádel. Salidas en julio y septiembre.",
+    "Pádel e Indonesia 2027: 14 días en grupo por Java, Lombok y Gili Trawangan. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 partidos de pádel. Salidas en julio y septiembre.",
   openGraph: {
     images: [{ url: "https://padeltravellers.com/og/indonesia.jpg", width: 1200, height: 630, alt: "Volcán Bromo al amanecer — viaje Pádel e Indonesia 2027" }],
   },
@@ -293,7 +293,7 @@ export default function IndonesiaPage() {
             <div className="lg:col-span-6">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">El pádel</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl leading-[1.05] text-pt-green mb-6">
-                5 días de pádel
+                5 partidos de pádel
                 <br />
                 <span className="accent text-pt-clay">en Lombok y Gili T</span>
               </h2>

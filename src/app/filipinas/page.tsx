@@ -33,7 +33,7 @@ const WA_INFO = wa("Hola! Me interesa el viaje Pádel y Filipinas 2027 (4-17 jul
 export const metadata = {
   title: "Filipinas · 14 días",
   description:
-    "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 6 días de partidos de pádel, snorkel con sardinas, Kawasan Falls e island hopping.",
+    "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 6 partidos de pádel, snorkel con sardinas, Kawasan Falls e island hopping.",
   openGraph: {
     images: [{ url: "https://padeltravellers.com/og/filipinas.jpg", width: 1200, height: 630, alt: "Costa de Siargao — viaje Pádel y Filipinas 2027" }],
   },
@@ -250,7 +250,7 @@ export default function FilipinasPage() {
             <div className="lg:col-span-6">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">El pádel</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl leading-[1.05] text-pt-green mb-6">
-                6 días de partidos
+                6 partidos de pádel
                 <br />
                 <span className="accent text-pt-clay">en dos islas</span>
               </h2>

@@ -478,7 +478,7 @@ const indonesiaItinerary: ItineraryDay[] = [
 
 const indonesiaIncluded = [
   "13 noches de hotel con desayuno",
-  "5 días de pádel con el grupo: 4 en Padel La Reunion (Lombok) y 1 en Gili Trawangan",
+  "5 partidos de pádel con el grupo: 4 en Padel La Reunion (Lombok) y 1 en Gili Trawangan",
   "Van privada con conductor y todos los traslados por tierra de la ruta",
   "Jeep 4x4 y guía local para el amanecer en el Bromo",
   "Todas las actividades y entradas del programa",
@@ -506,7 +506,7 @@ export const filipinasStops: { region: string; days: string; text: string; spots
     days: "4 noches · Alona Beach",
     text: "Playas, Balicasag, las Chocolate Hills y pádel en Bohol Padel Club.",
     spots: [
-      { slug: "bohol-padel", group: "padel", title: "Pádel en Bohol", short: "2 días de partidos", text: "Dos días de partidos con el grupo en Bohol Padel Club.", photos: [`${F}/2026/padel-bohol-grupo.jpg`, `${F}/2026/padel-bohol-noche.jpg`] },
+      { slug: "bohol-padel", group: "padel", title: "Pádel en Bohol", short: "2 partidos de pádel", text: "Dos partidos con el grupo en Bohol Padel Club.", photos: [`${F}/2026/padel-bohol-grupo.jpg`, `${F}/2026/padel-bohol-noche.jpg`] },
       { slug: "balicasag", group: "actividades", title: "Balicasag", short: "Isla y snorkel", text: "Día de isla en Balicasag, en barco y con snorkel entre corales.", photos: [`${F}/web/balicasag-aerea.jpg`, `${F}/2026/balicasag-snorkel.jpg`, `${F}/web/tortuga-coral.jpg`, `${F}/2026/balicasag-grupo.jpg`] },
       { slug: "tour-bohol", group: "turismo", title: "Tour por Bohol", short: "Con las Chocolate Hills", text: "Recorrido por la isla con traslado, las Chocolate Hills y otras paradas, y pádel.", photos: [`${F}/web/chocolate-hills.jpg`, `${F}/2026/chocolate-hills.jpg`, `${F}/2026/tour-bohol.jpg`] },
     ],
@@ -523,9 +523,9 @@ export const filipinasStops: { region: string; days: string; text: string; spots
   {
     region: "Siargao",
     days: "5 noches · General Luna",
-    text: "Lagunas, bancos de arena, playas y 4 días de pádel en Padel and Palms.",
+    text: "Lagunas, bancos de arena, playas y 4 partidos de pádel en Padel and Palms.",
     spots: [
-      { slug: "siargao-padel", group: "padel", title: "Pádel en Siargao", short: "4 días de partidos", text: "Cuatro días de partidos con el grupo en Padel and Palms, en General Luna.", photos: [`${F}/2026/padel-palms-pista.jpg`, `${F}/2026/padel-palms-entrada.jpg`] },
+      { slug: "siargao-padel", group: "padel", title: "Pádel en Siargao", short: "4 partidos de pádel", text: "Cuatro partidos con el grupo en Padel and Palms, en General Luna.", photos: [`${F}/2026/padel-palms-pista.jpg`, `${F}/2026/padel-palms-entrada.jpg`] },
       { slug: "island-hopping", group: "actividades", title: "Island hopping", short: "En barco entre islas", text: "Un día en barco saltando entre islas, con pádel después.", photos: [`${F}/web/sandbar-siargao.jpg`, `${F}/2026/island-hopping.jpg`, `${F}/web/isla-siargao.jpg`] },
       { slug: "ruta-siargao", group: "turismo", title: "Ruta por la isla", short: "Coconut road, Magpupungko…", text: "Coconut road, plantación de coco, Maasin River, Magpupungko y Trogon's Perch.", photos: [`${F}/web/coconut-road.jpg`, `${F}/2026/magpupungko.jpg`, `${F}/2026/maasin.jpg`, `${F}/2026/siargao-palmeras.jpg`] },
       { slug: "sugba", group: "actividades", title: "Sugba Lagoon y Kawhagan", short: "Traslado y barco", text: "Sugba Lagoon, el banco de arena de Kawhagan y la playa de Pamomoan, con traslado y barco.", photos: [`${F}/2026/sugba.jpg`, `${F}/2026/sugba-grupo.jpg`] },
@@ -554,7 +554,7 @@ const filipinasIncluded = [
   "Alojamiento en habitaciones privadas, máximo 2 personas, nunca con desconocidos",
   "Traslados y todos los ferrys",
   "Todas las excursiones y actividades, con sus entradas",
-  "6 días de partidos de pádel: 2 en Bohol Padel Club y 4 en Padel and Palms (General Luna, Siargao)",
+  "6 partidos de pádel: 2 en Bohol Padel Club y 4 en Padel and Palms (General Luna, Siargao)",
   "Coordinador de Padel Travellers durante todo el viaje",
 ];
 
@@ -614,7 +614,7 @@ export const destinations: Destination[] = [
     trips: indonesiaTrips2027,
     highlights: [
       { icon: "🛕", title: "Java", text: "Borobudur, Prambanan y el amanecer sobre el volcán Bromo." },
-      { icon: "🎾", title: "Lombok", text: "Playas, cascadas, las Secret Gili y 4 días de pádel en Padel La Reunion." },
+      { icon: "🎾", title: "Lombok", text: "Playas, cascadas, las Secret Gili y 4 partidos de pádel en Padel La Reunion." },
       { icon: "🐢", title: "Gili T", text: "Pádel, snorkel entre tortugas, bici por la isla y atardeceres." },
     ],
     experiences: indonesiaStops.flatMap((s) => s.spots),
@@ -631,7 +631,7 @@ export const destinations: Destination[] = [
     shortPitch: "14 días por Bohol, Moalboal y Siargao: islas, snorkel, pádel y aventura.",
     cardTagline: "Pádel · Bohol · Moalboal · Siargao",
     description:
-      "14 días recorriendo Filipinas en grupo: Bohol y las Chocolate Hills, Moalboal y su banco de sardinas, y Siargao, la isla del surf. Con 6 días de partidos de pádel repartidos entre Bohol y Siargao.",
+      "14 días recorriendo Filipinas en grupo: Bohol y las Chocolate Hills, Moalboal y su banco de sardinas, y Siargao, la isla del surf. Con 6 partidos de pádel repartidos entre Bohol y Siargao.",
     hero: "/photos/filipinas/2026/siargao-costa.jpg",
     heroAlt: "Palmeras y playa de arena blanca en Filipinas",
     duration: "14 días",
@@ -641,9 +641,9 @@ export const destinations: Destination[] = [
     deposit: "100€",
     trips: filipinasTrips2027,
     highlights: [
-      { icon: "🏝️", title: "Bohol", text: "Balicasag, las Chocolate Hills y 2 días de pádel en Bohol Padel Club." },
+      { icon: "🏝️", title: "Bohol", text: "Balicasag, las Chocolate Hills y 2 partidos de pádel en Bohol Padel Club." },
       { icon: "🤿", title: "Moalboal", text: "El banco de sardinas, las tortugas, Kawasan Falls y el Osmeña Peak." },
-      { icon: "🏄", title: "Siargao", text: "Island hopping, Sugba Lagoon, Magpupungko y 4 días de pádel en Padel and Palms." },
+      { icon: "🏄", title: "Siargao", text: "Island hopping, Sugba Lagoon, Magpupungko y 4 partidos de pádel en Padel and Palms." },
     ],
     experiences: filipinasStops.flatMap((s) => s.spots),
     itinerary: filipinasItinerary,
