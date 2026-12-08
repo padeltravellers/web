@@ -51,12 +51,53 @@ function SpotCard({ e }: { e: Experience }) {
   );
 }
 
+const HT = "/photos/indonesia/hoteles";
 const STAYS = [
-  { where: "Yogyakarta", nights: "3 noches", text: "Hotel de 4 estrellas a unos 15 minutos a pie de Malioboro, con piscina infinita en la azotea, gimnasio y spa." },
-  { where: "Bromo", nights: "1 noche", text: "Hotel de madera de estilo javanés en las faldas del volcán, a unos 15 minutos de la entrada del parque, con vistas a las montañas." },
-  { where: "Surabaya", nights: "1 noche", text: "Hotel de 4 estrellas en el centro de la ciudad, con piscina, restaurante, spa y gimnasio." },
-  { where: "Kuta, Lombok", nights: "6 noches", text: "Hotel boutique de 4 estrellas de estilo mediterráneo y tropical, a pocos minutos a pie de la playa, con piscinas." },
-  { where: "Gili T", nights: "2 noches", text: "Hotel en Gili Trawangan, una isla sin coches donde todo se recorre a pie o en bici, entre playas y atardeceres." },
+  {
+    where: "Yogyakarta",
+    name: "FortunaSuites Malioboro",
+    nights: "3 noches",
+    text: "Hotel de 4 estrellas a unos 15 minutos a pie de Malioboro, con piscina infinita en la azotea y vistas a toda la ciudad.",
+    tags: ["Piscina infinita", "Spa", "Gimnasio"],
+    photos: [`${HT}/yogya-piscina.jpg`, `${HT}/yogya-habitacion.jpg`, `${HT}/yogya-lobby.jpg`],
+    wide: false,
+  },
+  {
+    where: "Bromo",
+    name: "Bawangan Bromo Hotel",
+    nights: "1 noche",
+    text: "Hotel de madera de estilo javanés en las faldas del volcán, a unos 15 minutos de la entrada del parque, con vistas a las montañas.",
+    tags: ["Estilo javanés", "Vistas a las montañas"],
+    photos: [`${HT}/bromo-habitacion.jpg`, "/photos/indonesia/ruta/bromo-volcan.jpg"],
+    wide: false,
+  },
+  {
+    where: "Surabaya",
+    name: "Platinum Hotel Tunjungan",
+    nights: "1 noche",
+    text: "Hotel de 4 estrellas en pleno centro de la ciudad, con piscina infinita en la azotea, spa y gimnasio.",
+    tags: ["Piscina en la azotea", "Spa", "Gimnasio"],
+    photos: [`${HT}/surabaya-piscina.jpg`, `${HT}/surabaya-habitacion.jpg`, `${HT}/surabaya-hotel.jpg`],
+    wide: false,
+  },
+  {
+    where: "Kuta, Lombok",
+    name: "El Tropico Boutique Hotel",
+    nights: "6 noches",
+    text: "Hotel boutique de 4 estrellas de estilo mediterráneo y tropical, a 7 minutos a pie de la playa de Kuta. Nuestra casa en Lombok, con tres piscinas para descansar entre partido y partido.",
+    tags: ["3 piscinas", "A 7 min de la playa", "Boutique"],
+    photos: [`${HT}/lombok-piscina.jpg`, `${HT}/lombok-piscina-2.jpg`, `${HT}/lombok-habitacion.jpg`],
+    wide: true,
+  },
+  {
+    where: "Gili T",
+    name: "Dejavu Hotel",
+    nights: "2 noches",
+    text: "En Gili Trawangan, junto a la playa, con piscina y jardín. Una isla sin coches donde todo se recorre a pie o en bici, entre playas y atardeceres.",
+    tags: ["Piscina", "Junto a la playa", "Isla sin coches"],
+    photos: [`${HT}/gili-piscina.jpg`, `${HT}/gili-habitacion.jpg`, "/photos/indonesia/ruta/gili-atardecer.jpg"],
+    wide: true,
+  },
 ];
 
 const STEPS = [
@@ -242,10 +283,6 @@ export default function IndonesiaPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-8 text-sm text-pt-muted text-center max-w-2xl mx-auto">
-              El vuelo interno Surabaya – Lombok no está incluido. El orden de las actividades puede cambiar para
-              aprovechar mejor cada día.
-            </p>
           </div>
         </section>
 
@@ -281,21 +318,41 @@ export default function IndonesiaPage() {
 
         {/* ALOJAMIENTO */}
         <section className="py-12 lg:py-14 px-6 lg:px-12 bg-pt-cream/40">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <div className="text-center mb-10">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Alojamiento</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">13 noches de hotel</h2>
-              <p className="text-pt-muted mt-4 max-w-2xl mx-auto">Todos los hoteles con desayuno. Habitación compartida con tu acompañante o privada, como prefieras.</p>
+              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">13 noches en hoteles con encanto</h2>
+              <p className="text-pt-muted text-lg mt-4 max-w-2xl mx-auto">Piscinas infinitas, un hotel boutique a un paso de la playa y una isla sin coches para terminar. Todos con desayuno, en habitación compartida con tu acompañante o privada, como prefieras.</p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {STAYS.map((s) => (
-                <div key={s.where} className="bg-white rounded-2xl p-6 border border-pt-green/10">
-                  <div className="flex items-baseline justify-between gap-3 mb-2">
-                    <h3 className="font-display font-bold text-lg text-pt-green leading-tight">{s.where}</h3>
-                    <span className="font-display uppercase tracking-[0.14em] text-[11px] text-pt-clay shrink-0">{s.nights}</span>
+            <div className="grid gap-5 lg:gap-6 sm:grid-cols-2 lg:grid-cols-6">
+              {STAYS.map((h) => (
+                <article
+                  key={h.where}
+                  className={`group bg-white border border-pt-green/10 rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ${h.wide ? "lg:col-span-3" : "lg:col-span-2"}`}
+                >
+                  <div className="relative">
+                    <PhotoCarousel
+                      photos={h.photos}
+                      alt={`${h.name}, ${h.where}`}
+                      aspectClass={`${h.wide ? "aspect-[4/3] lg:aspect-[16/10]" : "aspect-[4/3]"} rounded-none`}
+                      sizes={h.wide ? "(max-width:1024px) 50vw, 50vw" : "(max-width:1024px) 50vw, 33vw"}
+                    />
+                    <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full bg-pt-green/90 backdrop-blur px-3.5 py-1.5 font-display uppercase tracking-[0.14em] text-[11px] font-semibold text-white">
+                      {h.where} · {h.nights}
+                    </span>
                   </div>
-                  <p className="text-sm text-pt-muted leading-relaxed">{s.text}</p>
-                </div>
+                  <div className="p-6 lg:p-7">
+                    <h3 className="font-display font-bold text-2xl text-pt-green leading-tight mb-3">{h.name}</h3>
+                    <p className="text-pt-muted leading-relaxed mb-4">{h.text}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {h.tags.map((t) => (
+                        <span key={t} className="rounded-full bg-pt-cream/70 px-3 py-1 text-xs font-medium text-pt-green">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
