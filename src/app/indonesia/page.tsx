@@ -69,7 +69,7 @@ const STAYS = [
     nights: "1 noche",
     text: "Hotel de madera de estilo javanés en las faldas del volcán, a unos 15 minutos de la entrada del parque, con vistas a las montañas.",
     tags: ["Estilo javanés", "Vistas a las montañas"],
-    photos: [`${HT}/bromo-habitacion.jpg`, "/photos/indonesia/ruta/bromo-volcan.jpg"],
+    photos: [`${HT}/bromo-habitacion.jpg`, `${HT}/bromo-cama.jpg`, `${HT}/bromo-hotel.jpg`, "/photos/indonesia/ruta/bromo-volcan.jpg"],
     wide: false,
   },
   {
