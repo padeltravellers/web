@@ -10,10 +10,24 @@ import Link from "next/link";
 const ENDPOINT = process.env.NEXT_PUBLIC_BOOKING_ENDPOINT || "";
 const MAX = 12;
 
-type Trip = { n: number; range: string; month: string };
+type Trip = { n: number; range: string; month: string; shared?: string; privada?: string };
 type Plaza = { codigo: string; libres: number; estado: string };
 
-export default function TripCards({ trips, prefix = "BALI", bookHref = "/reservar/" }: { trips: Trip[]; prefix?: string; bookHref?: string }) {
+// Indonesia y Filipinas (sin reserva online): `hrefs` lleva cada tarjeta a WhatsApp, `gridClass` ajusta la rejilla
+// y, si la salida trae `shared`/`privada`, la tarjeta muestra los dos precios.
+export default function TripCards({
+  trips,
+  prefix = "BALI",
+  bookHref = "/reservar/",
+  hrefs,
+  gridClass = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+}: {
+  trips: Trip[];
+  prefix?: string;
+  bookHref?: string;
+  hrefs?: Record<number, string>;
+  gridClass?: string;
+}) {
   const [plazas, setPlazas] = useState<Record<string, Plaza>>({});
   const [lit, setLit] = useState(false); // dispara la animación de las plazas al llegar los datos
 
@@ -46,7 +60,7 @@ export default function TripCards({ trips, prefix = "BALI", bookHref = "/reserva
   const maxTaken = Math.max(0, ...trips.map((t) => takenOf(t.n)));
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-5 lg:gap-x-4 lg:gap-y-6 pt-2">
+    <div className={`grid ${gridClass} gap-x-3 gap-y-5 lg:gap-x-4 lg:gap-y-6 pt-2`}>
       {trips.map((t) => {
         const p = plazas[`${prefix}-${t.n}`];
         const left = p ? Math.min(MAX, Math.max(0, p.libres)) : undefined;
@@ -76,6 +90,18 @@ export default function TripCards({ trips, prefix = "BALI", bookHref = "/reserva
             <div className={`font-display font-light text-3xl mb-3 ${urgent ? "text-pt-clay" : "text-pt-green"}`}>Viaje {t.n}</div>
             <div className="font-display font-semibold text-pt-ink leading-tight">{t.range}</div>
             <div className="text-xs text-pt-muted mt-1 mb-5">14 días</div>
+            {t.shared && t.privada && (
+              <div className="grid grid-cols-2 gap-2 mb-5">
+                <div className="rounded-xl bg-pt-cream/60 px-3 py-2.5">
+                  <div className="font-display font-bold text-xl text-pt-green tabular-nums">{t.shared}</div>
+                  <div className="text-[11px] text-pt-muted mt-0.5">habitación compartida</div>
+                </div>
+                <div className="rounded-xl bg-pt-cream/60 px-3 py-2.5">
+                  <div className="font-display font-bold text-xl text-pt-green tabular-nums">{t.privada}</div>
+                  <div className="text-[11px] text-pt-muted mt-0.5">habitación privada</div>
+                </div>
+              </div>
+            )}
 
             <div className="mt-auto">
               {left !== undefined && (
@@ -129,7 +155,7 @@ export default function TripCards({ trips, prefix = "BALI", bookHref = "/reserva
         ) : (
           <Link
             key={t.n}
-            href={`${bookHref}?viaje=${t.n}`}
+            href={hrefs?.[t.n] ?? `${bookHref}?viaje=${t.n}`}
             className={`${base} hover:-translate-y-0.5 ${
               urgent
                 ? "bg-pt-clay/5 border-pt-clay/30 hover:border-pt-clay hover:shadow-xl"

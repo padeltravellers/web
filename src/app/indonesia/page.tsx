@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
+import TripCards from "@/components/TripCards";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { getDestination, indonesiaStops, indonesiaTrips2027, Experience } from "@/data/destinations";
@@ -86,7 +87,7 @@ const STAYS = [
     nights: "6 noches",
     text: "Hotel boutique de 4 estrellas de estilo mediterráneo y tropical, a 7 minutos a pie de la playa de Kuta. Nuestra casa en Lombok, con tres piscinas para descansar entre partido y partido.",
     tags: ["3 piscinas", "A 7 min de la playa", "Boutique"],
-    photos: [`${HT}/lombok-piscina.jpg`, `${HT}/lombok-piscina-2.jpg`, `${HT}/lombok-habitacion.jpg`],
+    photos: [`${HT}/lombok-piscina.jpg`, `${HT}/lombok-piscina-2.jpg`, `${HT}/lombok-habitacion.jpg`, `${HT}/lombok-noche.jpg`],
     wide: true,
   },
   {
@@ -443,50 +444,33 @@ export default function IndonesiaPage() {
         </section>
 
         {/* FECHAS Y PRECIO */}
-        <section id="fechas" className="py-12 px-6 lg:px-12 bg-pt-green text-white relative overflow-hidden scroll-mt-20">
-          <div className="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-pt-clay/20 blur-3xl" />
-          <div className="relative max-w-5xl mx-auto">
-            <div className="text-center mb-10">
-              <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/70">Salidas 2027</span>
-              <h2 className="font-display font-medium text-3xl md:text-5xl mt-2 leading-tight">Dos fechas, 14 días</h2>
+        <section id="fechas" className="py-12 lg:py-12 px-6 lg:px-12 bg-white scroll-mt-20">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12">
+              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Calendario 2027</p>
+              <h2 className="font-display font-medium text-4xl md:text-6xl text-pt-green leading-[1.05]">
+                Dos salidas.
+                <br />
+                <span className="accent text-pt-clay">Elige la tuya</span>
+              </h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-              {indonesiaTrips2027.map((t) => (
-                <a
-                  key={t.n}
-                  href={wa(`Hola! Me interesa el viaje Pádel e Indonesia 2027, salida del ${t.range}.`)}
-                  className="group bg-white text-pt-ink rounded-3xl p-7 flex flex-col hover:-translate-y-1 hover:shadow-2xl transition-all duration-300"
-                >
-                  <div className="flex items-baseline justify-between mb-3">
-                    <span className="font-display font-light text-4xl text-pt-green">{String(t.n).padStart(2, "0")}</span>
-                    <span className="font-display uppercase tracking-[0.22em] text-[10px] text-pt-muted">{t.month}</span>
-                  </div>
-                  <div className="font-display font-semibold text-2xl leading-tight">{t.range}</div>
-                  <div className="text-sm text-pt-muted mt-1 mb-5">14 días · Java, Lombok y Gili T</div>
-                  <div className="grid grid-cols-2 gap-3 mb-6">
-                    <div className="rounded-2xl bg-pt-cream/50 px-4 py-3">
-                      <div className="font-display font-bold text-2xl text-pt-green">{t.shared}</div>
-                      <div className="text-xs text-pt-muted mt-0.5">habitación compartida</div>
-                    </div>
-                    <div className="rounded-2xl bg-pt-cream/50 px-4 py-3">
-                      <div className="font-display font-bold text-2xl text-pt-green">{t.privada}</div>
-                      <div className="text-xs text-pt-muted mt-0.5">habitación privada</div>
-                    </div>
-                  </div>
-                  <span className="mt-auto inline-flex items-center gap-2 font-display font-semibold text-pt-clay group-hover:gap-3 transition-all">
-                    Pedir información <span aria-hidden>→</span>
-                  </span>
-                </a>
-              ))}
+
+            <div className="max-w-3xl mx-auto">
+              <TripCards
+                trips={indonesiaTrips2027}
+                prefix="INDONESIA"
+                gridClass="grid-cols-1 sm:grid-cols-2"
+                hrefs={Object.fromEntries(
+                  indonesiaTrips2027.map((t) => [t.n, wa(`Hola! Me interesa el viaje Pádel e Indonesia 2027, salida del ${t.range}.`)])
+                )}
+              />
             </div>
-            <div className="mt-10 max-w-3xl mx-auto bg-white/10 backdrop-blur rounded-3xl p-7 md:p-8 border border-white/20 text-center">
-              <p className="font-display uppercase tracking-[0.14em] text-sm font-semibold text-pt-cream/80 mb-2">Reserva tu plaza</p>
-              <p className="font-display font-semibold text-2xl md:text-3xl">Desde 1.650 € por persona</p>
-              <p className="text-pt-cream/85 mt-3 leading-relaxed">
-                Precio por persona según la salida y el tipo de habitación. Reservas tu plaza con{" "}
-                <span className="accent text-xl text-pt-cream">100 €</span>, reembolsables hasta que se confirma el grupo.
-              </p>
-            </div>
+
+            <p className="mt-8 text-sm text-pt-muted text-center max-w-2xl mx-auto leading-relaxed">
+              Precio por persona según la salida y el tipo de habitación. Reservas tu plaza con 100 €, reembolsables hasta que se confirma el grupo.
+              <br />
+              ¿No sabes cuál te encaja? <a href={WA_INFO} className="text-pt-green font-medium hover:underline">Pregúntanos por WhatsApp</a>.
+            </p>
           </div>
         </section>
 
