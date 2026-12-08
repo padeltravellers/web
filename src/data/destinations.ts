@@ -418,11 +418,11 @@ const baliGallery = [
 ];
 
 
-// === INDONESIA 2027 (Rev1 30-nov; 8-dic: Gili T en lugar de Komodo, 14 días). Precio pendiente de cerrar. ===
+// === INDONESIA 2027 (Rev1 30-nov; 8-dic: Gili T en lugar de Komodo, 14 días; precios por salida 8-dic). ===
 const R = "/photos/indonesia/ruta";
 export const indonesiaTrips2027 = [
-  { n: 1, range: "24 julio – 6 agosto", month: "Julio" },
-  { n: 2, range: "12 – 25 septiembre", month: "Septiembre" },
+  { n: 1, range: "24 julio – 6 agosto", month: "Julio", shared: "1.850 €", privada: "2.250 €" },
+  { n: 2, range: "12 – 25 septiembre", month: "Septiembre", shared: "1.650 €", privada: "1.950 €" },
 ];
 
 export const indonesiaStops: { region: string; days: string; text: string; spots: Experience[] }[] = [
@@ -608,8 +608,8 @@ export const destinations: Destination[] = [
     heroAlt: "Volcán Bromo al amanecer",
     duration: "14 días",
     groupSize: "Mínimo 8 personas",
-    basePrice: "Por confirmar",
-    solo: "Por confirmar",
+    basePrice: "1.650€",
+    solo: "1.950€",
     deposit: "100€",
     trips: indonesiaTrips2027,
     highlights: [

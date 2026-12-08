@@ -6,9 +6,9 @@ import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
-import { getDestination, indonesiaStops, Experience } from "@/data/destinations";
+import { getDestination, indonesiaStops, indonesiaTrips2027, Experience } from "@/data/destinations";
 
-// Programa Pádel e Indonesia 2027 (Rev1, 30-nov-2026). El precio se publica cuando Oriol lo cierre.
+// Programa Pádel e Indonesia 2027 (Rev1, 30-nov-2026). Precio por salida (8-dic-2026).
 
 const TAG_LABEL: Record<string, { label: string; color: string }> = {
   padel:      { label: "Pádel",       color: "bg-pt-green text-white" },
@@ -394,7 +394,7 @@ export default function IndonesiaPage() {
               <h2 className="font-display font-medium text-3xl md:text-5xl mt-2 leading-tight">Dos fechas, 14 días</h2>
             </div>
             <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-              {d.trips.map((t) => (
+              {indonesiaTrips2027.map((t) => (
                 <a
                   key={t.n}
                   href={wa(`Hola! Me interesa el viaje Pádel e Indonesia 2027, salida del ${t.range}.`)}
@@ -406,6 +406,16 @@ export default function IndonesiaPage() {
                   </div>
                   <div className="font-display font-semibold text-2xl leading-tight">{t.range}</div>
                   <div className="text-sm text-pt-muted mt-1 mb-5">14 días · Java, Lombok y Gili T</div>
+                  <div className="grid grid-cols-2 gap-3 mb-6">
+                    <div className="rounded-2xl bg-pt-cream/50 px-4 py-3">
+                      <div className="font-display font-bold text-2xl text-pt-green">{t.shared}</div>
+                      <div className="text-xs text-pt-muted mt-0.5">habitación compartida</div>
+                    </div>
+                    <div className="rounded-2xl bg-pt-cream/50 px-4 py-3">
+                      <div className="font-display font-bold text-2xl text-pt-green">{t.privada}</div>
+                      <div className="text-xs text-pt-muted mt-0.5">habitación privada</div>
+                    </div>
+                  </div>
                   <span className="mt-auto inline-flex items-center gap-2 font-display font-semibold text-pt-clay group-hover:gap-3 transition-all">
                     Pedir información <span aria-hidden>→</span>
                   </span>
@@ -413,10 +423,10 @@ export default function IndonesiaPage() {
               ))}
             </div>
             <div className="mt-10 max-w-3xl mx-auto bg-white/10 backdrop-blur rounded-3xl p-7 md:p-8 border border-white/20 text-center">
-              <p className="font-display uppercase tracking-[0.14em] text-sm font-semibold text-pt-cream/80 mb-2">Precio 2027</p>
-              <p className="font-display font-semibold text-2xl md:text-3xl">Lo publicamos muy pronto</p>
+              <p className="font-display uppercase tracking-[0.14em] text-sm font-semibold text-pt-cream/80 mb-2">Reserva tu plaza</p>
+              <p className="font-display font-semibold text-2xl md:text-3xl">Desde 1.650 € por persona</p>
               <p className="text-pt-cream/85 mt-3 leading-relaxed">
-                Estamos cerrando los últimos detalles. Escríbenos y te lo enviamos en cuanto esté. La reserva será de{" "}
+                Precio por persona según la salida y el tipo de habitación. Reservas tu plaza con{" "}
                 <span className="accent text-xl text-pt-cream">100 €</span>, reembolsables hasta que se confirma el grupo.
               </p>
             </div>
