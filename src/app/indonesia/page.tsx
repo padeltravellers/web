@@ -27,12 +27,12 @@ const heroSlides = [
 ];
 
 const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(msg)}`;
-const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lombok y Gili T). ¿Me contáis más?");
+const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lombok y Gili Trawangan). ¿Me contáis más?");
 
 export const metadata = {
   title: "Indonesia · 14 días",
   description:
-    "Pádel e Indonesia 2027: 14 días en grupo por Java, Lombok y Gili T. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 días de pádel. Salidas en julio y septiembre.",
+    "Pádel e Indonesia 2027: 14 días en grupo por Java, Lombok y Gili Trawangan. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 días de pádel. Salidas en julio y septiembre.",
   openGraph: {
     images: [{ url: "https://padeltravellers.com/og/indonesia.jpg", width: 1200, height: 630, alt: "Volcán Bromo al amanecer — viaje Pádel e Indonesia 2027" }],
   },
@@ -185,7 +185,7 @@ export default function IndonesiaPage() {
               </p>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
                 Empezamos en Java, entre los templos de Borobudur y Prambanan y el amanecer sobre el volcán Bromo. Seguimos
-                en Lombok, con pádel, playas, cascadas y las Secret Gili. Y terminamos en Gili T, una pequeña isla sin
+                en Lombok, con pádel, playas, cascadas y las Secret Gili. Y terminamos en Gili Trawangan, una pequeña isla sin
                 coches, con más pádel, snorkel entre tortugas y atardeceres frente al mar.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed">
@@ -199,7 +199,7 @@ export default function IndonesiaPage() {
                   <Img src="/photos/indonesia/ruta/prambanan.jpg" alt="Templo de Prambanan" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/indonesia/ruta/gili-columpio.jpg" alt="Atardecer en Gili T" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/indonesia/ruta/gili-columpio.jpg" alt="Atardecer en Gili Trawangan" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
               </div>
             </div>
@@ -302,7 +302,7 @@ export default function IndonesiaPage() {
               </p>
               <p className="text-pt-muted text-lg leading-relaxed">
                 Sea cual sea tu nivel, formamos parejas equilibradas para que cada partido sea igualado y todos disfruten.
-                Combinamos el pádel con playas, cascadas y excursiones, y el último día de pádel lo jugamos en Gili T.
+                Combinamos el pádel con playas, cascadas y excursiones, y el último día de pádel lo jugamos en Gili Trawangan.
               </p>
             </div>
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 lg:gap-4">

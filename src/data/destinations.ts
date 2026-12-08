@@ -452,9 +452,9 @@ export const indonesiaStops: { region: string; days: string; text: string; spots
     days: "3 días",
     text: "Terminamos el viaje en Gili Trawangan, una pequeña isla sin coches frente a la costa de Lombok, con pádel, playa y atardeceres.",
     spots: [
-      { slug: "gili-padel", group: "actividades", title: "Pádel, playa y atardecer", short: "Llegada a la isla", text: "Cruzamos en barco a Gili T y pasamos el día entre pádel y playa. Al caer el sol, atardecer frente al mar con el volcán Agung de Bali en el horizonte.", photos: [`${R}/gili-aerea.jpg`, `${R}/gili-columpio.jpg`, `${R}/gili-playa.jpg`] },
+      { slug: "gili-padel", group: "actividades", title: "Pádel, playa y atardecer", short: "Llegada a la isla", text: "Cruzamos en barco a Gili Trawangan y pasamos el día entre pádel y playa. Al caer el sol, atardecer frente al mar con el volcán Agung de Bali en el horizonte.", photos: [`${R}/gili-aerea.jpg`, `${R}/gili-columpio.jpg`, `${R}/gili-playa.jpg`] },
       { slug: "gili-snorkel", group: "actividades", title: "Snorkel entre tortugas", short: "Arrecifes y agua turquesa", text: "Las aguas de las Gili son famosas por sus tortugas marinas. Snorkel entre corales y peces de colores a pocos metros de la orilla.", photos: [`${R}/gili-tortuga.jpg`, `${R}/gili-aerea2.jpg`] },
-      { slug: "gili-bici", group: "actividades", title: "En bici por la isla", short: "Sin coches ni motos", text: "Gili T se recorre en bici: caminos de arena, playas tranquilas y pequeños cafés. Y para cerrar, el último atardecer todos juntos.", photos: [`${R}/gili-atardecer.jpg`, `${R}/gili-playa.jpg`] },
+      { slug: "gili-bici", group: "actividades", title: "En bici por la isla", short: "Sin coches ni motos", text: "Gili Trawangan se recorre en bici: caminos de arena, playas tranquilas y pequeños cafés. Y para cerrar, el último atardecer todos juntos.", photos: [`${R}/gili-atardecer.jpg`, `${R}/gili-playa.jpg`] },
     ],
   },
 ];
@@ -478,7 +478,7 @@ const indonesiaItinerary: ItineraryDay[] = [
 
 const indonesiaIncluded = [
   "13 noches de hotel con desayuno",
-  "5 días de pádel con el grupo: 4 en Padel La Reunion (Lombok) y 1 en Gili T",
+  "5 días de pádel con el grupo: 4 en Padel La Reunion (Lombok) y 1 en Gili Trawangan",
   "Van privada con conductor y todos los traslados por tierra de la ruta",
   "Jeep 4x4 y guía local para el amanecer en el Bromo",
   "Todas las actividades y entradas del programa",
@@ -600,10 +600,10 @@ export const destinations: Destination[] = [
     slug: "indonesia",
     name: "Indonesia",
     status: "info",
-    shortPitch: "14 días por Java, Lombok y Gili T: templos, volcanes, playas y pádel.",
+    shortPitch: "14 días por Java, Lombok y Gili Trawangan: templos, volcanes, playas y pádel.",
     cardTagline: "Pádel · Java · Lombok · Gili T",
     description:
-      "14 días recorriendo Indonesia en grupo: los templos de Borobudur y Prambanan, el amanecer sobre el volcán Bromo, playas, cascadas y pádel en Lombok, y un final de viaje en Gili T, la isla sin coches.",
+      "14 días recorriendo Indonesia en grupo: los templos de Borobudur y Prambanan, el amanecer sobre el volcán Bromo, playas, cascadas y pádel en Lombok, y un final de viaje en Gili Trawangan, la isla sin coches.",
     hero: "/photos/indonesia/ruta/bromo-humo.jpg",
     heroAlt: "Volcán Bromo al amanecer",
     duration: "14 días",

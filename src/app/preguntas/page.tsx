@@ -52,7 +52,7 @@ const groups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "¿Organizáis viajes a otros destinos?",
-        a: "Sí. En 2027 tenemos también el viaje Pádel e Indonesia: 14 días por Java, Lombok y Gili T, con salidas del 24 de julio al 6 de agosto y del 12 al 25 de septiembre. Tienes todo el itinerario en su página. Y tenemos el viaje Pádel y Filipinas: 14 días por Bohol, Moalboal y Siargao, del 4 al 17 de julio de 2027, con 6 días de partidos de pádel. Tienes el itinerario en su página.",
+        a: "Sí. En 2027 tenemos también el viaje Pádel e Indonesia: 14 días por Java, Lombok y Gili Trawangan, con salidas del 24 de julio al 6 de agosto y del 12 al 25 de septiembre. Tienes todo el itinerario en su página. Y tenemos el viaje Pádel y Filipinas: 14 días por Bohol, Moalboal y Siargao, del 4 al 17 de julio de 2027, con 6 días de partidos de pádel. Tienes el itinerario en su página.",
       },
     ],
   },
