@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import TripCards from "@/components/TripCards";
+import BookingSteps from "@/components/BookingSteps";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { getDestination, filipinasStops, Experience } from "@/data/destinations";
@@ -58,12 +59,6 @@ const ALOJAMIENTOS = [
   { zona: "Bohol · Alona Beach", noches: "4 noches", text: "Hotel en la zona de Alona Beach, en Panglao.", photos: [`${A}/aloj-bohol.jpg`, `${A}/aloj-bohol-2.jpg`] },
   { zona: "Moalboal", noches: "3 noches", text: "Resort frente al mar, con piscina.", photos: [`${A}/aloj-moalboal.jpg`, `${A}/aloj-moalboal-2.jpg`] },
   { zona: "Siargao · General Luna", noches: "5 noches", text: "Alojamiento entre palmeras, con piscina, en General Luna.", photos: [`${A}/aloj-siargao.jpg`, `${A}/aloj-siargao-2.jpg`, `${A}/aloj-siargao-3.jpg`] },
-];
-
-const STEPS = [
-  ["Escríbenos", "Cuéntanos qué te interesa y resolvemos todas tus dudas por WhatsApp."],
-  ["Reserva tu plaza", "La reserva es de 100 €."],
-  ["Prepara tu viaje", "Compras tus vuelos desde tu origen (llegada a Manila el 4 de julio) y te acompañamos con los detalles."],
 ];
 
 export default function FilipinasPage() {
@@ -395,10 +390,10 @@ export default function FilipinasPage() {
               </h2>
             </div>
 
-            <div className="max-w-xs mx-auto">
+            <div className="max-w-[18rem] mx-auto">
               <TripCards
                 trips={d.trips}
-                prefix="FILIPINAS"
+                prefix="FIL"
                 gridClass="grid-cols-1"
                 hrefs={Object.fromEntries(
                   d.trips.map((t) => [t.n, wa(`Hola! Me interesa el viaje Pádel y Filipinas 2027, salida del ${t.range}.`)])
@@ -414,24 +409,8 @@ export default function FilipinasPage() {
           </div>
         </section>
 
-        {/* CÓMO RESERVAR */}
-        <section className="py-12 px-6 lg:px-12 bg-white">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Cómo reservar</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">¿Te animas?</h2>
-            </div>
-            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {STEPS.map(([t, x], i) => (
-                <li key={t} className="rounded-2xl border border-pt-green/10 p-6 bg-pt-cream/30">
-                  <span className="font-display font-light text-4xl text-pt-clay">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="font-display font-bold text-lg text-pt-green mt-2 mb-1.5">{t}</h3>
-                  <p className="text-sm text-pt-muted leading-relaxed">{x}</p>
-                </li>
-              ))}
-            </ol>
-           </div>
-        </section>
+        {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
+        <BookingSteps salidas="1 salida a Filipinas, en julio." online={false} />
 
         {/* CTA FINAL */}
         <section className="py-10 lg:py-12 px-6 lg:px-12 bg-pt-cream">

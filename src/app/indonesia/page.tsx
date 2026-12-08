@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import TripCards from "@/components/TripCards";
+import BookingSteps from "@/components/BookingSteps";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { getDestination, indonesiaStops, indonesiaTrips2027, Experience } from "@/data/destinations";
@@ -99,15 +100,6 @@ const STAYS = [
     photos: [`${HT}/gili-piscina.jpg`, `${HT}/gili-habitacion.jpg`, `${HT}/gili-noche.jpg`, `${HT}/gili-bano.jpg`],
     wide: true,
   },
-];
-
-const STEPS = [
-  ["Llamada inicial", "Una videollamada para conocernos, explicarte el viaje en detalle y resolver todas tus dudas."],
-  ["Reserva tu plaza", "Confirma la fecha y reserva tu plaza con solo 100 €, reembolsables."],
-  ["Confirmación del grupo", "Con 8 reservas se confirma el viaje. Es el momento de comprar los vuelos, y te ayudamos a encontrar las mejores combinaciones."],
-  ["Segundo pago", "1.000 € al confirmarse el grupo."],
-  ["Llamada grupal", "Un encuentro online para que el grupo se conozca y ultimar detalles."],
-  ["Último pago", "El resto, 30 días antes del viaje. ¡Y a preparar la maleta!"],
 ];
 
 export default function IndonesiaPage() {
@@ -455,10 +447,10 @@ export default function IndonesiaPage() {
               </h2>
             </div>
 
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-xl mx-auto">
               <TripCards
                 trips={indonesiaTrips2027}
-                prefix="INDONESIA"
+                prefix="IND"
                 gridClass="grid-cols-1 sm:grid-cols-2"
                 hrefs={Object.fromEntries(
                   indonesiaTrips2027.map((t) => [t.n, wa(`Hola! Me interesa el viaje Pádel e Indonesia 2027, salida del ${t.range}.`)])
@@ -474,27 +466,8 @@ export default function IndonesiaPage() {
           </div>
         </section>
 
-        {/* CÓMO RESERVAR */}
-        <section className="py-12 px-6 lg:px-12 bg-white">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Cómo reservar</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">¿Te animas?</h2>
-            </div>
-            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {STEPS.map(([t, x], i) => (
-                <li key={t} className="rounded-2xl border border-pt-green/10 p-6 bg-pt-cream/30">
-                  <span className="font-display font-light text-4xl text-pt-clay">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="font-display font-bold text-lg text-pt-green mt-2 mb-1.5">{t}</h3>
-                  <p className="text-sm text-pt-muted leading-relaxed">{x}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-8 text-sm text-pt-muted text-center max-w-2xl mx-auto">
-              Si no se forma el grupo mínimo de 8 personas, te devolvemos el 100 % o te ofrecemos cambiar de fecha.
-            </p>
-          </div>
-        </section>
+        {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
+        <BookingSteps salidas="2 salidas a Indonesia, en julio y septiembre." online={false} />
 
         {/* CTA FINAL */}
         <section className="py-10 lg:py-12 px-6 lg:px-12 bg-pt-cream">

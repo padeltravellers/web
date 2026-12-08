@@ -3,6 +3,7 @@ import Img from "@/components/Img";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LeadForm from "@/components/LeadForm";
+import { bookingSteps, StepsList } from "@/components/BookingSteps";
 import { contact, pricing } from "@/data/content";
 import { destinations } from "@/data/destinations";
 
@@ -11,28 +12,7 @@ export const metadata = {
   description: "Cómo reservar tu plaza paso a paso: reserva online con 100 € reembolsables, confirmación del grupo, segundo pago y pago final.",
 };
 
-const steps = [
-  {
-    n: "01",
-    title: "Eliges fecha",
-    text: "8 salidas a Bali de junio a octubre. Si dudas, te ayudamos por WhatsApp a elegir la que mejor encaja.",
-  },
-  {
-    n: "02",
-    title: "Reservas online",
-    text: "En unos minutos: eliges habitación, rellenas tus datos y te llega la confirmación por email.",
-  },
-  {
-    n: "03",
-    title: "100 € reembolsables",
-    text: "Aseguran tu plaza hasta que se confirma el grupo. El resto, en dos pagos.",
-  },
-  {
-    n: "04",
-    title: "Vives el viaje",
-    text: "El coordinador te espera al aterrizar y no te suelta hasta volver. A disfrutar.",
-  },
-];
+const steps = bookingSteps({ salidas: "8 salidas a Bali de junio a octubre.", online: true });
 
 const cancellationRules = [
   {
@@ -68,20 +48,7 @@ export default function ReservarPage() {
 
         <section className="px-6 lg:px-12 pb-10 max-w-6xl mx-auto">
           {/* Móvil: línea de tiempo compacta. Escritorio: 4 tarjetas. */}
-          <ol className="relative md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 lg:gap-7 space-y-6 md:space-y-0 max-w-md md:max-w-none mx-auto">
-            <span className="md:hidden absolute left-5 top-6 bottom-6 w-px bg-pt-clay/30" aria-hidden />
-            {steps.map((s) => (
-              <li key={s.n} className="relative flex gap-4 md:block md:bg-white md:border md:border-pt-green/10 md:rounded-3xl md:p-7 md:hover:shadow-xl md:transition">
-                <span className="relative z-10 shrink-0 w-10 h-10 md:w-auto md:h-auto rounded-full md:rounded-none bg-pt-clay md:bg-transparent text-white md:text-pt-clay/80 grid place-items-center md:block font-display font-semibold md:font-medium text-sm md:text-5xl md:mb-4">
-                  {s.n}
-                </span>
-                <div className="pt-1.5 md:pt-0">
-                  <h3 className="font-display font-bold text-lg md:text-xl text-pt-green mb-1 md:mb-3 leading-tight">{s.title}</h3>
-                  <p className="text-[15px] md:text-sm text-pt-muted leading-relaxed">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <StepsList steps={steps} />
         </section>
 
         {/* DESTINOS */}

@@ -6,6 +6,7 @@ import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import PdfLeadMagnet from "@/components/PdfLeadMagnet";
 import TripCards from "@/components/TripCards";
+import BookingSteps from "@/components/BookingSteps";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { getDestination, Experience } from "@/data/destinations";
@@ -458,6 +459,9 @@ export default function BaliPage() {
             </p>
           </div>
         </section>
+
+        {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
+        <BookingSteps salidas="8 salidas a Bali de junio a octubre." online />
 
         {/* PDF LEAD MAGNET */}
         <section className="px-6 lg:px-12 py-6 lg:py-8">
