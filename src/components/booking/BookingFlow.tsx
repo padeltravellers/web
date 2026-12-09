@@ -20,6 +20,8 @@ import {
   nationalitiesAll,
   docError,
   ageOn,
+  AGE_MIN,
+  AGE_MAX,
   maxBirthDateISO,
 } from "@/data/booking";
 
@@ -93,7 +95,10 @@ const emptyTraveller = (): Traveller => ({
 
 type Errors = Partial<Record<keyof Traveller, string>>;
 
-function validate(t: Traveller): Errors {
+const EDAD_FUERA = "edad_fuera";
+const WA_EDAD = `${contact.whatsappLink}?text=${encodeURIComponent(`Hola! Quiero reservar un viaje, pero estoy fuera del rango de edad de ${AGE_MIN} a ${AGE_MAX} años. ¿Podemos verlo?`)}`;
+
+function validate(t: Traveller, startISO?: string): Errors {
   const e: Errors = {};
   const req: (keyof Traveller)[] = ["nombre", "apellidos", "email", "telefono", "nacimiento", "nacionalidad", "ciudad", "nivel", "emergenciaNombre", "emergenciaTelefono"];
   req.forEach((k) => {
@@ -105,8 +110,10 @@ function validate(t: Traveller): Errors {
   if (t.emergenciaTelefono && digits(t.emergenciaTelefono) < 6) e.emergenciaTelefono = "Número demasiado corto";
   if (t.nacimiento) {
     const a = ageOn(t.nacimiento);
+    // Edad el día de salida (si ya ha elegido salida)
+    const aViaje = startISO ? ageOn(t.nacimiento, new Date(startISO + "T12:00:00")) : a;
     if (a < 0 || a > 100) e.nacimiento = "Revisa la fecha";
-    else if (a < 18) e.nacimiento = "Tienes que ser mayor de edad para reservar";
+    else if (aViaje < AGE_MIN || aViaje > AGE_MAX) e.nacimiento = EDAD_FUERA;
   }
   const d = docError(t.docTipo, t.docNumero, t.nacionalidad);
   if (d) e.docNumero = d;
@@ -179,7 +186,7 @@ export default function BookingFlow() {
   const libres = (n: number) => plazas[code(n)]?.libres;
   const fits = (n: number) => libres(n) === undefined || (libres(n) as number) >= pax;
 
-  const errors = useMemo(() => travellers.map(validate), [travellers]);
+  const errors = useMemo(() => travellers.map((t) => validate(t, trip?.start)), [travellers, trip?.start]);
   const travellersOk = errors.every((e) => Object.keys(e).length === 0);
   const tripOk = tripN !== null && room !== null && fits(tripN);
   const canNext = [dest !== null, tripOk, travellersOk, accepted][step];
@@ -288,6 +295,7 @@ export default function BookingFlow() {
               faltan_datos: d.campos?.length ? `Falta completar ${d.campos.map((c) => NOMBRES[c] || c).join(", ")}${quien}.` : `Faltan datos${quien}. Revisa el formulario.`,
               email: `El email${quien} no es válido.`,
               menor: `Para reservar hay que ser mayor de edad (revisa la fecha de nacimiento${quien}).`,
+              edad: `Las reservas online son para viajeros de ${AGE_MIN} a ${AGE_MAX} años${quien ? ` (revisa la fecha de nacimiento${quien})` : ""}. Si estás fuera de ese rango, escríbenos por WhatsApp y lo vemos contigo.`,
               contrato: "Tienes que aceptar las condiciones del viaje y la política de privacidad.",
               ocupado: "Ahora mismo hay varias reservas a la vez. Espera unos segundos y vuelve a pulsar «Reservar mi plaza».",
             };
@@ -644,7 +652,21 @@ function TravellerForm({
           <Field label="Teléfono (WhatsApp)" error={errors.telefono}>
             <PhoneInput prefix={t.prefijo} number={t.telefono} invalid={!!errors.telefono} onPrefix={(v) => onChange("prefijo", v)} onNumber={(v) => onChange("telefono", v)} />
           </Field>
-          <Field label="Fecha de nacimiento" error={errors.nacimiento}>
+          <Field
+            label="Fecha de nacimiento"
+            hint={`Las reservas online son de ${AGE_MIN} a ${AGE_MAX} años.`}
+            error={
+              errors.nacimiento === EDAD_FUERA ? (
+                <span className="block rounded-xl bg-pt-cream border border-pt-clay/30 text-pt-ink px-3 py-2.5 text-[13px] leading-snug">
+                  Las reservas online son para viajeros de {AGE_MIN} a {AGE_MAX} años.{" "}
+                  {total > 1 && index > 0 ? "Si tu acompañante está" : "Si estás"} fuera de ese rango,{" "}
+                  <a href={WA_EDAD} target="_blank" rel="noopener noreferrer" className="font-semibold text-pt-green underline">escríbenos por WhatsApp</a> y lo vemos contigo.
+                </span>
+              ) : (
+                errors.nacimiento
+              )
+            }
+          >
             <input type="date" max={maxBirthDateISO()} min="1930-01-01" className={cls("nacimiento")} value={t.nacimiento} onChange={(e) => onChange("nacimiento", e.target.value)} autoComplete={index === 0 ? "bday" : "off"} />
           </Field>
           <Field label="Ciudad desde la que viajas" error={errors.ciudad}>
@@ -783,7 +805,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-function Field({ label, hint, error, optional, children }: { label: string; hint?: string; error?: string; optional?: boolean; children: React.ReactNode }) {
+function Field({ label, hint, error, optional, children }: { label: string; hint?: string; error?: React.ReactNode; optional?: boolean; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
       <label className="block">
@@ -793,7 +815,7 @@ function Field({ label, hint, error, optional, children }: { label: string; hint
         </span>
         {children}
       </label>
-      {error ? <p className="text-xs text-red-700 mt-1.5">{error}</p> : hint ? <p className="text-xs text-pt-muted mt-1.5">{hint}</p> : null}
+      {error ? (typeof error === "string" ? <p className="text-xs text-red-700 mt-1.5">{error}</p> : <div className="mt-1.5">{error}</div>) : hint ? <p className="text-xs text-pt-muted mt-1.5">{hint}</p> : null}
     </div>
   );
 }

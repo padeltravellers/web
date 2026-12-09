@@ -117,6 +117,11 @@ function crearReserva_(p) {
   const cfg = config_();
   const salida = salidas_().find((s) => s.codigo === String(p.salida));
   if (!salida) return { ok: false, error: 'salida' };
+  // 2026-12-09 (Oriol): reservas online solo de 25 a 55 años el día de salida; fuera de rango lo aprueba él por WhatsApp.
+  for (let i = 0; i < viajeros.length; i++) {
+    const e = edad_(viajeros[i].nacimiento, salida.inicio);
+    if (e < EDAD_MIN || e > EDAD_MAX) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
+  }
   if (salida.libres < pax) return { ok: false, error: 'completo', libres: salida.libres };
 
   const precio = hab === 'compartida' ? num_(cfg.precio_compartida) : num_(cfg.precio_individual);
@@ -260,10 +265,13 @@ function escribirFila_(sh, header, rowIndex, values) {
   if (pIdx < row.length - 1) sh.getRange(rowIndex, pIdx + 2, 1, row.length - pIdx - 1).setValues([row.slice(pIdx + 1)]);
 }
 
-function edad_(iso) {
+const EDAD_MIN = 25;
+const EDAD_MAX = 55;
+
+function edad_(iso, en) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
   if (!m) return -1;
-  const hoy = new Date();
+  const hoy = en instanceof Date ? en : new Date();
   let a = hoy.getFullYear() - Number(m[1]);
   const mm = hoy.getMonth() + 1 - Number(m[2]);
   if (mm < 0 || (mm === 0 && hoy.getDate() < Number(m[3]))) a--;

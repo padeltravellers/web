@@ -181,6 +181,11 @@ export function docError(tipo: string, raw: string, nacionalidad = "España"): s
   return /^[A-Z0-9]{6,12}$/.test(v) ? "" : "Entre 6 y 12 letras o números";
 }
 
+/** 2026-12-09 (Oriol): reservas online solo de 25 a 55 años (edad el día de salida).
+ *  Fuera de ese rango, que escriban y Oriol decide caso a caso. */
+export const AGE_MIN = 25;
+export const AGE_MAX = 55;
+
 /** Edad en años cumplidos en la fecha `on` (por defecto hoy). */
 export function ageOn(birthISO: string, on = new Date()): number {
   const b = new Date(birthISO + "T12:00:00");
