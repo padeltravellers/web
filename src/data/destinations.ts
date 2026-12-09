@@ -422,7 +422,7 @@ const baliGallery = [
 const R = "/photos/indonesia/ruta";
 export const indonesiaTrips2027 = [
   { n: 1, range: "24 julio – 6 agosto", month: "Julio", shared: "1.850 €", privada: "2.250 €" },
-  { n: 2, range: "12 – 25 septiembre", month: "Septiembre", shared: "1.650 €", privada: "1.950 €" },
+  { n: 2, range: "12 – 25 septiembre", month: "Septiembre", shared: "1.675 €", privada: "1.975 €" },
 ];
 
 export const indonesiaStops: { region: string; days: string; text: string; spots: Experience[] }[] = [
@@ -477,7 +477,7 @@ const indonesiaItinerary: ItineraryDay[] = [
 ];
 
 const indonesiaIncluded = [
-  "13 noches de hotel con desayuno",
+  "13 noches de hotel, con desayuno salvo en Gili Trawangan",
   "5 partidos de pádel con el grupo: 4 en Padel La Reunion (Lombok) y 1 en Gili Trawangan",
   "Van privada con conductor y todos los traslados por tierra de la ruta",
   "Jeep 4x4 y guía local para el amanecer en el Bromo",
@@ -608,8 +608,8 @@ export const destinations: Destination[] = [
     heroAlt: "Volcán Bromo al amanecer",
     duration: "14 días",
     groupSize: "Mínimo 8 personas",
-    basePrice: "1.650€",
-    solo: "1.950€",
+    basePrice: "1.675€",
+    solo: "1.975€",
     deposit: "100€",
     trips: indonesiaTrips2027,
     highlights: [

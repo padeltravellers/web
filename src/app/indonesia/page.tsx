@@ -54,53 +54,65 @@ function SpotCard({ e }: { e: Experience }) {
 }
 
 const HT = "/photos/indonesia/hoteles";
+// 2026-12-09 (Oriol): «hay que poner mucho en valor los hoteles, son muy premium… hazle wooow».
+// Datos SOLO del programa de Oriol (PDF 9-dic) y de las fichas de los hoteles. Gili T (Home Dejavu) NO incluye desayuno.
+const BASE_STAY = {
+  where: "Kuta, Lombok",
+  name: "El Tropico Boutique Hotel",
+  nights: "6 noches",
+  stars: 4,
+  kind: "Hotel boutique",
+  text: "Nuestra casa en Lombok durante seis noches. Un hotel boutique de 4 estrellas de estilo mediterráneo y tropical, a 7 minutos a pie de la playa de Kuta, con tres piscinas para volver después de cada partido, cada playa y cada cascada.",
+  highlights: ["3 piscinas entre jardines tropicales", "A 7 minutos a pie de la playa de Kuta", "Estilo mediterráneo y tropical", "Algunas habitaciones con piscina privada"],
+  photos: [`${HT}/lombok-piscina.jpg`, `${HT}/lombok-piscina-2.jpg`, `${HT}/lombok-habitacion.jpg`, `${HT}/lombok-noche.jpg`],
+};
 const STAYS = [
   {
     where: "Yogyakarta",
-    name: "1O1 STYLE Yogyakarta Malioboro",
+    name: "1O1 Style Yogyakarta Malioboro",
     nights: "3 noches",
-    text: "Hotel de 4 estrellas en pleno centro, cerca de Malioboro, con piscina en lo alto y vistas a toda la ciudad, gimnasio y un buen desayuno buffet.",
-    tags: ["Piscina con vistas", "Gimnasio", "Desayuno buffet"],
+    stars: 4,
+    text: "Para empezar por todo lo alto: piscina en la azotea con vistas a la ciudad, gimnasio y restaurante, a unos 15 minutos a pie del centro y de Malioboro.",
+    tags: ["Piscina en la azotea", "Gimnasio", "Restaurante"],
     photos: [`${HT}/yogya-piscina.jpg`, `${HT}/yogya-habitacion.jpg`, `${HT}/yogya-lobby.jpg`, `${HT}/yogya-hotel.jpg`],
-    wide: false,
   },
   {
     where: "Bromo",
     name: "Bawangan Bromo Hotel",
     nights: "1 noche",
-    text: "Hotel de madera de estilo javanés en las faldas del volcán, a unos 15 minutos de la entrada del parque, con vistas a las montañas.",
-    tags: ["Estilo javanés", "Vistas a las montañas"],
+    stars: 0,
+    text: "Un hotel de madera de estilo javanés en las faldas del volcán, a unos 15 minutos de la entrada del parque, con jardín y vistas a las montañas. Dormir aquí es lo que permite ver el amanecer sobre el Bromo.",
+    tags: ["Estilo javanés", "Vistas a las montañas", "Jardín"],
     photos: [`${HT}/bromo-habitacion.jpg`, `${HT}/bromo-cama.jpg`, `${HT}/bromo-terraza.jpg`, `${HT}/bromo-hotel.jpg`, "/photos/indonesia/ruta/bromo-volcan.jpg"],
-    wide: false,
   },
   {
     where: "Surabaya",
     name: "Platinum Hotel Tunjungan",
     nights: "1 noche",
-    text: "Hotel de 4 estrellas en pleno centro de la ciudad, con piscina infinita en la azotea, spa y gimnasio.",
-    tags: ["Piscina en la azotea", "Spa", "Gimnasio"],
+    stars: 4,
+    text: "Después del volcán, una noche para recargar en pleno centro de Surabaya: piscina, spa, gimnasio y restaurante antes de volar a Lombok.",
+    tags: ["Piscina", "Spa", "Gimnasio"],
     photos: [`${HT}/surabaya-piscina.jpg`, `${HT}/surabaya-habitacion.jpg`, `${HT}/surabaya-hotel.jpg`],
-    wide: false,
   },
   {
-    where: "Kuta, Lombok",
-    name: "El Tropico Boutique Hotel",
-    nights: "6 noches",
-    text: "Hotel boutique de 4 estrellas de estilo mediterráneo y tropical, a 7 minutos a pie de la playa de Kuta. Nuestra casa en Lombok, con tres piscinas para descansar entre partido y partido.",
-    tags: ["3 piscinas", "A 7 min de la playa", "Boutique"],
-    photos: [`${HT}/lombok-piscina.jpg`, `${HT}/lombok-piscina-2.jpg`, `${HT}/lombok-habitacion.jpg`, `${HT}/lombok-noche.jpg`],
-    wide: true,
-  },
-  {
-    where: "Gili T",
+    where: "Gili Trawangan",
     name: "Home Dejavu",
     nights: "2 noches",
-    text: "Hotel con encanto de madera y piedra entre jardines tropicales, cerca de la playa y del puerto de Gili Trawangan, con piscina, jacuzzi y habitaciones con terraza.",
-    tags: ["Piscina", "Jacuzzi", "Jardín tropical"],
+    stars: 3,
+    text: "El cierre en la isla sin coches: un hotel de 3 estrellas con piscina, jardín y restaurante, para moverte a pie o en bici hasta la playa y los atardeceres.",
+    tags: ["Piscina", "Jardín", "Restaurante"],
     photos: [`${HT}/gili-piscina.jpg`, `${HT}/gili-habitacion.jpg`, `${HT}/gili-noche.jpg`, `${HT}/gili-bano.jpg`],
-    wide: true,
   },
 ];
+
+function Stars({ n }: { n: number }) {
+  if (!n) return null;
+  return (
+    <span className="text-[#E9C58F] tracking-[0.18em] text-sm" aria-label={`${n} estrellas`}>
+      {"★".repeat(n)}
+    </span>
+  );
+}
 
 export default function IndonesiaPage() {
   const d = getDestination("indonesia")!;
@@ -137,9 +149,9 @@ export default function IndonesiaPage() {
                 <Link href="#fechas" className="px-9 py-4 rounded-full bg-white text-pt-green font-display font-semibold text-base md:text-lg text-center hover:bg-pt-cream transition">
                   Fechas 2027
                 </Link>
-                <a href={WA_INFO} className="px-9 py-4 rounded-full bg-pt-clay text-white font-display font-semibold text-base md:text-lg text-center hover:brightness-105 shadow-lg shadow-pt-ink/30 transition">
-                  Quiero información
-                </a>
+                <Link href="/reservar/?destino=indonesia" className="px-9 py-4 rounded-full bg-pt-clay text-white font-display font-semibold text-base md:text-lg text-center hover:brightness-105 shadow-lg shadow-pt-ink/30 transition">
+                  Reservar plaza
+                </Link>
               </div>
             </div>
           </div>
@@ -309,37 +321,85 @@ export default function IndonesiaPage() {
           </div>
         </section>
 
-        {/* ALOJAMIENTO */}
-        <section className="py-12 lg:py-14 px-6 lg:px-12 bg-pt-cream/40">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-10">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Alojamiento</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">13 noches en hoteles con encanto</h2>
-              <p className="text-pt-muted text-lg mt-4 max-w-2xl mx-auto">Piscinas infinitas, un hotel boutique a un paso de la playa y una isla sin coches para terminar. Todos con desayuno, en habitación compartida con tu acompañante o privada, como prefieras.</p>
+        {/* ALOJAMIENTO — 9-dic: hoteles muy en valor */}
+        <section id="hoteles" className="relative overflow-hidden bg-pt-green text-white py-16 lg:py-24 px-6 lg:px-12">
+          <div className="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-pt-clay/20 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-48 -left-40 w-[560px] h-[560px] rounded-full bg-white/5 blur-3xl" aria-hidden />
+          <div className="relative max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-10 lg:mb-12">
+              <p className="font-display uppercase tracking-[0.16em] text-base md:text-lg font-semibold text-pt-cream/70 mb-3">Alojamiento</p>
+              <h2 className="font-display font-medium text-4xl md:text-6xl leading-[1.05]">
+                Hoteles que también
+                <br />
+                <span className="accent text-pt-cream">son parte del viaje</span>
+              </h2>
+              <p className="text-white/80 text-lg mt-6 leading-relaxed">
+                Los hemos elegido uno a uno para que, después de un día de templos, volcanes o pádel, vuelvas a un sitio que apetece de verdad: piscinas en la azotea, un hotel boutique con tres piscinas a un paso de la playa y una isla sin coches para cerrar el viaje.
+              </p>
             </div>
-            <div className="grid gap-5 lg:gap-6 sm:grid-cols-2 lg:grid-cols-6">
-              {STAYS.map((h) => (
-                <article
-                  key={h.where}
-                  className={`group bg-white border border-pt-green/10 rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ${h.wide ? "lg:col-span-3" : "lg:col-span-2"}`}
-                >
+
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-3xl overflow-hidden mb-12 lg:mb-14">
+              {[
+                ["13", "noches de hotel"],
+                ["5", "hoteles en la ruta"],
+                ["3", "de 4 estrellas"],
+                ["6", "piscinas para disfrutar"],
+              ].map(([n, t]) => (
+                <div key={t} className="bg-pt-green px-4 py-5 md:py-6 text-center">
+                  <dt className="sr-only">{t}</dt>
+                  <dd>
+                    <span className="block font-display font-medium text-4xl md:text-5xl text-pt-cream">{n}</span>
+                    <span className="block text-sm text-white/70 mt-1">{t}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* La base: El Tropico */}
+            <article className="grid lg:grid-cols-12 gap-0 rounded-[28px] overflow-hidden bg-white/[0.06] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] mb-6 lg:mb-8">
+              <div className="relative lg:col-span-7">
+                <PhotoCarousel photos={BASE_STAY.photos} alt={`${BASE_STAY.name}, ${BASE_STAY.where}`} aspectClass="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[480px] rounded-none" sizes="(max-width:1024px) 100vw, 60vw" />
+                <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full bg-pt-clay px-4 py-1.5 font-display uppercase tracking-[0.16em] text-[11px] font-semibold text-white shadow-lg">
+                  Nuestra base · {BASE_STAY.nights}
+                </span>
+              </div>
+              <div className="lg:col-span-5 p-7 md:p-10 flex flex-col justify-center">
+                <p className="font-display uppercase tracking-[0.16em] text-xs font-semibold text-pt-cream/70">{BASE_STAY.where}</p>
+                <h3 className="font-display font-medium text-3xl md:text-4xl leading-tight mt-2">{BASE_STAY.name}</h3>
+                <p className="mt-2 flex items-center gap-3 text-sm text-white/70">
+                  <Stars n={BASE_STAY.stars} /> {BASE_STAY.kind}
+                </p>
+                <p className="text-white/85 leading-relaxed mt-5">{BASE_STAY.text}</p>
+                <ul className="mt-6 space-y-2.5">
+                  {BASE_STAY.highlights.map((h) => (
+                    <li key={h} className="flex gap-3 text-white/90">
+                      <span className="text-pt-clay mt-0.5" aria-hidden>✦</span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+
+            {/* Resto de la ruta */}
+            <div className="grid gap-6 lg:gap-8 md:grid-cols-2">
+              {STAYS.map((h, i) => (
+                <article key={h.where} className="group rounded-[28px] overflow-hidden bg-white/[0.06] border border-white/10 hover:bg-white/[0.09] hover:-translate-y-1 transition-all duration-300">
                   <div className="relative">
-                    <PhotoCarousel
-                      photos={h.photos}
-                      alt={`${h.name}, ${h.where}`}
-                      aspectClass={`${h.wide ? "aspect-[4/3] lg:aspect-[16/10]" : "aspect-[4/3]"} rounded-none`}
-                      sizes={h.wide ? "(max-width:1024px) 50vw, 50vw" : "(max-width:1024px) 50vw, 33vw"}
-                    />
+                    <PhotoCarousel photos={h.photos} alt={`${h.name}, ${h.where}`} aspectClass="aspect-[16/10] rounded-none" sizes="(max-width:768px) 100vw, 50vw" />
                     <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full bg-pt-green/90 backdrop-blur px-3.5 py-1.5 font-display uppercase tracking-[0.14em] text-[11px] font-semibold text-white">
-                      {h.where} · {h.nights}
+                      {String(i < 3 ? i + 1 : i + 2).padStart(2, "0")} · {h.where} · {h.nights}
                     </span>
                   </div>
-                  <div className="p-6 lg:p-7">
-                    <h3 className="font-display font-bold text-2xl text-pt-green leading-tight mb-3">{h.name}</h3>
-                    <p className="text-pt-muted leading-relaxed mb-4">{h.text}</p>
-                    <div className="flex flex-wrap gap-2">
+                  <div className="p-6 lg:p-8">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-display font-medium text-2xl md:text-3xl leading-tight">{h.name}</h3>
+                      <Stars n={h.stars} />
+                    </div>
+                    <p className="text-white/80 leading-relaxed mt-3">{h.text}</p>
+                    <div className="flex flex-wrap gap-2 mt-5">
                       {h.tags.map((t) => (
-                        <span key={t} className="rounded-full bg-pt-cream/70 px-3 py-1 text-xs font-medium text-pt-green">
+                        <span key={t} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-pt-cream">
                           {t}
                         </span>
                       ))}
@@ -348,6 +408,10 @@ export default function IndonesiaPage() {
                 </article>
               ))}
             </div>
+
+            <p className="text-center text-sm text-white/60 mt-10 max-w-2xl mx-auto leading-relaxed">
+              Habitación compartida con tu acompañante o privada, como prefieras. Desayuno incluido en todos los hoteles menos en Gili Trawangan.
+            </p>
           </div>
         </section>
 
@@ -452,9 +516,7 @@ export default function IndonesiaPage() {
                 trips={indonesiaTrips2027}
                 prefix="IND"
                 gridClass="grid-cols-1 sm:grid-cols-2"
-                hrefs={Object.fromEntries(
-                  indonesiaTrips2027.map((t) => [t.n, wa(`Hola! Me interesa el viaje Pádel e Indonesia 2027, salida del ${t.range}.`)])
-                )}
+                hrefs={Object.fromEntries(indonesiaTrips2027.map((t) => [t.n, `/reservar/?destino=indonesia&viaje=${t.n}`]))}
               />
             </div>
 
@@ -467,7 +529,7 @@ export default function IndonesiaPage() {
         </section>
 
         {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
-        <BookingSteps salidas="2 salidas a Indonesia, en julio y septiembre." online={false} />
+        <BookingSteps salidas="2 salidas a Indonesia, en julio y septiembre." online />
 
         {/* CTA FINAL */}
         <section className="py-10 lg:py-12 px-6 lg:px-12 bg-pt-cream">

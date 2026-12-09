@@ -8,6 +8,8 @@ export type Departure = {
   range: string;
   month: string;
   photo: string;
+  /** Precio por persona de esta salida (Indonesia cambia según la fecha). Sin él, el de `rooms`. */
+  prices?: { compartida: number; individual: number };
 };
 
 export const departures2027: Departure[] = [
@@ -35,6 +37,63 @@ export const rooms = {
 } as const;
 
 export type RoomKey = keyof typeof rooms;
+
+// 2026-12-09 (Oriol): reserva online abierta también para Indonesia. Precios por salida (programa del 9-dic).
+export const indonesiaDepartures: Departure[] = [
+  { n: 1, start: "2027-07-24", end: "2027-08-06", range: "24 julio – 6 agosto", month: "Julio", photo: "/photos/indonesia/ruta/bromo-humo.jpg", prices: { compartida: 1850, individual: 2250 } },
+  { n: 2, start: "2027-09-12", end: "2027-09-25", range: "12 – 25 septiembre", month: "Septiembre", photo: "/photos/indonesia/ruta/gili-aerea.jpg", prices: { compartida: 1675, individual: 1975 } },
+];
+
+export type BookingDest = {
+  slug: string;
+  name: string;
+  /** Prefijo de los códigos de salida del Sheet (BALI-1, IND-1…) */
+  prefix: string;
+  departures: Departure[];
+  includes: [string, string][];
+  notIncluded: string;
+};
+
+export const bookingDests: Record<string, BookingDest> = {
+  bali: {
+    slug: "bali",
+    name: "Bali",
+    prefix: "BALI",
+    departures: departures2027,
+    includes: [
+      ["🏝", "13 noches en habitación privada con desayuno"],
+      ["🎾", "4 partidos con el grupo y 2 h de clase a la semana"],
+      ["🛕", "Ubud, Uluwatu, norte de Bali, Amed, Tanah Lot"],
+      ["🏄", "Clase de surf, Taman Ayun y plantación de café"],
+      ["🚐", "Traslados del aeropuerto y a las actividades"],
+      ["🧭", "Coordinador local con el grupo todo el viaje"],
+    ],
+    notIncluded: "No incluye vuelos, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).",
+  },
+  indonesia: {
+    slug: "indonesia",
+    name: "Indonesia",
+    prefix: "IND",
+    departures: indonesiaDepartures,
+    includes: [
+      ["🏨", "13 noches de hotel (desayuno salvo en Gili T)"],
+      ["🎾", "5 partidos: 4 en Padel La Reunion y 1 en Gili T"],
+      ["🛕", "Borobudur, Prambanan y el amanecer en el Bromo"],
+      ["🏝", "Playas, cascadas y Secret Gili en Lombok"],
+      ["🚐", "Van privada, jeep en el Bromo y todos los traslados"],
+      ["🧭", "Coordinador de Padel Travellers todo el viaje"],
+    ],
+    notIncluded: "No incluye vuelos internacionales, el vuelo Surabaya – Lombok, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).",
+  },
+};
+
+export function priceOf(d: Departure | null | undefined, room: RoomKey): number {
+  return d?.prices?.[room] ?? rooms[room].price;
+}
+/** Precio más bajo de una habitación entre las salidas del destino (para mostrarlo antes de elegir fecha). */
+export function minPrice(ds: Departure[], room: RoomKey): number {
+  return Math.min(...ds.map((d) => priceOf(d, room)));
+}
 
 export const DEPOSIT = 100;
 export const SECOND_PAYMENT = 1000;

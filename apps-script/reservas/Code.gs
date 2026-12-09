@@ -124,7 +124,8 @@ function crearReserva_(p) {
   }
   if (salida.libres < pax) return { ok: false, error: 'completo', libres: salida.libres };
 
-  const precio = hab === 'compartida' ? num_(cfg.precio_compartida) : num_(cfg.precio_individual);
+  // 2026-12-09: precio por salida (columnas M y N de «Salidas», p. ej. Indonesia cambia según la fecha); si están vacías, el de Config.
+  const precio = hab === 'compartida' ? (salida.precioCompartida || num_(cfg.precio_compartida)) : (salida.precioIndividual || num_(cfg.precio_individual));
   const honorarios = num_(cfg.honorarios);
   const presupuesto = precio - honorarios;
   const ahora = new Date();
@@ -148,9 +149,13 @@ function crearReserva_(p) {
 
     // Todo lo que depende del régimen de habitación va resuelto: el contrato es único para cada viajero.
     const regimen = pax === 2 ? 'Habitación doble compartida con ' + acompanante : 'Habitación individual, de uso exclusivo del Viajero';
+    // 2026-12-09 (Oriol): en Indonesia, el hotel de Gili Trawangan (Home Dejavu) no incluye desayuno: que quede escrito.
+    const hoteles = /^IND-/.test(String(salida.codigo))
+      ? 'Alojamiento durante 13 noches en hotel: 11 noches con desayuno (Yogyakarta, Bromo, Surabaya y Lombok) y 2 noches en Gili Trawangan sin desayuno (el hotel de Gili Trawangan no lo incluye)'
+      : 'Alojamiento durante 13 noches en hotel con desayuno';
     const alojamiento = pax === 2
-      ? 'Alojamiento durante 13 noches en hotel con desayuno, en habitación doble compartida únicamente con ' + acompanante + ', con quien el Viajero ha hecho la reserva conjunta. Nunca se comparte habitación con otros viajeros.'
-      : 'Alojamiento durante 13 noches en hotel con desayuno, en habitación individual de uso exclusivo del Viajero.';
+      ? hoteles + ', en habitación doble compartida únicamente con ' + acompanante + ', con quien el Viajero ha hecho la reserva conjunta. Nunca se comparte habitación con otros viajeros.'
+      : hoteles + ', en habitación individual de uso exclusivo del Viajero.';
     const precioTexto = 'El precio total del Viaje para el Viajero (el «Precio») es de ' + eur_(precio) + ', impuestos incluidos, en régimen de ' +
       (pax === 2 ? 'habitación doble compartida con ' + acompanante : 'habitación individual') + '. ' +
       'El Precio se compone de ' + eur_(honorarios) + ' de Honorarios de Padel Travellers y ' + eur_(presupuesto) + ' de Presupuesto del Viaje, tal como se detalla en el Anexo I.';
@@ -194,9 +199,9 @@ function crearReserva_(p) {
       EMERGENCIA: clean_(v.emergenciaNombre) + ' · ' + clean_(v.emergenciaTelefono),
       IBAN: cfg.iban || 'Se indica en el email de confirmación',
       BIC: cfg.bic || 'Se indica en el email de confirmación',
-      CONCEPTO: id + ' · ' + nombreCompleto + ' · Bali 2027 Viaje ' + salida.viaje,
+      CONCEPTO: id + ' · ' + nombreCompleto + ' · ' + salida.destino + ' 2027 Viaje ' + salida.viaje,
       ACEPTACION: Utilities.formatDate(ahora, 'Europe/Madrid', 'dd/MM/yyyy HH:mm') + ' (hora de España), en padeltravellers.com' + (pax === 2 && i === 1 ? ', reserva hecha junto a ' + nombres[0] : ''),
-    }, id + ' · ' + salida.codigo + ' · ' + nombreCompleto, carpetaViaje_(cfg, salida));
+    }, id + ' · ' + salida.codigo + ' · ' + nombreCompleto, carpetaViaje_(cfg, salida), plantillaDe_(cfg, salida));
 
     const values = {
       'ID': id,
@@ -303,9 +308,15 @@ function carpetaViaje_(cfg, salida) {
   }
 }
 
-function generarContrato_(cfg, campos, nombre, carpetaPdf) {
+/** Plantilla del contrato según el destino: Config «plantilla_contrato_IND» para IND-n, etc.; si no hay, la general (Bali). */
+function plantillaDe_(cfg, salida) {
+  const pref = String(salida.codigo).split('-')[0];
+  return cfg['plantilla_contrato_' + pref] || cfg.plantilla_contrato;
+}
+
+function generarContrato_(cfg, campos, nombre, carpetaPdf, plantilla) {
   const carpeta = DriveApp.getFolderById(cfg.carpeta_contratos);
-  const copia = DriveApp.getFileById(cfg.plantilla_contrato).makeCopy('Contrato ' + nombre, carpeta);
+  const copia = DriveApp.getFileById(plantilla || cfg.plantilla_contrato).makeCopy('Contrato ' + nombre, carpeta);
   const doc = DocumentApp.openById(copia.getId());
   const body = doc.getBody();
   Object.keys(campos).forEach((k) => {
@@ -527,7 +538,7 @@ function avisarReserva_(cfg, salida, creados, precio, libres) {
 
 function salidas_() {
   const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Salidas');
-  const v = sh.getRange(2, 1, Math.max(sh.getLastRow() - 1, 1), 11).getValues();
+  const v = sh.getRange(2, 1, Math.max(sh.getLastRow() - 1, 1), 14).getValues();
   // Solo salidas con fechas (p. ej. IND-1 sin fechas todavía no se puede reservar).
   return v.filter((r) => r[0] && r[3] instanceof Date && r[4] instanceof Date).map((r) => ({
     codigo: String(r[0]),
@@ -539,6 +550,8 @@ function salidas_() {
     libres: num_(r[7]),
     estado: String(r[10]),
     etiqueta: rango_(new Date(r[3]), new Date(r[4])),
+    precioCompartida: num_(r[12]),
+    precioIndividual: num_(r[13]),
   }));
 }
 

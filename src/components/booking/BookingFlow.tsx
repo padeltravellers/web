@@ -6,7 +6,9 @@ import { track } from "@/lib/track";
 import { destinations } from "@/data/destinations";
 import { contact } from "@/data/content";
 import {
-  departures2027,
+  bookingDests,
+  priceOf,
+  minPrice,
   rooms,
   RoomKey,
   DEPOSIT,
@@ -23,6 +25,7 @@ import {
   AGE_MIN,
   AGE_MAX,
   maxBirthDateISO,
+  type Departure,
 } from "@/data/booking";
 
 // Web app de Google Apps Script (apps-script/reservas): guarda la reserva en el
@@ -51,10 +54,9 @@ function logReserva(evento: string, detalle: Record<string, unknown> = {}) {
 }
 
 const STEPS = ["Destino", "Fecha", "Viajeros", "Confirmar"] as const;
-const BOOKABLE = ["bali"];
+const BOOKABLE = Object.keys(bookingDests);
 
 type Plaza = { codigo: string; libres: number; estado: string };
-const code = (n: number) => `BALI-${n}`;
 const dial = (iso: string) => countries.find((c) => c.iso === iso)?.code || "";
 
 type Traveller = {
@@ -143,11 +145,19 @@ export default function BookingFlow() {
       .catch(() => {});
   }, []);
 
-  // Viene de una fecha concreta (/reservar/?viaje=3): Bali y esa salida ya elegidas.
+  // Viene de una fecha concreta (/reservar/?viaje=3, o ?destino=indonesia&viaje=1): destino y salida ya elegidos.
   useEffect(() => {
-    const n = Number(new URLSearchParams(window.location.search).get("viaje"));
-    if (departures2027.some((d) => d.n === n)) {
-      setDest("bali");
+    const q = new URLSearchParams(window.location.search);
+    const n = Number(q.get("viaje"));
+    const ds = bookingDests[q.get("destino") || "bali"] ? q.get("destino") || "bali" : "bali";
+    if (q.get("destino") && bookingDests[ds] && !n) {
+      setDest(ds);
+      setStep(1);
+      window.history.replaceState({ ...(window.history.state || {}), ptStep: 1 }, "");
+      return;
+    }
+    if (bookingDests[ds].departures.some((d) => d.n === n)) {
+      setDest(ds);
       setTripN(n);
       setStep(1);
       window.history.replaceState({ ...(window.history.state || {}), ptStep: 1 }, "");
@@ -179,10 +189,12 @@ export default function BookingFlow() {
     });
   }, [room]);
 
-  const trip = departures2027.find((d) => d.n === tripN) || null;
+  const bd = bookingDests[dest || "bali"];
+  const code = (n: number) => `${bd.prefix}-${n}`;
+  const trip = bd.departures.find((d) => d.n === tripN) || null;
   const destination = destinations.find((d) => d.slug === dest) || null;
   const pax = room === "compartida" ? 2 : 1;
-  const price = room ? rooms[room].price : null;
+  const price = room ? priceOf(trip, room) : null;
   const libres = (n: number) => plazas[code(n)]?.libres;
   const fits = (n: number) => libres(n) === undefined || (libres(n) as number) >= pax;
 
@@ -205,7 +217,7 @@ export default function BookingFlow() {
     setTouched(false);
     // Meta/GA: ha elegido salida y habitación y pasa a los datos de los viajeros
     if (to === 2 && step === 1 && trip && room) {
-      track("InitiateCheckout", { content_name: code(trip.n), content_category: room, value: rooms[room].price * travellers.length, currency: "EUR", num_items: travellers.length });
+      track("InitiateCheckout", { content_name: code(trip.n), content_category: room, value: priceOf(trip, room) * travellers.length, currency: "EUR", num_items: travellers.length });
     }
     setStep(to);
     if (to !== cur) window.history.pushState({ ...(window.history.state || {}), ptStep: to }, "");
@@ -262,7 +274,7 @@ export default function BookingFlow() {
     setStatus("sending");
     setErrMsg("");
     const body = new URLSearchParams({
-      destino: "Bali",
+      destino: bd.name,
       salida: code(trip.n),
       habitacion: room,
       viajeros: JSON.stringify(
@@ -309,7 +321,7 @@ export default function BookingFlow() {
         console.info("[reserva prototipo]", Object.fromEntries(body));
       }
       setStatus("done");
-      track("Purchase", { content_name: code(trip.n), content_category: room, value: rooms[room].price * travellers.length, currency: "EUR", num_items: travellers.length });
+      track("Purchase", { content_name: code(trip.n), content_category: room, value: priceOf(trip, room) * travellers.length, currency: "EUR", num_items: travellers.length });
       document.getElementById("reserva")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       logReserva("fallo_envio", { error: String((e as Error)?.message || e).slice(0, 300), salida: trip ? code(trip.n) : "", habitacion: room });
@@ -319,7 +331,7 @@ export default function BookingFlow() {
   }
 
   if (status === "done" && trip && room) {
-    return <Confirmation travellers={travellers} trip={trip} price={rooms[room].price} />;
+    return <Confirmation travellers={travellers} trip={trip} price={priceOf(trip, room)} destName={bd.name} />;
   }
 
   return (
@@ -341,6 +353,7 @@ export default function BookingFlow() {
                       type="button"
                       disabled={!open}
                       onClick={() => {
+                        if (d.slug !== dest) setTripN(null);
                         setDest(d.slug);
                         go(1);
                       }}
@@ -375,7 +388,7 @@ export default function BookingFlow() {
               <div>
                 <StepTitle eyebrow="Paso 2" title="Elige tu fecha" />
                 <div className="bg-white border border-pt-green/10 rounded-3xl divide-y divide-pt-green/8 overflow-hidden">
-                  {departures2027.map((d) => {
+                  {bd.departures.map((d) => {
                     const active = d.n === tripN;
                     const l = libres(d.n);
                     const isFull = l === 0;
@@ -392,7 +405,8 @@ export default function BookingFlow() {
                           {active && <span className="w-3 h-3 rounded-full bg-pt-clay" />}
                         </span>
                         <span className={`shrink-0 w-[84px] text-center rounded-full py-1.5 font-display font-semibold text-sm ${active ? "bg-pt-clay text-white" : "bg-pt-green/[0.07] text-pt-green"}`}>Viaje {d.n}</span>
-                        <span className="flex-1 min-w-0 flex items-center gap-3 sm:gap-4">
+                        <span className="flex-1 min-w-0 flex flex-wrap items-center gap-x-4 gap-y-2 sm:justify-between">
+                        <span className="flex items-center gap-3 sm:gap-4">
                           <DateMark iso={d.start} />
                           <span className="text-pt-clay text-lg" aria-hidden>→</span>
                           <DateMark iso={d.end} />
@@ -402,6 +416,7 @@ export default function BookingFlow() {
                             {isFull ? "Completo" : l === 1 ? "Última plaza" : `Quedan ${l}`}
                           </span>
                         )}
+                        </span>
                       </button>
                     );
                   })}
@@ -412,7 +427,6 @@ export default function BookingFlow() {
                 <h3 className="font-display font-medium text-2xl md:text-3xl text-pt-green mb-5">Elige tu habitación</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   {(Object.keys(rooms) as RoomKey[]).map((k) => {
-                    const r = rooms[k];
                     const active = room === k;
                     return (
                       <button
@@ -432,7 +446,8 @@ export default function BookingFlow() {
                           </span>
                         </div>
                         <p className="font-display font-medium text-3xl text-pt-green mt-5">
-                          {eur(r.price)} <span className="text-sm font-body text-pt-muted">/ persona</span>
+                          {trip || new Set(bd.departures.map((d) => priceOf(d, k))).size === 1 ? "" : <span className="text-sm font-body text-pt-muted">desde </span>}
+                          {eur(trip ? priceOf(trip, k) : minPrice(bd.departures, k))} <span className="text-sm font-body text-pt-muted">/ persona</span>
                         </p>
                       </button>
                     );
@@ -479,22 +494,15 @@ export default function BookingFlow() {
           {step === 3 && trip && room && destination && (
             <section>
               <StepTitle eyebrow="Paso 4" title={pax === 2 ? "Vuestro viaje, en un vistazo" : "Tu viaje, en un vistazo"} text={pax === 2 ? "Revisad los datos y confirmad la reserva." : "Revisa los datos y confirma tu reserva."} />
-              <Ticket destinationName={destination.name} hero={destination.hero} trip={trip} room={room} travellers={travellers} />
+              <Ticket destinationName={destination.name} hero={destination.hero} trip={trip} room={room} price={priceOf(trip, room)} travellers={travellers} />
               <div className="grid md:grid-cols-2 gap-4 mt-6">
                 <Card title="Qué incluye">
                   <ul className="space-y-2.5 text-[15px] text-pt-ink/85">
-                    {[
-                      ["🏝", "13 noches en habitación privada con desayuno"],
-                      ["🎾", "4 partidos con el grupo y 2 h de clase a la semana"],
-                      ["🛕", "Ubud, Uluwatu, norte de Bali, Amed, Tanah Lot"],
-                      ["🏄", "Clase de surf, Taman Ayun y plantación de café"],
-                      ["🚐", "Traslados del aeropuerto y a las actividades"],
-                      ["🧭", "Coordinador local con el grupo todo el viaje"],
-                    ].map(([i, x]) => (
+                    {bd.includes.map(([i, x]) => (
                       <li key={x} className="flex gap-3 sm:whitespace-nowrap"><span aria-hidden>{i}</span>{x}</li>
                     ))}
                   </ul>
-                  <p className="text-sm text-pt-muted mt-4">No incluye vuelos, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).</p>
+                  <p className="text-sm text-pt-muted mt-4">{bd.notIncluded}</p>
                 </Card>
                 <Card title="Si hay que cancelar">
                   <ul className="space-y-2.5 text-[15px] text-pt-ink/85">
@@ -556,7 +564,7 @@ export default function BookingFlow() {
 
         {(step === 1 || step === 2) && (
           <aside className="hidden lg:block">
-            <Summary destinationName={destination?.name || "Bali"} trip={trip} room={room} price={price} pax={pax} />
+            <Summary destinationName={bd.name} trip={trip} room={room} price={price} pax={pax} />
           </aside>
         )}
       </div>
@@ -567,7 +575,7 @@ export default function BookingFlow() {
       {step > 0 && (
         <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-pt-green/10 pl-4 pr-24 py-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-pt-muted font-display truncate">{trip ? `Bali · ${trip.range}` : "Bali 2027"}</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-pt-muted font-display truncate">{trip ? `${bd.name} · ${trip.range}` : `${bd.name} 2027`}</p>
             <p className="font-display font-bold text-pt-green truncate">{price ? `${eur(price * pax)} · hoy ${eur(DEPOSIT * pax)}` : `Reserva con ${eur(DEPOSIT)}`}</p>
           </div>
           {step < STEPS.length - 1 ? (
@@ -829,12 +837,11 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
   );
 }
 
-type Trip = (typeof departures2027)[number];
+type Trip = Departure;
 
 /** Resumen final en formato "billete". */
-function Ticket({ destinationName, hero, trip, room, travellers }: { destinationName: string; hero: string; trip: Trip; room: RoomKey; travellers: Traveller[] }) {
+function Ticket({ destinationName, hero, trip, room, price, travellers }: { destinationName: string; hero: string; trip: Trip; room: RoomKey; price: number; travellers: Traveller[] }) {
   const pax = travellers.length;
-  const price = rooms[room].price;
   const total = price * pax;
   const resto = price - DEPOSIT - SECOND_PAYMENT;
   return (
@@ -958,7 +965,7 @@ function Pay({ title, amount, note, highlight }: { title: string; amount: string
   );
 }
 
-function Confirmation({ travellers, trip, price }: { travellers: Traveller[]; trip: Trip; price: number }) {
+function Confirmation({ travellers, trip, price, destName }: { travellers: Traveller[]; trip: Trip; price: number; destName: string }) {
   const pax = travellers.length;
   const names = travellers.map((t) => t.nombre).join(" y ");
   return (
@@ -967,7 +974,7 @@ function Confirmation({ travellers, trip, price }: { travellers: Traveller[]; tr
       <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-tight">
         ¡Hecho, {names}!
         <br />
-        <span className="accent text-pt-clay text-3xl md:text-4xl">nos vemos en Bali</span>
+        <span className="accent text-pt-clay text-3xl md:text-4xl">nos vemos en {destName}</span>
       </h2>
       <p className="text-pt-muted mt-6 text-lg">
         {pax === 2 ? "Tenéis vuestras plazas" : "Tenemos tu plaza"} para el Viaje {trip.n} · {trip.range}.
