@@ -32,6 +32,7 @@ const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(m
 const WA_INFO = wa("Hola! Me interesa el viaje Pádel y Filipinas 2027 (4-17 julio). ¿Me contáis más?");
 
 export const metadata = {
+  alternates: { canonical: "/filipinas/" },
   title: "Filipinas · 14 días",
   description:
     "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 6 partidos de pádel, snorkel con sardinas, Kawasan Falls e island hopping.",

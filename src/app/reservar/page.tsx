@@ -5,6 +5,7 @@ import TrackView from "@/components/TrackView";
 import BookingFlow from "@/components/booking/BookingFlow";
 
 export const metadata = {
+  alternates: { canonical: "/reservar/" },
   title: "Reserva tu plaza · 2027",
   description: "Reserva online tu plaza en el viaje de pádel y Bali 2027 con 100 € reembolsables hasta que se confirma el grupo.",
 };

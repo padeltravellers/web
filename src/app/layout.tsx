@@ -103,32 +103,6 @@ const orgJsonLd = {
   },
 };
 
-// Schema Product → permite rich snippet en Google con precio destacado
-const productJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: "Viaje Padel y Bali 2027",
-  description:
-    "14 días en Bali combinando pádel en Bali Padel Academy con cultura, surf y aventura. Alojamiento privado con desayuno, coordinador local balinés, 8 salidas en 2027.",
-  image: SITE_OG,
-  brand: { "@type": "Brand", name: "Padel Travellers" },
-  offers: {
-    "@type": "Offer",
-    price: "1490",
-    priceCurrency: "EUR",
-    availability: "https://schema.org/InStock",
-    url: `${SITE_URL}/bali/`,
-    validFrom: "2027-01-01",
-    priceValidUntil: "2027-06-20",
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "5",
-    bestRating: "5",
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -141,10 +115,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
         />
         {/* Google Analytics 4 + Meta Pixel con consentimiento (2026-11-19). Sin aceptar cookies:
             GA en Consent Mode (sin cookies) y el píxel de Meta ni se carga. Ver src/lib/track.ts */}

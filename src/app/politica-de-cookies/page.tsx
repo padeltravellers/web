@@ -2,6 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { legalCompany as c } from "@/data/legal";
 
 export const metadata = {
+  alternates: { canonical: "/politica-de-cookies/" },
   title: "Política de cookies",
   description: "Información sobre las cookies que utiliza el sitio web de Padel Travellers.",
 };

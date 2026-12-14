@@ -32,6 +32,7 @@ const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(m
 const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lombok y Gili Trawangan). ¿Me contáis más?");
 
 export const metadata = {
+  alternates: { canonical: "/indonesia/" },
   title: "Indonesia · 15 días",
   description:
     "Pádel e Indonesia 2027: 15 días en grupo por Java, Lombok y Gili Trawangan. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 partidos de pádel. Salidas en julio y septiembre.",

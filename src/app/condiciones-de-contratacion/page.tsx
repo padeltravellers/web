@@ -3,6 +3,7 @@ import { condicionesHtml } from "@/data/condiciones";
 import { legalCompany } from "@/data/legal";
 
 export const metadata = {
+  alternates: { canonical: "/condiciones-de-contratacion/" },
   title: "Condiciones de contratación",
   description: "Condiciones del viaje que aceptas al reservar tu plaza en un viaje de Padel Travellers.",
 };

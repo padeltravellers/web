@@ -4,6 +4,7 @@ import LeadForm from "@/components/LeadForm";
 import { contact } from "@/data/content";
 
 export const metadata = {
+  alternates: { canonical: "/contacto/" },
   title: "Contacto",
   description: "Escríbenos y te ayudamos. Resolvemos cualquier duda sobre los viajes a Bali, Indonesia y Filipinas.",
 };

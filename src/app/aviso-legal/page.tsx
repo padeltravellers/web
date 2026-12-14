@@ -2,6 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { legalCompany as c } from "@/data/legal";
 
 export const metadata = {
+  alternates: { canonical: "/aviso-legal/" },
   title: "Aviso legal",
   description: "Aviso legal y condiciones generales de uso del sitio web de Padel Travellers.",
 };

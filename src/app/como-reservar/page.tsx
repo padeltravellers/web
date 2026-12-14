@@ -8,6 +8,7 @@ import { contact, pricing } from "@/data/content";
 import { destinations } from "@/data/destinations";
 
 export const metadata = {
+  alternates: { canonical: "/como-reservar/" },
   title: "Cómo reservar",
   description: "Cómo reservar tu plaza paso a paso: reserva online con 100 € reembolsables, confirmación del grupo, segundo pago y pago final.",
 };

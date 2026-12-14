@@ -2,6 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { legalCompany as c } from "@/data/legal";
 
 export const metadata = {
+  alternates: { canonical: "/politica-de-privacidad-y-proteccion-de-datos/" },
   title: "Política de privacidad",
   description: "Política de privacidad y protección de datos de Padel Travellers.",
 };

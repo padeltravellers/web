@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { contact } from "@/data/content";
 
 export const metadata = {
+  alternates: { canonical: "/sobre/" },
   title: "Sobre nosotros",
   description: "Quiénes somos, cómo nació Padel Travellers, qué nos diferencia. Equipo pequeño con base en Bali —donde vivimos— y raíces en España.",
 };

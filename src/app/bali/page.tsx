@@ -36,6 +36,7 @@ const GROUP_LABEL = {
 };
 
 export const metadata = {
+  alternates: { canonical: "/bali/" },
   title: "Bali · 14 días",
   description:
     "14 días en Bali. Pádel en BPA con coaches NOX, alojamiento privado con desayuno, cultura, surf y aventura. 8 salidas en 2027, desde 1.490€. Itinerario completo día a día.",
@@ -62,6 +63,33 @@ function ExperienceCard({ e }: { e: Experience }) {
   );
 }
 
+// Schema Product → permite rich snippet en Google con precio destacado
+// 2026-12-14 SEO: el Product de Bali solo en /bali/ (antes salía en todas las páginas).
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Viaje Padel y Bali 2027",
+  description:
+    "14 días en Bali combinando pádel en Bali Padel Academy con cultura, surf y aventura. Alojamiento privado con desayuno, coordinador local balinés, 8 salidas en 2027.",
+  image: "https://padeltravellers.com/og/bali.jpg",
+  brand: { "@type": "Brand", name: "Padel Travellers" },
+  offers: {
+    "@type": "Offer",
+    price: "1490",
+    priceCurrency: "EUR",
+    availability: "https://schema.org/InStock",
+    url: `https://padeltravellers.com/bali/`,
+    validFrom: "2027-01-01",
+    priceValidUntil: "2027-06-20",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "5",
+    bestRating: "5",
+  },
+};
+
 export default function BaliPage() {
   const d = getDestination("bali")!;
   const groups = (["padel", "turismo", "actividades"] as const).map((g) => ({
@@ -72,6 +100,7 @@ export default function BaliPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <Header transparent />
       <TrackView name="Bali" />
       <main className="text-pt-ink">

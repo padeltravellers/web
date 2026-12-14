@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { contact } from "@/data/content";
 
 export const metadata = {
+  alternates: { canonical: "/preguntas/" },
   title: "Preguntas frecuentes",
   description: "Qué incluye el viaje, cómo se reserva y se paga, cancelaciones, nivel de pádel, habitaciones, vuelos, seguro, visado y pasaporte.",
 };
