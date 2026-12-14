@@ -1,6 +1,8 @@
 import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
+import DestinationFaq from "@/components/DestinationFaq";
+import { baliFaqs, baliTrip } from "@/data/faqsDestinos";
 import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
@@ -37,7 +39,7 @@ const GROUP_LABEL = {
 
 export const metadata = {
   alternates: { canonical: "/bali/" },
-  title: "Bali · 14 días",
+  title: "Viaje de pádel a Bali en grupo 2027 · 14 días desde 1.490 €",
   description:
     "14 días en Bali. Pádel en BPA con coaches NOX, alojamiento privado con desayuno, cultura, surf y aventura. 8 salidas en 2027, desde 1.490€. Itinerario completo día a día.",
   openGraph: {
@@ -123,8 +125,9 @@ export default function BaliPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-pt-ink/30 via-pt-ink/20 to-pt-ink/90" />
           <div className="absolute inset-0 flex items-end pb-12 lg:pb-12">
             <div className="w-full px-6 sm:pr-6 sm:pl-10 md:pl-16 lg:pl-24 max-w-6xl text-white text-center sm:text-left fade-up">
-              <h1 className="font-display font-medium text-7xl md:text-9xl lg:text-[12rem] leading-[0.88] tracking-tight">
-                Bali
+              <h1>
+                <span className="block font-display uppercase tracking-[0.26em] text-pt-cream text-sm md:text-base font-semibold mb-4">Viaje de pádel en grupo · 2027</span>
+                <span className="block font-display font-medium text-7xl md:text-9xl lg:text-[12rem] leading-[0.88] tracking-tight">Bali</span>
               </h1>
               <p className="mt-6 md:mt-8 max-w-2xl text-lg md:text-2xl font-medium leading-snug text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
                 {d.shortPitch}
@@ -183,10 +186,10 @@ export default function BaliPage() {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <div className="grid grid-cols-2 gap-3 lg:gap-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/extra/bpa/aerial.jpg" alt="" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/extra/bpa/aerial.jpg" alt="Vista aérea del club de pádel BPA en Bali" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/extra/arrozales/2.jpg" alt="" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/extra/arrozales/2.jpg" alt="Arrozales de Bali" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
               </div>
             </div>
@@ -237,7 +240,7 @@ export default function BaliPage() {
                       <details key={day.day} className="day-card bg-white border border-pt-green/10 hover:border-pt-green/30 rounded-2xl overflow-hidden">
                         <summary className="day-summary cursor-pointer p-2 pr-4 flex items-center gap-3">
                           <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 bg-pt-green-pale">
-                            <Img src={day.photo} alt="" fill className="object-cover" sizes="44px" loading="lazy" />
+                            <Img src={day.photo} alt={day.title} fill className="object-cover" sizes="44px" loading="lazy" />
                           </div>
                           <span className="font-display font-bold text-xs uppercase tracking-[0.1em] text-pt-clay w-12 shrink-0">Día {day.day}</span>
                           <span className="flex-1 min-w-0 font-display font-medium text-pt-ink/90 leading-snug">{day.title}</span>
@@ -488,6 +491,9 @@ export default function BaliPage() {
             </p>
           </div>
         </section>
+
+        {/* PREGUNTAS FRECUENTES + datos estructurados (SEO, 14-dic-2026) */}
+        <DestinationFaq title="Lo que más nos preguntan sobre Bali" faqs={baliFaqs} trip={baliTrip} />
 
         {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
         <BookingSteps salidas="8 salidas a Bali de junio a octubre." online />

@@ -1,6 +1,8 @@
 import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
+import DestinationFaq from "@/components/DestinationFaq";
+import { filipinasFaqs, filipinasTrip } from "@/data/faqsDestinos";
 import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
@@ -33,7 +35,7 @@ const WA_INFO = wa("Hola! Me interesa el viaje Pádel y Filipinas 2027 (4-17 jul
 
 export const metadata = {
   alternates: { canonical: "/filipinas/" },
-  title: "Filipinas · 14 días",
+  title: "Viaje de pádel a Filipinas en grupo 2027 · 14 días",
   description:
     "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 6 partidos de pádel, snorkel con sardinas, Kawasan Falls e island hopping.",
   openGraph: {
@@ -86,8 +88,10 @@ export default function FilipinasPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-pt-ink/30 via-pt-ink/20 to-pt-ink/90" />
           <div className="absolute inset-0 flex items-end pb-12">
             <div className="w-full px-6 sm:pr-6 sm:pl-10 md:pl-16 lg:pl-24 max-w-6xl text-white text-center sm:text-left fade-up">
-              <p className="font-display uppercase tracking-[0.26em] text-pt-cream text-sm md:text-base font-semibold mb-4">Nuevo · Viaje en grupo 2027</p>
-              <h1 className="font-display font-medium text-7xl md:text-9xl lg:text-[12rem] leading-[0.88] tracking-tight">Filipinas</h1>
+              <h1>
+                <span className="block font-display uppercase tracking-[0.26em] text-pt-cream text-sm md:text-base font-semibold mb-4">Nuevo · Viaje de pádel en grupo 2027</span>
+                <span className="block font-display font-medium text-7xl md:text-9xl lg:text-[12rem] leading-[0.88] tracking-tight">Filipinas</span>
+              </h1>
               <p className="mt-6 md:mt-8 max-w-2xl text-lg md:text-2xl font-medium leading-snug text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
                 {d.shortPitch}
               </p>
@@ -200,7 +204,7 @@ export default function FilipinasPage() {
                       <details key={day.day} className="day-card bg-white border border-pt-green/10 hover:border-pt-green/30 rounded-2xl overflow-hidden">
                         <summary className="day-summary cursor-pointer p-2 pr-4 flex items-center gap-3">
                           <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 bg-pt-green-pale">
-                            <Img src={day.photo} alt="" fill className="object-cover" sizes="44px" loading="lazy" />
+                            <Img src={day.photo} alt={day.title} fill className="object-cover" sizes="44px" loading="lazy" />
                           </div>
                           <span className="font-display font-bold text-xs uppercase tracking-[0.1em] text-pt-clay w-12 shrink-0">Día {day.day}</span>
                           <span className="flex-1 min-w-0 font-display font-medium text-pt-ink/90 leading-snug">{day.title}</span>
@@ -409,6 +413,9 @@ export default function FilipinasPage() {
             </p>
           </div>
         </section>
+
+        {/* PREGUNTAS FRECUENTES + datos estructurados (SEO, 14-dic-2026) */}
+        <DestinationFaq title="Lo que más nos preguntan sobre Filipinas" faqs={filipinasFaqs} trip={filipinasTrip} />
 
         {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
         <BookingSteps salidas="1 salida a Filipinas, en julio." online={false} />

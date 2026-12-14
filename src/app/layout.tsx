@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s · Padel Travellers",
   },
   description:
-    "Viajes en grupo que combinan pádel y aventura. Destinos cuidados, alojamiento privado con desayuno, coordinador local balinés. Bali abierto 2027, Indonesia y Filipinas (4–17 julio) con programa publicado.",
+    "Viajes de pádel en grupo a Bali, Indonesia y Filipinas en 2027. Pádel con partidos por niveles, cultura y aventura, alojamiento privado y coordinador con el grupo todo el viaje. Ven solo o acompañado.",
   keywords: [
     "viajes pádel",
     "padel bali",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: "Padel Travellers",
     title: "Padel Travellers — Viajes en grupo de pádel y aventura",
     description:
-      "Viajes premium en grupo que combinan pádel y aventura. Bali, Indonesia y Filipinas 2027. Alojamiento privado, coordinador local balinés de principio a fin.",
+      "Viajes de pádel en grupo a Bali, Indonesia y Filipinas 2027. Pádel, cultura y aventura, alojamiento privado y coordinador con el grupo todo el viaje.",
     images: [{ url: SITE_OG, width: 1200, height: 630, alt: "Grupo Padel Travellers en la cancha · Bali" }],
   },
   twitter: {

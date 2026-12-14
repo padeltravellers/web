@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 apps-script/reservas/Secreto.gs
 /out-gh/
+
+# versiones reducidas de las fotos (se generan en el build)
+/public/_img/

@@ -7,9 +7,9 @@ import { contact } from "@/data/content";
 import { destinations } from "@/data/destinations";
 
 export const metadata = {
-  title: "Padel Travellers — Viajes en grupo de pádel y aventura",
+  title: { absolute: "Viajes de pádel en grupo a Bali, Indonesia y Filipinas 2027 · Padel Travellers" },
   description:
-    "Viajes en grupo que combinan pádel y aventura. Destinos cuidados, alojamiento privado, coordinador local balinés. Bali abierto 2027, Indonesia y Filipinas (4–17 julio) con programa publicado.",
+    "Viajes de pádel en grupo a Bali, Indonesia y Filipinas en 2027. Pádel con partidos por niveles, cultura y aventura, alojamiento privado y coordinador con el grupo todo el viaje. Ven solo o acompañado.",
 };
 
 const heroSlides = [

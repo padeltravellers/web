@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath,
   assetPrefix: basePath || undefined,
-  images: { unoptimized: true },
+  // 14-dic-2026: cargador propio → cada pantalla recibe su tamaño (versiones en public/_img).
+  images: { loader: "custom", loaderFile: "./src/lib/imgLoader.ts" },
   trailingSlash: true,
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
