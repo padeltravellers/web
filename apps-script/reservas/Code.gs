@@ -150,11 +150,9 @@ function crearReserva_(p) {
     // Todo lo que depende del régimen de habitación va resuelto: el contrato es único para cada viajero.
     const regimen = pax === 2 ? 'Habitación doble compartida con ' + acompanante : 'Habitación individual, de uso exclusivo del Viajero';
     // 2026-12-09 (Oriol): en Indonesia, el hotel de Gili Trawangan (Home Dejavu) no incluye desayuno: que quede escrito.
-    // 2026-12-14 (Oriol): IND-1 empieza en Yakarta (1 noche en el FM7 Resort Hotel) y vuela a Yogyakarta el día 2 (vuelo no incluido).
-    const hoteles = String(salida.codigo) === 'IND-1'
-      ? 'Alojamiento durante 13 noches en hotel: 1 noche en Yakarta junto al aeropuerto, 10 noches con desayuno (Yogyakarta, Bromo, Surabaya y Lombok) y 2 noches en Gili Trawangan sin desayuno (el hotel de Gili Trawangan no lo incluye)'
-      : /^IND-/.test(String(salida.codigo))
-      ? 'Alojamiento durante 13 noches en hotel: 11 noches con desayuno (Yogyakarta, Bromo, Surabaya y Lombok) y 2 noches en Gili Trawangan sin desayuno (el hotel de Gili Trawangan no lo incluye)'
+    // 2026-12-14 (Oriol): Indonesia empieza en Yakarta (1 noche en el FM7 Resort Hotel, con desayuno): 15 días / 14 noches.
+    const hoteles = /^IND-/.test(String(salida.codigo))
+      ? 'Alojamiento durante 14 noches en hotel: 12 noches con desayuno (Yakarta, Yogyakarta, Bromo, Surabaya y Lombok) y 2 noches en Gili Trawangan sin desayuno (el hotel de Gili Trawangan no lo incluye)'
       : 'Alojamiento durante 13 noches en hotel con desayuno';
     const alojamiento = pax === 2
       ? hoteles + ', en habitación doble compartida únicamente con ' + acompanante + ', con quien el Viajero ha hecho la reserva conjunta. Nunca se comparte habitación con otros viajeros.'
