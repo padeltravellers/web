@@ -122,6 +122,12 @@ function validate(t: Traveller, startISO?: string): Errors {
   return e;
 }
 
+/** Noches de una salida según sus fechas (Bali 14 días · 13 noches; Indonesia 15 · 14). */
+function nightsOf(t: { start: string; end: string } | null): number {
+  if (!t) return 13;
+  return Math.round((Date.parse(t.end) - Date.parse(t.start)) / 86400000);
+}
+
 export default function BookingFlow() {
   const [step, setStep] = useState(0);
   const [dest, setDest] = useState<string | null>(null);
@@ -860,7 +866,7 @@ function Ticket({ destinationName, hero, trip, room, price, travellers }: { dest
           </div>
           <div className="sm:text-right">
             <p className="font-display font-semibold text-xl md:text-2xl leading-tight">{trip.range}</p>
-            <p className="text-white/80 text-sm">14 días · 13 noches</p>
+            <p className="text-white/80 text-sm">{nightsOf(trip) + 1} días · {nightsOf(trip)} noches</p>
           </div>
         </div>
       </div>

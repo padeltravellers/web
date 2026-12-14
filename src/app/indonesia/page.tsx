@@ -32,9 +32,9 @@ const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(m
 const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lombok y Gili Trawangan). ¿Me contáis más?");
 
 export const metadata = {
-  title: "Indonesia · 14 días",
+  title: "Indonesia · 15 días",
   description:
-    "Pádel e Indonesia 2027: 14 días en grupo por Java, Lombok y Gili Trawangan. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 partidos de pádel. Salidas en julio y septiembre.",
+    "Pádel e Indonesia 2027: 15 días en grupo por Java, Lombok y Gili Trawangan. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 partidos de pádel. Salidas en julio y septiembre.",
   openGraph: {
     images: [{ url: "https://padeltravellers.com/og/indonesia.jpg", width: 1200, height: 630, alt: "Volcán Bromo al amanecer — viaje Pádel e Indonesia 2027" }],
   },
@@ -68,20 +68,20 @@ const BASE_STAY = {
 };
 const STAYS = [
   {
-    where: "Yakarta · salida de julio",
+    where: "Yakarta",
     name: "FM7 Resort Hotel",
     nights: "1 noche",
     stars: 4,
-    text: "En la salida de julio empezamos en Yakarta, en un hotel de 4 estrellas junto al aeropuerto, para descansar del viaje y volar a Yogyakarta a primera hora.",
+    text: "Empezamos en Yakarta, en un hotel de 4 estrellas junto al aeropuerto, para descansar del viaje largo y volar a Yogyakarta a primera hora.",
     tags: ["Junto al aeropuerto", "Piscina", "Restaurante"],
     photos: [`${HT}/yakarta-habitacion.jpg`, `${HT}/yakarta-lobby.jpg`, `${HT}/yakarta-habitacion-2.jpg`, `${HT}/yakarta-hotel.jpg`],
   },
   {
     where: "Yogyakarta",
     name: "1O1 Style Yogyakarta Malioboro",
-    nights: "3 noches (2 en julio)",
+    nights: "3 noches",
     stars: 4,
-    text: "Para empezar por todo lo alto: piscina en la azotea con vistas a la ciudad, gimnasio y restaurante, a unos 15 minutos a pie del centro y de Malioboro.",
+    text: "Tres noches por todo lo alto: piscina en la azotea con vistas a la ciudad, gimnasio y restaurante, a unos 15 minutos a pie del centro y de Malioboro.",
     tags: ["Piscina en la azotea", "Gimnasio", "Restaurante"],
     photos: [`${HT}/yogya-piscina.jpg`, `${HT}/yogya-habitacion.jpg`, `${HT}/yogya-lobby.jpg`, `${HT}/yogya-hotel.jpg`],
   },
@@ -126,9 +126,9 @@ function Stars({ n }: { n: number }) {
 export default function IndonesiaPage() {
   const d = getDestination("indonesia")!;
   const blocks = [
-    ["Java · 5 días", d.itinerary.slice(0, 5)],
-    ["Lombok · 6 días", d.itinerary.slice(5, 11)],
-    ["Gili T · 3 días", d.itinerary.slice(11, 14)],
+    ["Java · 6 días", d.itinerary.slice(0, 6)],
+    ["Lombok · 6 días", d.itinerary.slice(6, 12)],
+    ["Gili T · 3 días", d.itinerary.slice(12, 15)],
   ] as const;
 
   return (
@@ -170,7 +170,7 @@ export default function IndonesiaPage() {
         <section className="bg-pt-green text-white">
           <div className="max-w-6xl mx-auto px-6 lg:px-12 py-5 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6 text-center">
             {[
-              ["14 días", "Java, Lombok y Gili T"],
+              ["15 días", "Java, Lombok y Gili T"],
               ["2 salidas", "julio y septiembre"],
               ["5 días", "de pádel"],
               ["Coordinador", "con el grupo todo el viaje"],
@@ -194,7 +194,7 @@ export default function IndonesiaPage() {
                 <span className="accent text-pt-clay inline-block mt-1">de Bali</span>
               </h2>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
-                Esto no es un viaje organizado de los de siempre. Son 14 días recorriendo Indonesia con un grupo de gente
+                Esto no es un viaje organizado de los de siempre. Son 15 días recorriendo Indonesia con un grupo de gente
                 como tú, con ganas de jugar a pádel, descubrir y vivir una aventura de verdad.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
@@ -247,7 +247,7 @@ export default function IndonesiaPage() {
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 text-center">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Itinerario</p>
-              <h2 className="font-display font-medium text-4xl md:text-6xl text-pt-green leading-tight">14 días. Día a día.</h2>
+              <h2 className="font-display font-medium text-4xl md:text-6xl text-pt-green leading-tight">15 días. Día a día.</h2>
               <p className="text-pt-muted mt-3">Pulsa cada día para ver el detalle.</p>
             </div>
 
@@ -349,10 +349,10 @@ export default function IndonesiaPage() {
 
             <dl className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-3xl overflow-hidden mb-12 lg:mb-14">
               {[
-                ["13", "noches de hotel"],
-                ["5", "hoteles en la ruta"],
-                ["3", "de 4 estrellas"],
-                ["6", "piscinas para disfrutar"],
+                ["14", "noches de hotel"],
+                ["6", "hoteles en la ruta"],
+                ["4", "de 4 estrellas"],
+                ["7", "piscinas para disfrutar"],
               ].map(([n, t]) => (
                 <div key={t} className="bg-pt-green px-4 py-5 md:py-6 text-center">
                   <dt className="sr-only">{t}</dt>

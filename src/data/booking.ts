@@ -40,8 +40,8 @@ export type RoomKey = keyof typeof rooms;
 
 // 2026-12-09 (Oriol): reserva online abierta también para Indonesia. Precios por salida (programa del 9-dic).
 export const indonesiaDepartures: Departure[] = [
-  { n: 1, start: "2027-07-25", end: "2027-08-07", range: "25 julio – 7 agosto", month: "Julio", photo: "/photos/indonesia/ruta/bromo-humo.jpg", prices: { compartida: 1850, individual: 2250 } },
-  { n: 2, start: "2027-09-12", end: "2027-09-25", range: "12 – 25 septiembre", month: "Septiembre", photo: "/photos/indonesia/ruta/gili-aerea.jpg", prices: { compartida: 1675, individual: 1975 } },
+  { n: 1, start: "2027-07-25", end: "2027-08-08", range: "25 julio – 8 agosto", month: "Julio", photo: "/photos/indonesia/ruta/bromo-humo.jpg", prices: { compartida: 1850, individual: 2250 } },
+  { n: 2, start: "2027-09-12", end: "2027-09-26", range: "12 – 26 septiembre", month: "Septiembre", photo: "/photos/indonesia/ruta/gili-aerea.jpg", prices: { compartida: 1675, individual: 1975 } },
 ];
 
 export type BookingDest = {
@@ -76,7 +76,7 @@ export const bookingDests: Record<string, BookingDest> = {
     prefix: "IND",
     departures: indonesiaDepartures,
     includes: [
-      ["🏨", "13 noches de hotel (desayuno salvo en Gili T)"],
+      ["🏨", "14 noches de hotel (desayuno salvo en Gili T)"],
       ["🎾", "5 partidos: 4 en Padel La Reunion y 1 en Gili T"],
       ["🛕", "Borobudur, Prambanan y el amanecer en el Bromo"],
       ["🏝", "Playas, cascadas y Secret Gili en Lombok"],

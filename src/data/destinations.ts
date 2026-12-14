@@ -418,18 +418,18 @@ const baliGallery = [
 ];
 
 
-// === INDONESIA 2027 (Rev1 30-nov; 8-dic: Gili T en lugar de Komodo, 14 días; precios por salida 8-dic). ===
+// === INDONESIA 2027 (Rev1 30-nov; 8-dic: Gili T en lugar de Komodo; precios por salida 8-dic; 14-dic: empieza en Yakarta, 15 días / 14 noches). ===
 const R = "/photos/indonesia/ruta";
 export const indonesiaTrips2027 = [
-  { n: 1, range: "25 julio – 7 agosto", month: "Julio", shared: "1.850 €", privada: "2.250 €" },
-  { n: 2, range: "12 – 25 septiembre", month: "Septiembre", shared: "1.675 €", privada: "1.975 €" },
+  { n: 1, range: "25 julio – 8 agosto", month: "Julio", shared: "1.850 €", privada: "2.250 €", days: 15 },
+  { n: 2, range: "12 – 26 septiembre", month: "Septiembre", shared: "1.675 €", privada: "1.975 €", days: 15 },
 ];
 
 export const indonesiaStops: { region: string; days: string; text: string; spots: Experience[] }[] = [
   {
     region: "Java",
-    days: "5 días",
-    text: "Templos milenarios, el palacio del sultán y el amanecer sobre el volcán Bromo.",
+    days: "6 días",
+    text: "Llegada a Yakarta, templos milenarios, el palacio del sultán y el amanecer sobre el volcán Bromo.",
     spots: [
       { slug: "borobudur", group: "turismo", title: "Borobudur, Mendut y Pawon", short: "Patrimonio de la Humanidad", text: "El templo budista más grande del mundo: nueve plataformas, más de 2.600 relieves y unas 500 estatuas de Buda, con los volcanes del valle de fondo. Junto a él, los pequeños templos de Mendut y Pawon.", photos: ["/photos/indonesia/spots/yogyakarta.jpg", `${R}/borobudur.jpg`] },
       { slug: "yogyakarta", group: "turismo", title: "Kraton, Taman Sari y Prambanan", short: "El corazón de Yogyakarta", text: "El palacio donde aún vive el sultán, su antiguo castillo de agua con piscinas y una mezquita subterránea, y Prambanan, el mayor conjunto de templos hindúes de Indonesia, con torres de casi 50 metros.", photos: [`${R}/prambanan.jpg`, `${R}/taman-sari.jpg`] },
@@ -460,24 +460,25 @@ export const indonesiaStops: { region: string; days: string; text: string; spots
 ];
 
 const indonesiaItinerary: ItineraryDay[] = [
-  { day: 1, weekday: "", subtitle: "Java", title: "Llegada a Java", tags: ["cultura", "social"], photo: `${R}/taman-sari.jpg`, highlights: [], description: "Llegada a Yogyakarta, donde el coordinador os da la bienvenida. Check-in en el hotel y primer paseo por la ciudad más cultural de Java, con su batik, su arte y su vida callejera. Primera cena con el grupo y a descansar.\n\nEn la salida de julio llegamos a **Yakarta**: noche en el **FM7 Resort Hotel**, junto al aeropuerto, y el día 2 a primera hora volamos juntos a Yogyakarta." },
-  { day: 2, weekday: "", subtitle: "Java", title: "Borobudur, Mendut y Pawon", tags: ["cultura"], photo: "/photos/indonesia/spots/yogyakarta.jpg", highlights: [], description: "Visitamos **Borobudur**, el templo budista más grande del mundo y Patrimonio de la Humanidad, con sus 2.600 relieves y unas 500 estatuas de Buda. Completamos el conjunto sagrado con los templos de **Mendut** y **Pawon**.\n\nPor la tarde, de vuelta en Yogyakarta, paseo por **Malioboro**, su calle más animada." },
-  { day: 3, weekday: "", subtitle: "Java", title: "Kraton, Taman Sari y Prambanan", tags: ["cultura"], photo: `${R}/prambanan.jpg`, highlights: [], description: "Recorremos el **Kraton**, el palacio donde aún vive el sultán, y **Taman Sari**, su antiguo castillo de agua. Después de comer, **Prambanan**, el mayor complejo de templos hindúes de Indonesia, con torres de casi 50 metros.\n\nAl caer la tarde, regreso al hotel." },
-  { day: 4, weekday: "", subtitle: "Java", title: "Ruta hacia el Bromo", tags: ["naturaleza"], photo: `${R}/bromo-humo.jpg`, highlights: [], description: "Salimos de Yogyakarta en van privada, con paradas para comer y tomar un café. Por la tarde llegamos a nuestro hotel en **Cemoro Lawang**, en las faldas del Bromo y rodeado de montañas.\n\nCena tranquila y a descansar para el día siguiente." },
-  { day: 5, weekday: "", subtitle: "Java", title: "Amanecer en el Bromo y Surabaya", tags: ["naturaleza"], photo: `${R}/bromo-aerea.jpg`, highlights: [], description: "Subimos en **jeep 4x4 con guía local** al mirador de **Penanjakan** para ver amanecer sobre la caldera del Tengger. Después cruzamos el **mar de arena** y subimos a pie hasta el borde del cráter.\n\nDesayuno en el hotel y, a media mañana, traslado a **Surabaya**, donde pasamos la noche." },
-  { day: 6, weekday: "", subtitle: "Lombok", title: "Vuelo a Lombok, beach club y pádel", tags: ["padel", "playa"], photo: `${R}/lombok-sur-aerea.jpg`, highlights: [], description: "Volamos a **Lombok** y nos instalamos en **Kuta**, nuestra base en la costa sur durante 6 noches. Descanso en un beach club y primera tarde de **pádel** con el grupo en **Padel La Reunion**." },
-  { day: 7, weekday: "", subtitle: "Lombok", title: "Selong Belanak, Lancing y pádel", tags: ["playa", "padel"], photo: `${R}/selong-belanak.jpg`, highlights: [], description: "Mañana de playas: **Selong Belanak**, una bahía de aguas tranquilas perfecta para bañarse o probar el surf, y **Lancing**, salvaje y poco conocida. Comida en un warung local y, por la tarde, **pádel**." },
-  { day: 8, weekday: "", subtitle: "Lombok", title: "Secret Gili", tags: ["playa", "naturaleza"], photo: `${R}/secret-gili.jpg`, highlights: [], description: "Día en barca por las **Secret Gili**, pequeñas islas de arena blanca lejos de las multitudes, con paradas para hacer **snorkel** entre corales y bañarse en playas casi desiertas.\n\nTerminamos con una **cena frente al mar** viendo la puesta de sol." },
-  { day: 9, weekday: "", subtitle: "Lombok", title: "Cascadas de Tetebatu y Benang Kelambu", tags: ["naturaleza", "padel"], photo: `${R}/benang-kelambu.jpg`, highlights: [], description: "Paseo entre arrozales en terrazas a los pies del volcán Rinjani hasta las cascadas de **Tetebatu**, con baño en sus pozas, y visita a **Benang Kelambu**, una de las cascadas más bonitas de Lombok.\n\nVolvemos a la costa para jugar al **pádel** por la tarde." },
-  { day: 10, weekday: "", subtitle: "Lombok", title: "Tanjung Aan y pádel", tags: ["playa", "padel"], photo: `${R}/tanjung-aan.jpg`, highlights: [], description: "Mañana en **Tanjung Aan**, una gran bahía de arena fina y agua turquesa. Justo al lado, la colina de **Merese**, uno de los mejores miradores de la isla.\n\nPor la tarde, último día de **pádel** con el grupo." },
-  { day: 11, weekday: "", subtitle: "Lombok", title: "Día libre", tags: ["libre"], photo: `${R}/lombok-palmeras.jpg`, highlights: [], description: "Día para disfrutar Lombok a tu manera: **surf** en las escuelas de Kuta, un **masaje** o una tarde de spa, una clase de **yoga**, más **pádel** en La Reunion o un **beach club** hasta el atardecer.\n\nEstas actividades no están incluidas. El coordinador os ayuda con toda la información." },
-  { day: 12, weekday: "", subtitle: "Gili T", title: "Gili T: pádel, playa y atardecer", tags: ["padel", "playa"], photo: `${R}/gili-columpio.jpg`, highlights: [], description: "Cruzamos en barco a **Gili Trawangan**, una pequeña isla sin coches frente a la costa de Lombok. Día de **pádel** y **playa** con el grupo.\n\nAl caer el sol, **atardecer** frente al mar con el volcán Agung de Bali en el horizonte." },
-  { day: 13, weekday: "", subtitle: "Gili T", title: "Snorkel, bici y atardecer", tags: ["playa", "naturaleza"], photo: `${R}/gili-tortuga.jpg`, highlights: [], description: "**Snorkel** entre corales y tortugas marinas en las aguas turquesa de la isla. Después, recorremos la isla en **bici** por sus caminos de arena.\n\nTerminamos con el último **atardecer** todos juntos." },
-  { day: 14, weekday: "", subtitle: "Gili T", title: "Regreso a casa", tags: ["social"], photo: `${R}/gili-aerea.jpg`, highlights: [], description: "Barco de vuelta a Lombok y traslado al aeropuerto. Fin del viaje: regreso a casa con nuevos amigos y muchos recuerdos." },
+  { day: 1, weekday: "", subtitle: "Java", title: "Llegada a Yakarta", tags: ["social"], photo: "/photos/indonesia/hoteles/yakarta-lobby.jpg", highlights: [], description: "Llegada a **Yakarta**, donde el coordinador os da la bienvenida. Noche en el **FM7 Resort Hotel**, un 4 estrellas junto al aeropuerto, para descansar del viaje." },
+  { day: 2, weekday: "", subtitle: "Java", title: "Vuelo a Yogyakarta y paseo por la ciudad", tags: ["cultura", "social"], photo: `${R}/taman-sari.jpg`, highlights: [], description: "A primera hora volamos juntos a **Yogyakarta** y nos instalamos en el hotel. Día tranquilo para conocer la ciudad más cultural de Java paseando, con su batik, su arte y su vida callejera.\n\nPrimera cena con el grupo y a descansar." },
+  { day: 3, weekday: "", subtitle: "Java", title: "Borobudur, Mendut y Pawon", tags: ["cultura"], photo: "/photos/indonesia/spots/yogyakarta.jpg", highlights: [], description: "Visitamos **Borobudur**, el templo budista más grande del mundo y Patrimonio de la Humanidad, con sus 2.600 relieves y unas 500 estatuas de Buda. Completamos el conjunto sagrado con los templos de **Mendut** y **Pawon**.\n\nPor la tarde, de vuelta en Yogyakarta, paseo por **Malioboro**, su calle más animada." },
+  { day: 4, weekday: "", subtitle: "Java", title: "Kraton, Taman Sari y Prambanan", tags: ["cultura"], photo: `${R}/prambanan.jpg`, highlights: [], description: "Recorremos el **Kraton**, el palacio donde aún vive el sultán, y **Taman Sari**, su antiguo castillo de agua. Después de comer, **Prambanan**, el mayor complejo de templos hindúes de Indonesia, con torres de casi 50 metros.\n\nAl caer la tarde, regreso al hotel." },
+  { day: 5, weekday: "", subtitle: "Java", title: "Ruta hacia el Bromo", tags: ["naturaleza"], photo: `${R}/bromo-humo.jpg`, highlights: [], description: "Salimos de Yogyakarta en van privada, con paradas para comer y tomar un café. Por la tarde llegamos a nuestro hotel en **Cemoro Lawang**, en las faldas del Bromo y rodeado de montañas.\n\nCena tranquila y a descansar para el día siguiente." },
+  { day: 6, weekday: "", subtitle: "Java", title: "Amanecer en el Bromo y Surabaya", tags: ["naturaleza"], photo: `${R}/bromo-aerea.jpg`, highlights: [], description: "Subimos en **jeep 4x4 con guía local** al mirador de **Penanjakan** para ver amanecer sobre la caldera del Tengger. Después cruzamos el **mar de arena** y subimos a pie hasta el borde del cráter.\n\nDesayuno en el hotel y, a media mañana, traslado a **Surabaya**, donde pasamos la noche." },
+  { day: 7, weekday: "", subtitle: "Lombok", title: "Vuelo a Lombok, beach club y pádel", tags: ["padel", "playa"], photo: `${R}/lombok-sur-aerea.jpg`, highlights: [], description: "Volamos a **Lombok** y nos instalamos en **Kuta**, nuestra base en la costa sur durante 6 noches. Descanso en un beach club y primera tarde de **pádel** con el grupo en **Padel La Reunion**." },
+  { day: 8, weekday: "", subtitle: "Lombok", title: "Selong Belanak, Lancing y pádel", tags: ["playa", "padel"], photo: `${R}/selong-belanak.jpg`, highlights: [], description: "Mañana de playas: **Selong Belanak**, una bahía de aguas tranquilas perfecta para bañarse o probar el surf, y **Lancing**, salvaje y poco conocida. Comida en un warung local y, por la tarde, **pádel**." },
+  { day: 9, weekday: "", subtitle: "Lombok", title: "Secret Gili", tags: ["playa", "naturaleza"], photo: `${R}/secret-gili.jpg`, highlights: [], description: "Día en barca por las **Secret Gili**, pequeñas islas de arena blanca lejos de las multitudes, con paradas para hacer **snorkel** entre corales y bañarse en playas casi desiertas.\n\nTerminamos con una **cena frente al mar** viendo la puesta de sol." },
+  { day: 10, weekday: "", subtitle: "Lombok", title: "Cascadas de Tetebatu y Benang Kelambu", tags: ["naturaleza", "padel"], photo: `${R}/benang-kelambu.jpg`, highlights: [], description: "Paseo entre arrozales en terrazas a los pies del volcán Rinjani hasta las cascadas de **Tetebatu**, con baño en sus pozas, y visita a **Benang Kelambu**, una de las cascadas más bonitas de Lombok.\n\nVolvemos a la costa para jugar al **pádel** por la tarde." },
+  { day: 11, weekday: "", subtitle: "Lombok", title: "Tanjung Aan y pádel", tags: ["playa", "padel"], photo: `${R}/tanjung-aan.jpg`, highlights: [], description: "Mañana en **Tanjung Aan**, una gran bahía de arena fina y agua turquesa. Justo al lado, la colina de **Merese**, uno de los mejores miradores de la isla.\n\nPor la tarde, último día de **pádel** con el grupo." },
+  { day: 12, weekday: "", subtitle: "Lombok", title: "Día libre", tags: ["libre"], photo: `${R}/lombok-palmeras.jpg`, highlights: [], description: "Día para disfrutar Lombok a tu manera: **surf** en las escuelas de Kuta, un **masaje** o una tarde de spa, una clase de **yoga**, más **pádel** en La Reunion o un **beach club** hasta el atardecer.\n\nEstas actividades no están incluidas. El coordinador os ayuda con toda la información." },
+  { day: 13, weekday: "", subtitle: "Gili T", title: "Gili T: pádel, playa y atardecer", tags: ["padel", "playa"], photo: `${R}/gili-columpio.jpg`, highlights: [], description: "Cruzamos en barco a **Gili Trawangan**, una pequeña isla sin coches frente a la costa de Lombok. Día de **pádel** y **playa** con el grupo.\n\nAl caer el sol, **atardecer** frente al mar con el volcán Agung de Bali en el horizonte." },
+  { day: 14, weekday: "", subtitle: "Gili T", title: "Snorkel, bici y atardecer", tags: ["playa", "naturaleza"], photo: `${R}/gili-tortuga.jpg`, highlights: [], description: "**Snorkel** entre corales y tortugas marinas en las aguas turquesa de la isla. Después, recorremos la isla en **bici** por sus caminos de arena.\n\nTerminamos con el último **atardecer** todos juntos." },
+  { day: 15, weekday: "", subtitle: "Gili T", title: "Regreso a casa", tags: ["social"], photo: `${R}/gili-aerea.jpg`, highlights: [], description: "Barco de vuelta a Lombok y traslado al aeropuerto. Fin del viaje: regreso a casa con nuevos amigos y muchos recuerdos." },
 ];
 
 const indonesiaIncluded = [
-  "13 noches de hotel, con desayuno salvo en Gili Trawangan",
+  "14 noches de hotel, con desayuno salvo en Gili Trawangan",
   "5 partidos de pádel con el grupo: 4 en Padel La Reunion (Lombok) y 1 en Gili Trawangan",
   "Van privada con conductor y todos los traslados por tierra de la ruta",
   "Jeep 4x4 y guía local para el amanecer en el Bromo",
@@ -487,8 +488,7 @@ const indonesiaIncluded = [
 
 const indonesiaNotIncluded = [
   "Vuelos internacionales de ida y vuelta",
-  "Vuelo interno Surabaya – Lombok (55 €)",
-  "Salida de julio: vuelo Yakarta – Yogyakarta",
+  "Vuelos internos Yakarta – Yogyakarta y Surabaya – Lombok (55 €)",
   "Comidas, cenas y bebidas",
   "Seguro de viaje (obligatorio)",
   "Visado de Indonesia (unos 30 €)",
@@ -601,13 +601,13 @@ export const destinations: Destination[] = [
     slug: "indonesia",
     name: "Indonesia",
     status: "info",
-    shortPitch: "14 días por Java, Lombok y Gili Trawangan: templos, volcanes, playas y pádel.",
+    shortPitch: "15 días por Java, Lombok y Gili Trawangan: templos, volcanes, playas y pádel.",
     cardTagline: "Pádel · Java · Lombok · Gili T",
     description:
-      "14 días recorriendo Indonesia en grupo: los templos de Borobudur y Prambanan, el amanecer sobre el volcán Bromo, playas, cascadas y pádel en Lombok, y un final de viaje en Gili Trawangan, la isla sin coches.",
+      "15 días recorriendo Indonesia en grupo: los templos de Borobudur y Prambanan, el amanecer sobre el volcán Bromo, playas, cascadas y pádel en Lombok, y un final de viaje en Gili Trawangan, la isla sin coches.",
     hero: "/photos/indonesia/ruta/bromo-humo.jpg",
     heroAlt: "Volcán Bromo al amanecer",
-    duration: "14 días",
+    duration: "15 días",
     groupSize: "Mínimo 8 personas",
     basePrice: "1.675€",
     solo: "1.975€",
