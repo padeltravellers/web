@@ -421,7 +421,7 @@ const baliGallery = [
 // === INDONESIA 2027 (Rev1 30-nov; 8-dic: Gili T en lugar de Komodo, 14 días; precios por salida 8-dic). ===
 const R = "/photos/indonesia/ruta";
 export const indonesiaTrips2027 = [
-  { n: 1, range: "24 julio – 6 agosto", month: "Julio", shared: "1.850 €", privada: "2.250 €" },
+  { n: 1, range: "25 julio – 7 agosto", month: "Julio", shared: "1.850 €", privada: "2.250 €" },
   { n: 2, range: "12 – 25 septiembre", month: "Septiembre", shared: "1.675 €", privada: "1.975 €" },
 ];
 
@@ -460,7 +460,7 @@ export const indonesiaStops: { region: string; days: string; text: string; spots
 ];
 
 const indonesiaItinerary: ItineraryDay[] = [
-  { day: 1, weekday: "", subtitle: "Java", title: "Llegada a Yogyakarta", tags: ["cultura", "social"], photo: `${R}/taman-sari.jpg`, highlights: [], description: "Llegada a Yogyakarta, donde el coordinador os da la bienvenida. Check-in en el hotel y primer paseo por la ciudad más cultural de Java, con su batik, su arte y su vida callejera.\n\nPrimera cena con el grupo y a descansar." },
+  { day: 1, weekday: "", subtitle: "Java", title: "Llegada a Java", tags: ["cultura", "social"], photo: `${R}/taman-sari.jpg`, highlights: [], description: "Llegada a Yogyakarta, donde el coordinador os da la bienvenida. Check-in en el hotel y primer paseo por la ciudad más cultural de Java, con su batik, su arte y su vida callejera. Primera cena con el grupo y a descansar.\n\nEn la salida de julio llegamos a **Yakarta**: noche en el **FM7 Resort Hotel**, junto al aeropuerto, y el día 2 a primera hora volamos juntos a Yogyakarta." },
   { day: 2, weekday: "", subtitle: "Java", title: "Borobudur, Mendut y Pawon", tags: ["cultura"], photo: "/photos/indonesia/spots/yogyakarta.jpg", highlights: [], description: "Visitamos **Borobudur**, el templo budista más grande del mundo y Patrimonio de la Humanidad, con sus 2.600 relieves y unas 500 estatuas de Buda. Completamos el conjunto sagrado con los templos de **Mendut** y **Pawon**.\n\nPor la tarde, de vuelta en Yogyakarta, paseo por **Malioboro**, su calle más animada." },
   { day: 3, weekday: "", subtitle: "Java", title: "Kraton, Taman Sari y Prambanan", tags: ["cultura"], photo: `${R}/prambanan.jpg`, highlights: [], description: "Recorremos el **Kraton**, el palacio donde aún vive el sultán, y **Taman Sari**, su antiguo castillo de agua. Después de comer, **Prambanan**, el mayor complejo de templos hindúes de Indonesia, con torres de casi 50 metros.\n\nAl caer la tarde, regreso al hotel." },
   { day: 4, weekday: "", subtitle: "Java", title: "Ruta hacia el Bromo", tags: ["naturaleza"], photo: `${R}/bromo-humo.jpg`, highlights: [], description: "Salimos de Yogyakarta en van privada, con paradas para comer y tomar un café. Por la tarde llegamos a nuestro hotel en **Cemoro Lawang**, en las faldas del Bromo y rodeado de montañas.\n\nCena tranquila y a descansar para el día siguiente." },
@@ -488,6 +488,7 @@ const indonesiaIncluded = [
 const indonesiaNotIncluded = [
   "Vuelos internacionales de ida y vuelta",
   "Vuelo interno Surabaya – Lombok (55 €)",
+  "Salida de julio: vuelo Yakarta – Yogyakarta",
   "Comidas, cenas y bebidas",
   "Seguro de viaje (obligatorio)",
   "Visado de Indonesia (unos 30 €)",

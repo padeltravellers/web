@@ -68,9 +68,18 @@ const BASE_STAY = {
 };
 const STAYS = [
   {
+    where: "Yakarta · salida de julio",
+    name: "FM7 Resort Hotel",
+    nights: "1 noche",
+    stars: 4,
+    text: "En la salida de julio empezamos en Yakarta, en un hotel de 4 estrellas junto al aeropuerto, para descansar del viaje y volar a Yogyakarta a primera hora.",
+    tags: ["Junto al aeropuerto", "Piscina", "Restaurante"],
+    photos: [`${HT}/yakarta-habitacion.jpg`, `${HT}/yakarta-lobby.jpg`, `${HT}/yakarta-habitacion-2.jpg`, `${HT}/yakarta-hotel.jpg`],
+  },
+  {
     where: "Yogyakarta",
     name: "1O1 Style Yogyakarta Malioboro",
-    nights: "3 noches",
+    nights: "3 noches (2 en julio)",
     stars: 4,
     text: "Para empezar por todo lo alto: piscina en la azotea con vistas a la ciudad, gimnasio y restaurante, a unos 15 minutos a pie del centro y de Malioboro.",
     tags: ["Piscina en la azotea", "Gimnasio", "Restaurante"],
@@ -384,11 +393,11 @@ export default function IndonesiaPage() {
             {/* Resto de la ruta */}
             <div className="grid gap-6 lg:gap-8 md:grid-cols-2">
               {STAYS.map((h, i) => (
-                <article key={h.where} className="group rounded-[28px] overflow-hidden bg-white/[0.06] border border-white/10 hover:bg-white/[0.09] hover:-translate-y-1 transition-all duration-300">
+                <article key={h.where} className={`${i === STAYS.length - 1 && STAYS.length % 2 ? "md:col-span-2 " : ""}group rounded-[28px] overflow-hidden bg-white/[0.06] border border-white/10 hover:bg-white/[0.09] hover:-translate-y-1 transition-all duration-300`}>
                   <div className="relative">
-                    <PhotoCarousel photos={h.photos} alt={`${h.name}, ${h.where}`} aspectClass="aspect-[16/10] rounded-none" sizes="(max-width:768px) 100vw, 50vw" />
+                    <PhotoCarousel photos={h.photos} alt={`${h.name}, ${h.where}`} aspectClass={`aspect-[16/10] ${i === STAYS.length - 1 && STAYS.length % 2 ? "md:aspect-[21/9] " : ""}rounded-none`} sizes="(max-width:768px) 100vw, 50vw" />
                     <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full bg-pt-green/90 backdrop-blur px-3.5 py-1.5 font-display uppercase tracking-[0.14em] text-[11px] font-semibold text-white">
-                      {String(i < 3 ? i + 1 : i + 2).padStart(2, "0")} · {h.where} · {h.nights}
+                      {String(i < 4 ? i + 1 : i + 2).padStart(2, "0")} · {h.where} · {h.nights}
                     </span>
                   </div>
                   <div className="p-6 lg:p-8">

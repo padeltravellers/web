@@ -176,3 +176,7 @@ Registro de dónde sale cada foto que usa la web, para poder volver al original 
 | `/photos/villa/2.jpg` | 1350×1800 | Drive · `3) Material gráfico/Fotos y Videos/Hotel ValStar Canggu/IMG_6647.JPG` · id `1U97FyqhY8iTjuzravc7CwO0pf3EJRppF` |
 | `/photos/villa/3.jpg` | 1350×1800 | Drive · `3) Material gráfico/Fotos y Videos/Hotel ValStar Canggu/IMG_6651.JPG` · id `1dWYiY3posMjopGbtdI8t2LtHMI2rCsrQ` |
 | `/photos/villa/4.jpg` | 900×1600 | Banco de imágenes / web externa — origen no registrado |
+| `/photos/indonesia/hoteles/yakarta-habitacion.jpg` | 1920×1280 | Web oficial FM7 Resort Hotel (fm7hotel.com) · irp.cdn-website.com/61d4ea87/dms3rep/multi/opt/New+Deluxe-min-1920w.jpg |
+| `/photos/indonesia/hoteles/yakarta-lobby.jpg` | 1920×1280 | Web oficial FM7 Resort Hotel (fm7hotel.com) · irp.cdn-website.com/61d4ea87/dms3rep/multi/opt/Orbis-min-1920w.jpg |
+| `/photos/indonesia/hoteles/yakarta-habitacion-2.jpg` | 1920×1280 | Web oficial FM7 Resort Hotel (fm7hotel.com) · irp.cdn-website.com/61d4ea87/dms3rep/multi/opt/Premier+Pool+View+Room-min-1920w.jpg |
+| `/photos/indonesia/hoteles/yakarta-hotel.jpg` | 1920×1280 | Web oficial FM7 Resort Hotel (fm7hotel.com) · irp.cdn-website.com/61d4ea87/dms3rep/multi/opt/Outside+Terra+Lobby-min-1920w.jpg |
