@@ -35,6 +35,14 @@ function pararProgramacion() {
 
 function tandaProgramada() {
   const log = { rebotes: 0, nuevos_en_lista: 0 };
+  // Oriol 18-dic-2026: el activador de revisarPagos de las 9:00 no se ejecutó el 17 ni el 18 (Google no lo lanzó)
+  // y el «pago recibido» de Noelia salió con 1 día de retraso. Respaldo silencioso: cada tanda (10:00 y 16:00)
+  // pasa también por los pagos (revisarPagos no repite emails: cada aviso queda anotado) y, si faltan los
+  // activadores de pagos, los vuelve a instalar.
+  try {
+    if (ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === 'revisarPagos').length < 2) instalarPagos();
+    log.pagos = revisarPagos();
+  } catch (err) { console.error('Pagos (respaldo): ' + err); }
   try { log.rebotes = procesarRebotes_(); } catch (err) { console.error('Rebotes: ' + err); }
   try { log.nuevos_en_lista = ampliarLista_(); } catch (err) { console.error('Ampliar lista: ' + err); }
   const cuota = MailApp.getRemainingDailyQuota();
