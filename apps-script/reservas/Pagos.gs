@@ -340,7 +340,7 @@ function marcarComprado_(r) {
     const resp = UrlFetchApp.fetch(BOT_PAID_URL, {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { 'x-reservas-secret': RESERVAS_SECRET },
-      payload: JSON.stringify({ phone: r.telefono, email: r.email, booking_id: r.id, amount: r.pagado, salida: r.salida, fechas: r.fechas }),
+      payload: JSON.stringify({ phone: r.telefono, email: r.email, booking_id: r.id, amount: r.pagado, salida: r.salida, fechas: r.fechas, habitacion: r.habitacion }),
     });
     res.bot = resp.getResponseCode() === 200 ? JSON.parse(resp.getContentText()) : 'HTTP ' + resp.getResponseCode();
   } catch (err) { res.bot = 'error ' + err; }
