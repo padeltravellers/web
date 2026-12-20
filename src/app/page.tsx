@@ -28,30 +28,47 @@ const ptStats = [
   { value: "61", label: "Viajeros", suffix: "" },
 ];
 
+// 2026-12-20 (Oriol): los 5 pilares, genéricos para todos los destinos y con más fotos.
 const pillars = [
   {
-    title: "Pádel en clubs premium",
+    kicker: "El pádel",
+    title: "Pádel de verdad, en los mejores clubs",
     text:
-      "Pistas seleccionadas en cada destino. En Bali jugamos en BPA: 7 pistas cubiertas de clase mundial entre los arrozales de Canggu.",
-    photo: "/photos/extra/bpa/aerial.jpg",
+      "En cada destino elegimos el club: Bali Padel Academy entre los arrozales de Bali, Padel La Reunion en Lombok, Bohol Padel Club y Padel and Palms en Filipinas. Partidos con el grupo en pistas igualadas y, en Bali, clases de máximo 4 jugadores.",
+    chips: ["Partidos igualados", "Clases de máx. 4", "Ven solo o en pareja"],
+    photos: ["/photos/bali/partidos/2.jpg", "/photos/filipinas/2026/padel-bohol-noche.jpg", "/photos/bali/entrenos/3.jpg"],
   },
   {
-    title: "Alojamientos confort",
+    kicker: "Los alojamientos",
+    title: "Hoteles que también son parte del viaje",
     text:
-      "Hoteles con desayuno incluido. Habitaciones privadas siempre — nunca compartirás con desconocidos. Máximo dos personas por habitación si vais juntos.",
-    photo: "/photos/villa/1.jpg",
+      "Hoteles boutique y de 4 estrellas, muchos con piscina, elegidos uno a uno. Siempre en habitación privada: máximo dos personas y nunca compartes con desconocidos.",
+    chips: ["Habitación privada", "Elegidos uno a uno", "Con piscina"],
+    photos: ["/photos/indonesia/hoteles/lombok-noche.jpg", "/photos/indonesia/hoteles/bromo-cama.jpg", "/photos/indonesia/hoteles/yogya-piscina.jpg"],
   },
   {
-    title: "Coordinador local",
+    kicker: "Los destinos",
+    title: "Sitios que conocemos de primera mano",
     text:
-      "Un coordinador balinés y jugador de pádel viaja con el grupo todo el viaje. Mucha experiencia: conoce la isla como nadie y te la enseña desde dentro, la Bali auténtica. Y con él, el equipo español de Padel Travellers, que también vive en Bali: siempre disponible y compartiendo con el grupo pista y planes durante el viaje.",
-    photo: "/photos/extra/la-brisa/2.jpg",
+      "Vivimos en Bali y cada ruta la recorremos antes nosotros: probamos los hoteles, las pistas, los barcos y las excursiones. Solo llevamos al grupo a los sitios que nos han enamorado.",
+    chips: ["Vivimos en Bali", "Rutas probadas", "Rincones auténticos"],
+    photos: ["/photos/filipinas/2026/kawasan-salto.jpg", "/photos/indonesia/ruta/borobudur.jpg", "/photos/bali/ubud-norte/1.jpg"],
   },
   {
-    title: "Sin bote común",
+    kicker: "El acompañamiento",
+    title: "Contigo de principio a fin",
     text:
-      "Alojamiento, pádel, actividades, entradas, transporte interno y coordinador incluidos. Un precio cerrado, sin sorpresas en destino.",
-    photo: "/photos/extra/comida/1.jpg",
+      "Un coordinador de Padel Travellers viaja con el grupo todo el viaje: te recibe al aterrizar, organiza cada traslado, comparte pista contigo y está para lo que necesites. Tú solo disfrutas.",
+    chips: ["Desde que aterrizas", "Juega con el grupo", "Siempre disponible"],
+    photos: ["/photos/bali/tanah-lot/2.jpg", "/photos/filipinas/2026/island-hopping.jpg", "/photos/filipinas/2026/sugba-grupo.jpg"],
+  },
+  {
+    kicker: "Todo incluido",
+    title: "Un precio cerrado, sin bote común",
+    text:
+      "Alojamiento, pádel, actividades y entradas, transporte durante el viaje y coordinador. Lo sabes todo desde el primer día: sin bote común ni sorpresas en destino. Fuera quedan solo los vuelos, las comidas y el seguro.",
+    chips: ["Sin bote común", "Actividades y entradas", "Traslados incluidos"],
+    photos: ["/photos/filipinas/2026/kawasan-grupo.jpg", "/photos/bali/surf/1.jpg", "/photos/filipinas/2026/balicasag-grupo.jpg"],
   },
 ];
 
@@ -201,61 +218,103 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ¿POR QUÉ ELEGIRNOS? — con foto en cada card */}
-        <section className="py-10 lg:py-10 px-6 lg:px-12 max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">¿Por qué elegirnos?</span>
+        {/* ¿POR QUÉ PADEL TRAVELLERS? — 5 pilares en zigzag con mosaico de fotos */}
+        <section className="py-12 lg:py-16 px-6 lg:px-12 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+            <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">¿Por qué Padel Travellers?</span>
             <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 leading-[1.05] text-pt-green">
-              Cuatro razones
+              Cinco cosas
               <br />
-              <span className="accent text-pt-clay">que cambian el viaje</span>
+              <span className="accent text-pt-clay">que nos hacen diferentes</span>
             </h2>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pillars.map((p) => (
-              <div key={p.title} className="group bg-white border border-pt-green/10 rounded-3xl overflow-hidden hover:border-pt-green hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
-                <div className="relative aspect-[4/3] overflow-hidden bg-pt-cream/40">
-                  <Img src={p.photo} alt={p.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width:1024px) 50vw, 25vw" />
+          <div className="space-y-14 lg:space-y-20">
+            {pillars.map((p, i) => (
+              <div key={p.title} className="grid lg:grid-cols-12 gap-7 lg:gap-14 items-center">
+                <div className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+                  <div className="grid grid-cols-5 grid-rows-2 gap-3 lg:gap-4 h-[340px] sm:h-[420px] lg:h-[460px]">
+                    <div className="group relative col-span-3 row-span-2 rounded-3xl overflow-hidden">
+                      <Img src={p.photos[0]} alt={p.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:1024px) 60vw, 35vw" />
+                    </div>
+                    {p.photos.slice(1).map((ph) => (
+                      <div key={ph} className="group relative col-span-2 rounded-3xl overflow-hidden">
+                        <Img src={ph} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:1024px) 40vw, 22vw" />
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="font-display font-bold text-lg text-pt-green mb-3">{p.title}</h3>
-                  <p className="text-sm text-pt-muted leading-relaxed">{p.text}</p>
+                <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
+                  <div className="flex items-baseline gap-4 mb-3">
+                    <span className="font-display font-medium text-6xl lg:text-7xl leading-none text-pt-clay/30 tabular-nums">0{i + 1}</span>
+                    <span className="font-display uppercase tracking-[0.14em] text-sm font-semibold text-pt-clay">{p.kicker}</span>
+                  </div>
+                  <h3 className="font-display font-medium text-3xl md:text-4xl leading-[1.1] text-pt-green mb-5">{p.title}</h3>
+                  <p className="text-pt-muted text-lg leading-relaxed mb-6">{p.text}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {p.chips.map((c) => (
+                      <li key={c} className="inline-flex items-center gap-2 rounded-full bg-pt-green-pale/60 text-pt-green px-4 py-2 text-sm font-display font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-pt-clay" aria-hidden />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* CÓMO RESERVAR */}
-        <section className="bg-pt-green text-pt-cream py-10 lg:py-10 px-6 lg:px-12">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-14">
+        {/* CÓMO RESERVAR — recorrido con línea que une los pasos + calendario de pagos */}
+        <section className="relative bg-pt-green text-pt-cream py-14 lg:py-20 px-6 lg:px-12 overflow-hidden">
+          <div className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-pt-clay/20 blur-3xl" aria-hidden />
+          <div className="relative max-w-6xl mx-auto">
+            <div className="text-center mb-12 lg:mb-16">
               <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/80">Cómo reservar</span>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 leading-[1.05]">
-                Cuatro pasos <span className="accent text-pt-cream">sin sorpresas</span>
+                De la idea a la pista, <span className="accent text-pt-cream">en cuatro pasos</span>
               </h2>
             </div>
-            <ol className="relative grid md:grid-cols-4 gap-6 md:gap-8 max-w-md md:max-w-none mx-auto">
-              <span className="md:hidden absolute left-5 top-6 bottom-6 w-px bg-pt-cream/25" aria-hidden />
+            <ol className="relative grid md:grid-cols-4 gap-8 md:gap-6">
+              <span className="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] border-t-2 border-dashed border-pt-cream/30" aria-hidden />
+              <span className="md:hidden absolute left-7 top-7 bottom-7 border-l-2 border-dashed border-pt-cream/30" aria-hidden />
               {[
-                { n: "01", title: "Eliges fecha", text: "8 salidas a Bali de junio a octubre. Si dudas, te ayudamos por WhatsApp." },
-                { n: "02", title: "Reservas online", text: "En unos minutos: eliges habitación, rellenas tus datos y te llega la confirmación por email." },
-                { n: "03", title: "100 € reembolsables", text: "Aseguran tu plaza hasta que se confirma el grupo. El resto, en dos pagos." },
-                { n: "04", title: "Vives el viaje", text: "El coordinador te espera al aterrizar y no te suelta hasta volver." },
-              ].map((s) => (
-                <li key={s.n} className="relative flex gap-4 md:block">
-                  <div className="relative z-10 shrink-0 w-10 h-10 md:w-auto md:h-auto rounded-full md:rounded-none bg-pt-clay md:bg-transparent grid place-items-center md:block font-display font-semibold md:font-medium text-sm md:text-6xl text-white md:text-pt-cream/40 md:mb-4">{s.n}</div>
-                  <div className="pt-1.5 md:pt-0">
-                  <h3 className="font-display font-semibold text-lg md:text-xl mb-1 md:mb-3">{s.title}</h3>
-                  <p className="text-pt-cream/85 leading-relaxed text-[15px] md:text-sm">{s.text}</p>
+                { n: "1", title: "Eliges destino y fecha", text: "Bali, Indonesia o Filipinas, de junio a octubre. ¿Dudas? Te ayudamos por WhatsApp." },
+                { n: "2", title: "Reservas online", text: "En cinco minutos: eliges habitación, rellenas tus datos y te llega la confirmación por email." },
+                { n: "3", title: "Aseguras tu plaza", text: "Con 100 €, reembolsables hasta que se confirma el grupo." },
+                { n: "4", title: "Vives el viaje", text: "Te recibimos al aterrizar y te acompañamos hasta el último día." },
+              ].map((s, i) => (
+                <li key={s.n} className="relative flex gap-5 md:flex-col md:items-center md:text-center">
+                  <div className={`relative z-10 shrink-0 w-14 h-14 rounded-full grid place-items-center font-display font-semibold text-xl ring-8 ring-pt-green ${i === 3 ? "bg-pt-clay text-white" : "bg-pt-cream text-pt-green"}`}>{s.n}</div>
+                  <div className="pt-2 md:pt-5">
+                    <h3 className="font-display font-semibold text-xl mb-2">{s.title}</h3>
+                    <p className="text-pt-cream/80 leading-relaxed text-[15px] md:max-w-[15rem] md:mx-auto">{s.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
-            <div className="mt-14 text-center">
-              <Link href="/reservar/" className="inline-block px-10 py-4 rounded-full bg-pt-cream text-pt-green font-display font-semibold text-lg hover:bg-white transition shadow-2xl shadow-pt-cream/20">
+            <div className="mt-14 lg:mt-16 rounded-3xl bg-pt-cream/[0.07] border border-pt-cream/15 p-6 md:p-8">
+              <p className="font-display uppercase tracking-[0.14em] text-xs font-semibold text-pt-cream/70 mb-5 text-center md:text-left">Así pagas, sin sorpresas</p>
+              <div className="grid sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x divide-pt-cream/15">
+                {[
+                  { when: "Hoy, al reservar", amount: "100 €", note: "Reembolsables hasta que se confirma el grupo" },
+                  { when: "Al confirmarse el grupo", amount: "1.000 €", note: "Con un mínimo de 8 viajeros" },
+                  { when: "30 días antes de salir", amount: "El resto", note: "Y a hacer la maleta" },
+                ].map((p) => (
+                  <div key={p.when} className="sm:px-6 first:sm:pl-0 last:sm:pr-0 text-center sm:text-left">
+                    <div className="text-sm text-pt-cream/70">{p.when}</div>
+                    <div className="font-display font-semibold text-3xl my-1">{p.amount}</div>
+                    <div className="text-xs text-pt-cream/60">{p.note}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-12 flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/reservar/" className="inline-block text-center px-10 py-4 rounded-full bg-pt-cream text-pt-green font-display font-semibold text-lg hover:bg-white transition shadow-2xl shadow-pt-ink/30">
                 Reservar plaza
               </Link>
+              <a href={contact.whatsappLink} className="inline-block text-center px-10 py-4 rounded-full border-2 border-pt-cream/40 font-display font-semibold text-lg hover:bg-pt-cream/10 transition">
+                Preguntar por WhatsApp
+              </a>
             </div>
           </div>
         </section>
@@ -296,24 +355,30 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-br from-pt-ink via-pt-ink/85 to-pt-green/60" />
           </div>
           <div className="relative px-6 lg:px-12 max-w-4xl mx-auto text-center">
-            <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/80 mb-3 inline-block">Próximas fechas 2027</span>
+            <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/80 mb-3 inline-block">Temporada 2027</span>
             <h2 className="font-display font-medium text-5xl md:text-7xl leading-[1.05] mb-10">
-              Ocho salidas
+              Tres destinos
               <br />
-              <span className="accent text-pt-cream">elige la tuya</span>
+              <span className="accent text-pt-cream">elige el tuyo</span>
             </h2>
             <p className="text-lg text-pt-cream/85 max-w-2xl mx-auto mb-12 leading-relaxed">
-              De junio a octubre. Cada quincena, un viaje. Los del verano se llenan antes — si te encaja agosto,
-              mejor que hablemos pronto.
+              Bali, Indonesia y Filipinas, con salidas de junio a octubre. Las fechas de verano se llenan antes:
+              si ya sabes cuándo puedes, mejor no dejarlo para el final.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/bali" className="px-10 py-4 rounded-full bg-white text-pt-green font-display font-bold text-base hover:bg-pt-cream transition shadow-2xl shadow-pt-green/30">
-                Ver fechas Bali 2027
-              </Link>
-              <a href={contact.whatsappLink} className="px-10 py-4 rounded-full border-2 border-white/40 font-display font-bold text-base hover:bg-white/10 transition">
-                Contactar por WhatsApp
-              </a>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+              {[
+                ["Bali", "/bali/"],
+                ["Indonesia", "/indonesia/"],
+                ["Filipinas", "/filipinas/"],
+              ].map(([name, href]) => (
+                <Link key={href} href={href} className="px-9 py-4 rounded-full bg-white text-pt-green font-display font-bold text-base hover:bg-pt-cream transition shadow-2xl shadow-pt-green/30">
+                  Fechas {name} 2027
+                </Link>
+              ))}
             </div>
+            <a href={contact.whatsappLink} className="inline-block mt-6 font-display font-semibold text-pt-cream/85 underline underline-offset-4 hover:text-white">
+              ¿Dudas? Escríbenos por WhatsApp
+            </a>
           </div>
         </section>
       </main>
