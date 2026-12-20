@@ -31,44 +31,34 @@ const ptStats = [
 // 2026-12-20 (Oriol): los 5 pilares, genéricos para todos los destinos y con más fotos.
 const pillars = [
   {
-    kicker: "El pádel",
     title: "Pádel de verdad, en los mejores clubs",
     text:
-      "En cada destino elegimos el club: Bali Padel Academy entre los arrozales de Bali, Padel La Reunion en Lombok, Bohol Padel Club y Padel and Palms en Filipinas. Partidos con el grupo en pistas igualadas y, en Bali, clases de máximo 4 jugadores.",
-    chips: ["Partidos igualados", "Clases de máx. 4", "Ven solo o en pareja"],
-    photos: ["/photos/bali/partidos/2.jpg", "/photos/filipinas/2026/padel-bohol-noche.jpg", "/photos/bali/entrenos/3.jpg"],
+      "En cada destino elegimos el club: Bali Padel Academy, entre arrozales, en Bali; Padel La Reunion, en Lombok; y Bohol Padel Club y Padel and Palms, en Filipinas. Partidos con el grupo en parejas equilibradas y, en Bali, clases de máximo 4 jugadores. Da igual tu nivel o si vienes solo.",
+    photos: ["/photos/bali/partidos/2.jpg", "/photos/indonesia/padel/la-reunion-pistas.jpg", "/photos/bali/club-bali/2.jpg"],
   },
   {
-    kicker: "Los alojamientos",
     title: "Hoteles que también son parte del viaje",
     text:
       "Hoteles boutique y de 4 estrellas, muchos con piscina, elegidos uno a uno. Siempre en habitación privada: máximo dos personas y nunca compartes con desconocidos.",
-    chips: ["Habitación privada", "Elegidos uno a uno", "Con piscina"],
-    photos: ["/photos/indonesia/hoteles/lombok-noche.jpg", "/photos/indonesia/hoteles/bromo-cama.jpg", "/photos/indonesia/hoteles/yogya-piscina.jpg"],
+    photos: ["/photos/indonesia/hoteles/lombok-noche.jpg", "/photos/villa/1.jpg", "/photos/filipinas/web/aloj-moalboal.jpg"],
   },
   {
-    kicker: "Los destinos",
-    title: "Sitios que conocemos de primera mano",
+    title: "Destinos que conocemos de primera mano",
     text:
-      "Vivimos en Bali y cada ruta la recorremos antes nosotros: probamos los hoteles, las pistas, los barcos y las excursiones. Solo llevamos al grupo a los sitios que nos han enamorado.",
-    chips: ["Vivimos en Bali", "Rutas probadas", "Rincones auténticos"],
-    photos: ["/photos/filipinas/2026/kawasan-salto.jpg", "/photos/indonesia/ruta/borobudur.jpg", "/photos/bali/ubud-norte/1.jpg"],
+      "Vivimos en Bali y cada ruta la recorremos antes nosotros: probamos los hoteles, las pistas, los barcos y las excursiones. Solo llevamos al grupo a los sitios que nos han enamorado, también a los que no salen en las guías.",
+    photos: ["/photos/bali/ubud/3.jpg", "/photos/filipinas/2026/osmena-peak.jpg", "/photos/bali/amed/3.jpg"],
   },
   {
-    kicker: "El acompañamiento",
     title: "Contigo de principio a fin",
     text:
       "Un coordinador de Padel Travellers viaja con el grupo todo el viaje: te recibe al aterrizar, organiza cada traslado, comparte pista contigo y está para lo que necesites. Tú solo disfrutas.",
-    chips: ["Desde que aterrizas", "Juega con el grupo", "Siempre disponible"],
-    photos: ["/photos/bali/tanah-lot/2.jpg", "/photos/filipinas/2026/island-hopping.jpg", "/photos/filipinas/2026/sugba-grupo.jpg"],
+    photos: ["/photos/bali/uluwatu/3.jpg", "/photos/bali/ubud/1.jpg", "/photos/filipinas/2026/intro-kawasan.jpg"],
   },
   {
-    kicker: "Todo incluido",
-    title: "Un precio cerrado, sin bote común",
+    title: "Todo incluido, sin bote común",
     text:
-      "Alojamiento, pádel, actividades y entradas, transporte durante el viaje y coordinador. Lo sabes todo desde el primer día: sin bote común ni sorpresas en destino. Fuera quedan solo los vuelos, las comidas y el seguro.",
-    chips: ["Sin bote común", "Actividades y entradas", "Traslados incluidos"],
-    photos: ["/photos/filipinas/2026/kawasan-grupo.jpg", "/photos/bali/surf/1.jpg", "/photos/filipinas/2026/balicasag-grupo.jpg"],
+      "Alojamiento, pádel, actividades y entradas, barcos y traslados durante el viaje, y el coordinador. Un precio cerrado desde el primer día, sin bote común ni sorpresas en destino. Fuera quedan solo los vuelos, las comidas y el seguro.",
+    photos: ["/photos/filipinas/2026/intro-maasin.jpg", "/photos/bali/surf/1.jpg", "/photos/filipinas/2026/balicasag-barco.jpg"],
   },
 ];
 
@@ -244,20 +234,8 @@ export default function Home() {
                   </div>
                 </div>
                 <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
-                  <div className="flex items-baseline gap-4 mb-3">
-                    <span className="font-display font-medium text-6xl lg:text-7xl leading-none text-pt-clay/30 tabular-nums">0{i + 1}</span>
-                    <span className="font-display uppercase tracking-[0.14em] text-sm font-semibold text-pt-clay">{p.kicker}</span>
-                  </div>
                   <h3 className="font-display font-medium text-3xl md:text-4xl leading-[1.1] text-pt-green mb-5">{p.title}</h3>
-                  <p className="text-pt-muted text-lg leading-relaxed mb-6">{p.text}</p>
-                  <ul className="flex flex-wrap gap-2">
-                    {p.chips.map((c) => (
-                      <li key={c} className="inline-flex items-center gap-2 rounded-full bg-pt-green-pale/60 text-pt-green px-4 py-2 text-sm font-display font-semibold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-pt-clay" aria-hidden />
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-pt-muted text-lg leading-relaxed">{p.text}</p>
                 </div>
               </div>
             ))}
