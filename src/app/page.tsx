@@ -58,7 +58,7 @@ const pillars = [
     title: "Todo incluido, sin bote común",
     text:
       "Alojamiento, pádel, actividades y entradas, barcos y traslados durante el viaje, y el coordinador. Un precio cerrado desde el primer día, sin bote común ni sorpresas en destino. Fuera quedan solo los vuelos, las comidas y el seguro.",
-    photos: ["/photos/filipinas/2026/intro-maasin.jpg", "/photos/bali/surf/1.jpg", "/photos/filipinas/2026/balicasag-barco.jpg"],
+    photos: ["/photos/filipinas/2026/intro-maasin.jpg", "/photos/bali/surf/1.jpg", "/photos/extra/comida/3.jpg"],
   },
 ];
 
