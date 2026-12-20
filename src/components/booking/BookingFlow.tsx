@@ -22,8 +22,8 @@ import {
   nationalitiesAll,
   docError,
   ageOn,
-  AGE_MIN,
-  AGE_MAX,
+  ageRange,
+  tripName,
   maxBirthDateISO,
   type Departure,
 } from "@/data/booking";
@@ -98,9 +98,9 @@ const emptyTraveller = (): Traveller => ({
 type Errors = Partial<Record<keyof Traveller, string>>;
 
 const EDAD_FUERA = "edad_fuera";
-const WA_EDAD = `${contact.whatsappLink}?text=${encodeURIComponent(`Hola! Quiero reservar un viaje, pero estoy fuera del rango de edad de ${AGE_MIN} a ${AGE_MAX} años. ¿Podemos verlo?`)}`;
+const waEdad = (txt: string) => `${contact.whatsappLink}?text=${encodeURIComponent(`Hola! Quiero reservar un viaje, pero estoy fuera del rango de edad (${txt}). ¿Podemos verlo?`)}`;
 
-function validate(t: Traveller, startISO?: string): Errors {
+function validate(t: Traveller, startISO?: string, ages = ageRange()): Errors {
   const e: Errors = {};
   const req: (keyof Traveller)[] = ["nombre", "apellidos", "email", "telefono", "nacimiento", "nacionalidad", "ciudad", "nivel", "emergenciaNombre", "emergenciaTelefono"];
   req.forEach((k) => {
@@ -115,7 +115,7 @@ function validate(t: Traveller, startISO?: string): Errors {
     // Edad el día de salida (si ya ha elegido salida)
     const aViaje = startISO ? ageOn(t.nacimiento, new Date(startISO + "T12:00:00")) : a;
     if (a < 0 || a > 100) e.nacimiento = "Revisa la fecha";
-    else if (aViaje < AGE_MIN || aViaje > AGE_MAX) e.nacimiento = EDAD_FUERA;
+    else if (aViaje < ages.min || aViaje > ages.max) e.nacimiento = EDAD_FUERA;
   }
   const d = docError(t.docTipo, t.docNumero, t.nacionalidad);
   if (d) e.docNumero = d;
@@ -204,7 +204,7 @@ export default function BookingFlow() {
   const libres = (n: number) => plazas[code(n)]?.libres;
   const fits = (n: number) => libres(n) === undefined || (libres(n) as number) >= pax;
 
-  const errors = useMemo(() => travellers.map((t) => validate(t, trip?.start)), [travellers, trip?.start]);
+  const errors = useMemo(() => travellers.map((t) => validate(t, trip?.start, ageRange(trip))), [travellers, trip]);
   const travellersOk = errors.every((e) => Object.keys(e).length === 0);
   const tripOk = tripN !== null && room !== null && fits(tripN);
   const canNext = [dest !== null, tripOk, travellersOk, accepted][step];
@@ -313,7 +313,7 @@ export default function BookingFlow() {
               faltan_datos: d.campos?.length ? `Falta completar ${d.campos.map((c) => NOMBRES[c] || c).join(", ")}${quien}.` : `Faltan datos${quien}. Revisa el formulario.`,
               email: `El email${quien} no es válido.`,
               menor: `Para reservar hay que ser mayor de edad (revisa la fecha de nacimiento${quien}).`,
-              edad: `Las reservas online son para viajeros de ${AGE_MIN} a ${AGE_MAX} años${quien ? ` (revisa la fecha de nacimiento${quien})` : ""}. Si estás fuera de ese rango, escríbenos por WhatsApp y lo vemos contigo.`,
+              edad: `Las reservas online de esta salida son para viajeros ${ageRange(trip).text}${quien ? ` (revisa la fecha de nacimiento${quien})` : ""}. Si estás fuera de ese rango, escríbenos por WhatsApp y lo vemos contigo.`,
               contrato: "Tienes que aceptar las condiciones del viaje y la política de privacidad.",
               ocupado: "Ahora mismo hay varias reservas a la vez. Espera unos segundos y vuelve a pulsar «Reservar mi plaza».",
             };
@@ -410,7 +410,7 @@ export default function BookingFlow() {
                         <span className={`w-6 h-6 rounded-full border-2 shrink-0 grid place-items-center ${active ? "border-pt-clay" : "border-pt-green/25"}`}>
                           {active && <span className="w-3 h-3 rounded-full bg-pt-clay" />}
                         </span>
-                        <span className={`shrink-0 w-[84px] text-center rounded-full py-1.5 font-display font-semibold text-sm ${active ? "bg-pt-clay text-white" : "bg-pt-green/[0.07] text-pt-green"}`}>Viaje {d.n}</span>
+                        <span className={`shrink-0 w-[84px] text-center rounded-full py-1.5 font-display font-semibold text-sm ${active ? "bg-pt-clay text-white" : "bg-pt-green/[0.07] text-pt-green"}`}>{tripName(d)}</span>
                         <span className="flex-1 min-w-0 flex flex-wrap items-center gap-x-4 gap-y-2 sm:justify-between">
                         <span className="flex items-center gap-3 sm:gap-4">
                           <DateMark iso={d.start} />
@@ -485,6 +485,7 @@ export default function BookingFlow() {
                     index={i}
                     total={travellers.length}
                     t={t}
+                    ages={ageRange(trip)}
                     errors={touched ? errors[i] : {}}
                     onChange={(k, v) => setField(i, k, v)}
                   />
@@ -633,12 +634,14 @@ function TravellerForm({
   index,
   total,
   t,
+  ages,
   errors,
   onChange,
 }: {
   index: number;
   total: number;
   t: Traveller;
+  ages: { min: number; max: number; text: string };
   errors: Errors;
   onChange: <K extends keyof Traveller>(k: K, v: Traveller[K]) => void;
 }) {
@@ -668,13 +671,13 @@ function TravellerForm({
           </Field>
           <Field
             label="Fecha de nacimiento"
-            hint={`Las reservas online son de ${AGE_MIN} a ${AGE_MAX} años.`}
+            hint={`Las reservas online son ${ages.text}.`}
             error={
               errors.nacimiento === EDAD_FUERA ? (
                 <span className="block rounded-xl bg-pt-cream border border-pt-clay/30 text-pt-ink px-3 py-2.5 text-[13px] leading-snug">
-                  Las reservas online son para viajeros de {AGE_MIN} a {AGE_MAX} años.{" "}
+                  Las reservas online son para viajeros {ages.text}.{" "}
                   {total > 1 && index > 0 ? "Si tu acompañante está" : "Si estás"} fuera de ese rango,{" "}
-                  <a href={WA_EDAD} target="_blank" rel="noopener noreferrer" className="font-semibold text-pt-green underline">escríbenos por WhatsApp</a> y lo vemos contigo.
+                  <a href={waEdad(ages.text)} target="_blank" rel="noopener noreferrer" className="font-semibold text-pt-green underline">escríbenos por WhatsApp</a> y lo vemos contigo.
                 </span>
               ) : (
                 errors.nacimiento
@@ -857,7 +860,7 @@ function Ticket({ destinationName, hero, trip, room, price, travellers }: { dest
         <div className="absolute inset-0 bg-gradient-to-t from-pt-green via-pt-green/40 to-transparent" />
         <div className="absolute top-5 left-6 right-6 flex justify-between text-white/90 font-display uppercase tracking-[0.22em] text-[10px]">
           <span>Padel Travellers</span>
-          <span>Viaje {trip.n} · 2027</span>
+          <span>{tripName(trip)} · 2027</span>
         </div>
         <div className="absolute left-6 right-6 bottom-5 text-white flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
@@ -983,7 +986,7 @@ function Confirmation({ travellers, trip, price, destName }: { travellers: Trave
         <span className="accent text-pt-clay text-3xl md:text-4xl">nos vemos en {destName}</span>
       </h2>
       <p className="text-pt-muted mt-6 text-lg">
-        {pax === 2 ? "Tenéis vuestras plazas" : "Tenemos tu plaza"} para el Viaje {trip.n} · {trip.range}.
+        {pax === 2 ? "Tenéis vuestras plazas" : "Tenemos tu plaza"} para el {tripName(trip)} · {trip.range}.
       </p>
       <ol className="text-left mt-10 space-y-4">
         {[

@@ -10,6 +10,11 @@ export type Departure = {
   photo: string;
   /** Precio por persona de esta salida (Indonesia cambia según la fecha). Sin él, el de `rooms`. */
   prices?: { compartida: number; individual: number };
+  /** Nombre del viaje si no es un número (p. ej. «+60»). */
+  label?: string;
+  /** Edad mínima/máxima el día de salida si es distinta de la general (Viaje +60). */
+  ageMin?: number;
+  ageMax?: number;
 };
 
 export const departures2027: Departure[] = [
@@ -19,6 +24,8 @@ export const departures2027: Departure[] = [
   { n: 4, start: "2027-08-01", end: "2027-08-14", range: "1 – 14 agosto", month: "Agosto", photo: "/photos/bali/amed/1.jpg" },
   { n: 5, start: "2027-08-15", end: "2027-08-28", range: "15 – 28 agosto", month: "Agosto", photo: "/photos/bali/tanah-lot/1.jpg" },
   { n: 6, start: "2027-08-29", end: "2027-09-11", range: "29 agosto – 11 septiembre", month: "Septiembre", photo: "/photos/bali/ubud-norte/1.jpg" },
+  // 2026-12-20 (Oriol): «Viaje +60» — el mismo viaje 6 (fechas, precio, todo), solo para mayores de 60. Código BALI-60.
+  { n: 60, label: "+60", ageMin: 60, ageMax: 100, start: "2027-08-29", end: "2027-09-11", range: "29 agosto – 11 septiembre", month: "Septiembre", photo: "/photos/bali/taman-ayun/1.jpg" },
   { n: 7, start: "2027-09-12", end: "2027-09-25", range: "12 – 25 septiembre", month: "Septiembre", photo: "/photos/bali/surf/1.jpg" },
   { n: 8, start: "2027-09-26", end: "2027-10-10", range: "26 septiembre – 10 octubre", month: "Octubre", photo: "/photos/bali/partidos/1.jpg" },
 ];
@@ -244,6 +251,15 @@ export function docError(tipo: string, raw: string, nacionalidad = "España"): s
  *  Fuera de ese rango, que escriban y Oriol decide caso a caso. */
 export const AGE_MIN = 25;
 export const AGE_MAX = 55;
+
+/** Rango de edad de una salida y cómo decirlo («de 25 a 55 años» / «de 60 años o más»). */
+export function ageRange(d?: { ageMin?: number; ageMax?: number } | null): { min: number; max: number; text: string } {
+  const min = d?.ageMin ?? AGE_MIN;
+  const max = d?.ageMax ?? AGE_MAX;
+  return { min, max, text: d?.ageMin ? `de ${min} años o más` : `de ${min} a ${max} años` };
+}
+
+export const tripName = (d: { n: number; label?: string }) => `Viaje ${d.label ?? d.n}`;
 
 /** Edad en años cumplidos en la fecha `on` (por defecto hoy). */
 export function ageOn(birthISO: string, on = new Date()): number {

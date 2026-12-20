@@ -120,7 +120,9 @@ function crearReserva_(p) {
   // 2026-12-09 (Oriol): reservas online solo de 25 a 55 años el día de salida; fuera de rango lo aprueba él por WhatsApp.
   for (let i = 0; i < viajeros.length; i++) {
     const e = edad_(viajeros[i].nacimiento, salida.inicio);
-    if (e < EDAD_MIN || e > EDAD_MAX) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
+    // 2026-12-20 (Oriol): «Viaje +60» (BALI-60), mismo viaje que el 6 pero solo para mayores de 60.
+    const r60 = String(salida.viaje) === '+60';
+    if (r60 ? e < 60 : (e < EDAD_MIN || e > EDAD_MAX)) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
   }
   if (salida.libres < pax) return { ok: false, error: 'completo', libres: salida.libres };
 

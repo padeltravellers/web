@@ -10,7 +10,7 @@ import Link from "next/link";
 const ENDPOINT = process.env.NEXT_PUBLIC_BOOKING_ENDPOINT || "";
 const MAX = 12;
 
-type Trip = { n: number; range: string; month: string; shared?: string; privada?: string; days?: number };
+type Trip = { n: number; range: string; month: string; shared?: string; privada?: string; days?: number; label?: string; note?: string };
 type Plaza = { codigo: string; libres: number; estado: string };
 
 // Indonesia y Filipinas (sin reserva online): `hrefs` lleva cada tarjeta a WhatsApp, `gridClass` ajusta la rejilla
@@ -87,9 +87,9 @@ export default function TripCards({
                 {badge}
               </span>
             )}
-            <div className={`font-display font-light text-3xl mb-3 ${urgent ? "text-pt-clay" : "text-pt-green"}`}>Viaje {t.n}</div>
+            <div className={`font-display font-light text-3xl mb-3 ${urgent ? "text-pt-clay" : "text-pt-green"}`}>Viaje {t.label ?? t.n}</div>
             <div className="font-display font-semibold text-pt-ink leading-tight">{t.range}</div>
-            <div className="text-xs text-pt-muted mt-1 mb-5">{t.days ?? 14} días</div>
+            <div className="text-xs text-pt-muted mt-1 mb-5">{t.days ?? 14} días{t.note ? ` · ${t.note}` : ""}</div>
             {t.shared && t.privada && (
               <div className="grid grid-cols-2 gap-2 mb-5">
                 <div className="rounded-xl bg-pt-cream/60 px-3 py-2.5">
