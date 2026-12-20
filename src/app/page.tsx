@@ -46,7 +46,7 @@ const pillars = [
     title: "Destinos que conocemos de primera mano",
     text:
       "Vivimos en Bali y cada ruta la recorremos antes nosotros: probamos los hoteles, las pistas, los barcos y las excursiones. Solo llevamos al grupo a los sitios que nos han enamorado, también a los que no salen en las guías.",
-    photos: ["/photos/bali/paula/paula-piscina-arrozales.jpg", "/photos/filipinas/2026/osmena-peak.jpg", "/photos/bali/ubud/3.jpg"],
+    photos: ["/photos/bali/ubud/3.jpg", "/photos/filipinas/2026/osmena-peak.jpg", "/photos/bali/amed/3.jpg"],
   },
   {
     title: "Contigo de principio a fin",
@@ -221,7 +221,7 @@ export default function Home() {
           <div className="space-y-14 lg:space-y-20">
             {pillars.map((p, i) => (
               <div key={p.title} className="grid lg:grid-cols-12 gap-7 lg:gap-14 items-center">
-                <div className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+                <div className={`order-2 lg:col-span-7 ${i % 2 ? "lg:order-2" : "lg:order-1"}`}>
                   <div className="grid grid-cols-5 grid-rows-2 gap-3 lg:gap-4 h-[340px] sm:h-[420px] lg:h-[460px]">
                     <div className="group relative col-span-3 row-span-2 rounded-3xl overflow-hidden">
                       <Img src={p.photos[0]} alt={p.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:1024px) 60vw, 35vw" />
@@ -233,7 +233,7 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
-                <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
+                <div className={`order-1 lg:col-span-5 ${i % 2 ? "lg:order-1" : "lg:order-2"}`}>
                   <h3 className="font-display font-medium text-3xl md:text-4xl leading-[1.1] text-pt-green mb-5">{p.title}</h3>
                   <p className="text-pt-muted text-lg leading-relaxed">{p.text}</p>
                 </div>
