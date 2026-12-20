@@ -208,7 +208,7 @@ export default function IndonesiaPage() {
                 coches, con más pádel, snorkel entre tortugas y atardeceres frente al mar.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed">
-                Durante todo el viaje te acompaña Oriol, el coordinador español de Padel Travellers, que vive en Bali y juega al pádel: en
+                Durante todo el viaje te acompaña el coordinador español de Padel Travellers, que vive en Bali y juega al pádel: en
                 las excursiones, en el club y en cada plan. Vengas solo o acompañado, volverás con nuevos amigos.
               </p>
             </div>

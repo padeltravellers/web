@@ -33,7 +33,7 @@ const principles = [
     n: "04",
     title: "Un coordinador que vive el viaje contigo",
     text:
-      "En cada viaje te acompaña de principio a fin un coordinador que conoce el destino y juega al pádel: te lo enseña desde dentro, comparte pista contigo y está para lo que necesites. En Bali es balinés y vive en la isla, junto al equipo español de Padel Travellers, que también vive allí. En la ruta por Indonesia viaja con el grupo Oriol, el coordinador español de Padel Travellers.",
+      "En cada viaje te acompaña de principio a fin un coordinador que conoce el destino y juega al pádel: te lo enseña desde dentro, comparte pista contigo y está para lo que necesites. En Bali es balinés y vive en la isla, junto al equipo español de Padel Travellers, que también vive allí. En las rutas por Indonesia y Filipinas viaja con el grupo el coordinador español de Padel Travellers.",
   },
 ];
 

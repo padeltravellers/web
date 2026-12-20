@@ -57,7 +57,7 @@ export const baliTrip: TripSchema = {
 export const indonesiaFaqs: Faq[] = [
   {
     q: "¿Qué incluye el viaje de pádel a Indonesia?",
-    a: "14 noches de hotel con desayuno (salvo en Gili Trawangan), 5 partidos de pádel con el grupo (4 en Padel La Reunion, en Lombok, y 1 en Gili Trawangan), van privada con conductor y todos los traslados por tierra, jeep 4x4 y guía local para el amanecer en el Bromo, todas las actividades y entradas del programa, y el coordinador español de Padel Travellers (Oriol) durante todo el viaje.",
+    a: "14 noches de hotel con desayuno (salvo en Gili Trawangan), 5 partidos de pádel con el grupo (4 en Padel La Reunion, en Lombok, y 1 en Gili Trawangan), van privada con conductor y todos los traslados por tierra, jeep 4x4 y guía local para el amanecer en el Bromo, todas las actividades y entradas del programa, y el coordinador español de Padel Travellers durante todo el viaje.",
   },
   {
     q: "¿Cuándo es y cuánto cuesta?",
@@ -101,7 +101,7 @@ export const indonesiaTrip: TripSchema = {
 export const filipinasFaqs: Faq[] = [
   {
     q: "¿Qué incluye el viaje de pádel a Filipinas?",
-    a: "Alojamiento en habitaciones privadas (máximo 2 personas, nunca con desconocidos), traslados y todos los ferrys, todas las excursiones y actividades con sus entradas, 6 partidos de pádel (2 en Bohol Padel Club y 4 en Padel and Palms, en Siargao) y el coordinador español de Padel Travellers (Oriol) durante todo el viaje.",
+    a: "Alojamiento en habitaciones privadas (máximo 2 personas, nunca con desconocidos), traslados y todos los ferrys, todas las excursiones y actividades con sus entradas, 6 partidos de pádel (2 en Bohol Padel Club y 4 en Padel and Palms, en Siargao) y el coordinador español de Padel Travellers durante todo el viaje.",
   },
   {
     q: "¿Cuándo es y cuánto cuesta?",

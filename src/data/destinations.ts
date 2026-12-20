@@ -88,7 +88,7 @@ const baliExperiences: Experience[] = [
     title: "Clases adaptadas a tu nivel",
     short: "2 h semanales de clase",
     text:
-      "Entrenamientos en grupo en Bali Padel Academy: dos horas semanales para trabajar técnica, posicionamiento y juego en pareja. Sin presión: el ritmo lo pones tú.",
+      "Entrenamientos en grupo en Bali Padel Academy, con un máximo de 4 jugadores por clase: dos horas semanales para trabajar técnica, posicionamiento y juego en pareja. Sin presión: el ritmo lo pones tú.",
     photos: [
       "/photos/bali/entrenos/1.jpg",
       "/photos/extra/bpa/1.jpg",
@@ -276,7 +276,7 @@ const baliItinerary: ItineraryDay[] = [
     description:
       "**Pádel por la mañana, olas por la tarde.**\n\nPrimera **clase de pádel en BPA** para trabajar técnica y posicionamiento. Descanso y comida en el club.\n\nPor la tarde, **clase de surf en Canggu**, una de las mejores playas del mundo para iniciarse: **2 horas con instructor** que adapta la sesión a tu nivel, con **tabla y traje incluidos**.\n\n**Terminamos en la misma playa viendo la puesta de sol.**",
     tags: ["padel", "playa", "naturaleza"],
-    photo: "/photos/extra/surf-extra/1.jpg",
+    photo: "/photos/bali/surf/1.jpg",
     highlights: [],
   },
   {
@@ -298,7 +298,7 @@ const baliItinerary: ItineraryDay[] = [
     description:
       "**Pádel por la mañana y tarde a tu ritmo.**\n\n**Partido por niveles en BPA**, descanso y comida en el club.\n\nLa tarde es tuya: **spa balinés, yoga, otra ronda de surf, beach club** frente al mar o **pádel libre** con jugadores internacionales del club.\n\nEl coordinador te recomienda planes según lo que te apetezca.",
     tags: ["padel", "libre"],
-    photo: "/photos/extra/bpa/piscina-atardecer.jpg",
+    photo: "/photos/bali/entrenos/3.jpg",
     highlights: [],
   },
   {
@@ -320,7 +320,7 @@ const baliItinerary: ItineraryDay[] = [
     description:
       "**Domingo libre: tú eliges el plan.**\n\nPuedes **alargar Nusa Penida** un segundo día o apuntarte a la aventura en **quad por los arrozales de Ubud** y rematar en las **piscinas infinitas de Cretya**.\n\nY si prefieres ir a tu aire, Bali tiene mil planes: **playa, spa balinés, surf, beach club** o pádel libre en el club.\n\nEl coordinador te ayuda con lo que elijas.",
     tags: ["libre", "naturaleza"],
-    photo: "/photos/extra/la-brisa/2.jpg",
+    photo: "/photos/extra/la-brisa/5.jpg",
     highlights: [],
   },
   {
@@ -331,7 +331,7 @@ const baliItinerary: ItineraryDay[] = [
     description:
       "**Pádel, templo real y café balinés.**\n\nPor la mañana, **partido en BPA** con el grupo y comida en el club.\n\nPor la tarde, el **templo de Taman Ayun**, construido en el siglo XVII por la dinastía real de Mengwi y **Patrimonio de la Humanidad por la UNESCO**, rodeado de jardines y canales que crean un ambiente sereno.\n\nTerminamos en una **plantación tradicional de café**: descubres el proceso del famoso **café Luwak** y haces una **cata de cafés y tés balineses** con vistas a los campos.",
     tags: ["padel", "cultura"],
-    photo: "/photos/bali/cafe/1.jpg",
+    photo: "/photos/bali/taman-ayun/3.jpg",
     highlights: [],
   },
   {
@@ -353,7 +353,7 @@ const baliItinerary: ItineraryDay[] = [
     description:
       "**Segunda clase de pádel y tarde de desconexión.**\n\n**Clase en BPA**, descanso y comida en el club.\n\nTarde libre para lo que más te apetezca: **spa, masaje balinés, yoga**, scooter por la costa, mercados, cafés de especialidad o simplemente **piscina y desconexión**.",
     tags: ["padel", "libre"],
-    photo: "/photos/extra/padel-action/2.jpg",
+    photo: "/photos/bali/entrenos/1.jpg",
     highlights: [],
   },
   {
