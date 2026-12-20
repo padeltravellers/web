@@ -34,7 +34,7 @@ const pillars = [
     title: "Pádel de verdad, en los mejores clubs",
     text:
       "En cada destino elegimos el club: Bali Padel Academy, entre arrozales, en Bali; Padel La Reunion, en Lombok; y Bohol Padel Club y Padel and Palms, en Filipinas. Partidos con el grupo en parejas equilibradas y, en Bali, clases de máximo 4 jugadores. Da igual tu nivel o si vienes solo.",
-    photos: ["/photos/bali/partidos/2.jpg", "/photos/indonesia/padel/la-reunion-pistas.jpg", "/photos/bali/club-bali/2.jpg"],
+    photos: ["/photos/bali/paula/paula-bpa-pala.jpg", "/photos/indonesia/padel/la-reunion-pistas.jpg", "/photos/bali/partidos/2.jpg"],
   },
   {
     title: "Hoteles que también son parte del viaje",
@@ -46,7 +46,7 @@ const pillars = [
     title: "Destinos que conocemos de primera mano",
     text:
       "Vivimos en Bali y cada ruta la recorremos antes nosotros: probamos los hoteles, las pistas, los barcos y las excursiones. Solo llevamos al grupo a los sitios que nos han enamorado, también a los que no salen en las guías.",
-    photos: ["/photos/bali/ubud/3.jpg", "/photos/filipinas/2026/osmena-peak.jpg", "/photos/bali/amed/3.jpg"],
+    photos: ["/photos/bali/paula/paula-piscina-arrozales.jpg", "/photos/filipinas/2026/osmena-peak.jpg", "/photos/bali/ubud/3.jpg"],
   },
   {
     title: "Contigo de principio a fin",
