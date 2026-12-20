@@ -178,7 +178,7 @@ export default function IndonesiaPage() {
               ["15 días", "Java, Lombok y Gili T"],
               ["2 salidas", "julio y septiembre"],
               ["5 días", "de pádel"],
-              ["Coordinador", "con el grupo todo el viaje"],
+              ["Coordinador español", "con el grupo todo el viaje"],
             ].map(([a, b]) => (
               <div key={a}>
                 <p className="font-display font-semibold text-xl md:text-2xl leading-tight">{a}</p>
@@ -208,7 +208,7 @@ export default function IndonesiaPage() {
                 coches, con más pádel, snorkel entre tortugas y atardeceres frente al mar.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed">
-                Durante todo el viaje te acompaña un coordinador de Padel Travellers que vive en Bali y juega al pádel: en
+                Durante todo el viaje te acompaña Oriol, el coordinador español de Padel Travellers, que vive en Bali y juega al pádel: en
                 las excursiones, en el club y en cada plan. Vengas solo o acompañado, volverás con nuevos amigos.
               </p>
             </div>

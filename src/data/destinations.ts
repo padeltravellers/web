@@ -483,7 +483,7 @@ const indonesiaIncluded = [
   "Van privada con conductor y todos los traslados por tierra de la ruta",
   "Jeep 4x4 y guía local para el amanecer en el Bromo",
   "Todas las actividades y entradas del programa",
-  "Coordinador de Padel Travellers durante todo el viaje",
+  "Coordinador español de Padel Travellers durante todo el viaje",
 ];
 
 const indonesiaNotIncluded = [
@@ -600,7 +600,7 @@ export const destinations: Destination[] = [
   {
     slug: "indonesia",
     name: "Indonesia",
-    status: "info",
+    status: "open", // 20-dic-2026 (Oriol): ventas abiertas también en la web
     shortPitch: "15 días por Java, Lombok y Gili Trawangan: templos, volcanes, playas y pádel.",
     cardTagline: "Pádel · Java · Lombok · Gili T",
     description:
