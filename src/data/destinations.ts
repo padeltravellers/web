@@ -75,7 +75,7 @@ const baliExperiences: Experience[] = [
     title: "Partidos y americanas",
     short: "4 partidos de 1,5 h con el grupo",
     text:
-      "Cuatro partidos de hora y media entre los miembros del grupo. Montamos americanas y rotamos parejas por niveles, para que siempre juegues con gente de tu nivel — y al final del viaje os conocéis todos. Da igual si vienes con tu pareja habitual o si vienes solo: aquí siempre se juega.",
+      "Cuatro partidos de hora y media entre los miembros del grupo. Montamos americanas y vamos rotando parejas para que los partidos estén igualados, y al final del viaje os conocéis todos. Da igual si vienes con tu pareja habitual o si vienes solo: aquí siempre se juega.",
     photos: [
       "/photos/bali/partidos/1.jpg",
       "/photos/bali/partidos/2.jpg",
@@ -85,10 +85,10 @@ const baliExperiences: Experience[] = [
   },
   {
     slug: "clases",
-    title: "Clases con coaches NOX",
+    title: "Clases adaptadas a tu nivel",
     short: "2 h semanales de clase",
     text:
-      "Entrenamientos en grupo con coaches profesionales de NOX Academy: dos horas semanales para trabajar técnica, posicionamiento y juego en pareja. Sin presión — el ritmo lo pones tú, desde nivel iniciación hasta avanzado.",
+      "Entrenamientos en grupo en Bali Padel Academy: dos horas semanales para trabajar técnica, posicionamiento y juego en pareja. Sin presión: el ritmo lo pones tú.",
     photos: [
       "/photos/bali/entrenos/1.jpg",
       "/photos/extra/bpa/1.jpg",
@@ -236,8 +236,8 @@ const baliExperiences: Experience[] = [
 // === BALI ITINERARY — 14 días (13 noches) PT 2027 ===
 const baliItinerary: ItineraryDay[] = [
   {
-    day: 0,
-    weekday: "Día 0",
+    day: 1,
+    weekday: "Día 1",
     title: "Llegada a Bali",
     subtitle: "Aeropuerto, traslado al hotel y bienvenida",
     description:
@@ -247,8 +247,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 1,
-    weekday: "Día 1",
+    day: 2,
+    weekday: "Día 2",
     title: "Partido de pádel y Templo Tanah Lot",
     subtitle: "Introducción al viaje, primer partido en BPA y templo del atardecer",
     description:
@@ -258,8 +258,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 2,
-    weekday: "Día 2",
+    day: 3,
+    weekday: "Día 3",
     title: "Ubud",
     subtitle: "Templo de purificación, arrozales y palacio real",
     description:
@@ -269,19 +269,19 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 3,
-    weekday: "Día 3",
+    day: 4,
+    weekday: "Día 4",
     title: "Clase de pádel y clase de surf",
     subtitle: "Mañana en BPA, tarde en las olas de Canggu",
     description:
-      "**Pádel por la mañana, olas por la tarde.**\n\nPrimera **clase de pádel en BPA** con los coaches de NOX para trabajar técnica y posicionamiento. Descanso y comida en el club.\n\nPor la tarde, **clase de surf en Canggu**, una de las mejores playas del mundo para iniciarse: **2 horas con instructor** que adapta la sesión a tu nivel, con **tabla y traje incluidos**.\n\n**Terminamos en la misma playa viendo la puesta de sol.**",
+      "**Pádel por la mañana, olas por la tarde.**\n\nPrimera **clase de pádel en BPA** para trabajar técnica y posicionamiento. Descanso y comida en el club.\n\nPor la tarde, **clase de surf en Canggu**, una de las mejores playas del mundo para iniciarse: **2 horas con instructor** que adapta la sesión a tu nivel, con **tabla y traje incluidos**.\n\n**Terminamos en la misma playa viendo la puesta de sol.**",
     tags: ["padel", "playa", "naturaleza"],
     photo: "/photos/extra/surf-extra/1.jpg",
     highlights: [],
   },
   {
-    day: 4,
-    weekday: "Día 4",
+    day: 5,
+    weekday: "Día 5",
     title: "Uluwatu",
     subtitle: "Playas, templo y atardecer",
     description:
@@ -291,8 +291,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 5,
-    weekday: "Día 5",
+    day: 6,
+    weekday: "Día 6",
     title: "Partido de pádel y tarde libre",
     subtitle: "Pádel por la mañana, tarde a tu ritmo",
     description:
@@ -302,8 +302,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 6,
-    weekday: "Día 6",
+    day: 7,
+    weekday: "Día 7",
     title: "Día libre – El plan lo eliges tú",
     subtitle: "Isla de ensueño a 40 minutos en ferry",
     description:
@@ -313,8 +313,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 7,
-    weekday: "Día 7",
+    day: 8,
+    weekday: "Día 8",
     title: "Día libre – El plan lo eliges tú",
     subtitle: "Domingo libre: Nusa Penida o quads y Cretya",
     description:
@@ -324,8 +324,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 8,
-    weekday: "Día 8",
+    day: 9,
+    weekday: "Día 9",
     title: "Partido de pádel, Templo Taman Ayun y Plantación de café",
     subtitle: "Mañana en BPA, tarde cultural",
     description:
@@ -335,8 +335,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 9,
-    weekday: "Día 9",
+    day: 10,
+    weekday: "Día 10",
     title: "Ubud Norte",
     subtitle: "Pura Ulun Danu, cascada y Jatiluwih",
     description:
@@ -346,19 +346,19 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 10,
-    weekday: "Día 10",
+    day: 11,
+    weekday: "Día 11",
     title: "Clase de pádel y tarde libre",
     subtitle: "Mañana en BPA, tarde a tu ritmo",
     description:
-      "**Segunda clase de pádel y tarde de desconexión.**\n\n**Clase en BPA con los coaches**, descanso y comida en el club.\n\nTarde libre para lo que más te apetezca: **spa, masaje balinés, yoga**, scooter por la costa, mercados, cafés de especialidad o simplemente **piscina y desconexión**.",
+      "**Segunda clase de pádel y tarde de desconexión.**\n\n**Clase en BPA**, descanso y comida en el club.\n\nTarde libre para lo que más te apetezca: **spa, masaje balinés, yoga**, scooter por la costa, mercados, cafés de especialidad o simplemente **piscina y desconexión**.",
     tags: ["padel", "libre"],
     photo: "/photos/extra/padel-action/2.jpg",
     highlights: [],
   },
   {
-    day: 11,
-    weekday: "Día 11",
+    day: 12,
+    weekday: "Día 12",
     title: "Amed",
     subtitle: "Puertas del Cielo y snorkel en Amed",
     description:
@@ -368,8 +368,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 12,
-    weekday: "Día 12",
+    day: 13,
+    weekday: "Día 13",
     title: "Último partido y tarde libre",
     subtitle: "Cierre del viaje con el grupo",
     description:
@@ -379,8 +379,8 @@ const baliItinerary: ItineraryDay[] = [
     highlights: [],
   },
   {
-    day: 13,
-    weekday: "Día 13",
+    day: 14,
+    weekday: "Día 14",
     title: "Regreso a casa",
     subtitle: "Hasta la próxima",
     description:
@@ -392,7 +392,7 @@ const baliItinerary: ItineraryDay[] = [
 ];
 
 const baliHighlights = [
-  { icon: "🎾", title: "Pádel en BPA", text: "Club Bali Padel Academy: pistas premium, comunidad local, coaches con nivel." },
+  { icon: "🎾", title: "Pádel en BPA", text: "Club Bali Padel Academy: pistas premium, comunidad local, partidos y clases." },
   { icon: "🏝", title: "13 experiencias incluidas", text: "Templos, mercados, cascadas, surf, snorkel, café, danza tradicional, beach clubs." },
   { icon: "🍜", title: "Cultura real, no postal", text: "Vamos a los sitios donde van los locales, no donde van los turistas." },
   { icon: "🧭", title: "Coordinador local", text: "Un coordinador balinés que juega al pádel vive el viaje con el grupo. Y el equipo español PT, que también vive en Bali, de apoyo." },

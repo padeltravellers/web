@@ -41,7 +41,7 @@ export const metadata = {
   alternates: { canonical: "/bali/" },
   title: "Viaje de pádel a Bali en grupo 2027 · 14 días desde 1.490 €",
   description:
-    "14 días en Bali. Pádel en BPA con coaches NOX, alojamiento privado con desayuno, cultura, surf y aventura. 8 salidas en 2027, desde 1.490€. Itinerario completo día a día.",
+    "14 días en Bali. Pádel en BPA, alojamiento privado con desayuno, cultura, surf y aventura. 8 salidas en 2027, desde 1.490€. Itinerario completo día a día.",
   openGraph: {
     images: [{ url: "https://padeltravellers.com/og/bali.jpg", width: 1200, height: 630, alt: "Bali con Padel Travellers — piscina del club sobre los arrozales" }],
   },
@@ -186,10 +186,10 @@ export default function BaliPage() {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <div className="grid grid-cols-2 gap-3 lg:gap-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/extra/bpa/aerial.jpg" alt="Vista aérea del club de pádel BPA en Bali" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/bali/club-bali/1.jpg" alt="Bali Padel Academy entre arrozales" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Img src="/photos/extra/arrozales/2.jpg" alt="Arrozales de Bali" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                  <Img src="/photos/bali/entrenos/2.jpg" alt="Jugadores del grupo en la pista de Bali Padel Academy" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
                 </div>
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function BaliPage() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-10 max-w-2xl mx-auto">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">El pádel</p>
-              <p className="text-pt-muted text-lg leading-relaxed">Jugamos en Bali Padel Academy, entre arrozales: partidos con el grupo, clases con coach y el mejor ambiente de la isla.</p>
+              <p className="text-pt-muted text-lg leading-relaxed">Jugamos en Bali Padel Academy, entre arrozales: partidos con el grupo, clases adaptadas a tu nivel y el mejor ambiente de la isla.</p>
             </div>
             {groups.filter((g) => ["padel"].includes(g.key)).map((g, gi) => (
               <div key={g.key} className={gi > 0 ? "mt-12" : ""}>
@@ -403,9 +403,9 @@ export default function BaliPage() {
             <div className="text-center mb-10">
               <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">Reseñas</span>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 text-pt-green leading-[1.05]">
-                Lo que dicen los que
+                Lo que dicen
                 <br />
-                <span className="accent text-pt-clay">ya volvieron</span>
+                <span className="accent text-pt-clay">nuestros viajeros</span>
               </h2>
               <div className="mt-8 flex justify-center divide-x divide-pt-green/15">
                 {[

@@ -15,7 +15,9 @@ export const metadata = {
 const heroSlides = [
   { src: "/photos/hero/1-piscina.jpg", alt: "Piscina del club sobre los arrozales" },
   { src: "/photos/hero/4-grupo-cancha.jpg", alt: "Grupo Padel Travellers en la cancha" },
+  { src: "/photos/indonesia/ruta/bromo-volcan.jpg", alt: "Amanecer en el volcán Bromo, Java (Indonesia)" },
   { src: "/photos/hero/2-padel.jpg", alt: "Partido de pádel en BPA" },
+  { src: "/photos/filipinas/web/sandbar-siargao.jpg", alt: "Playa de arena blanca en Siargao (Filipinas)" },
   { src: "/photos/hero/5-grupo-padel.jpg", alt: "Grupo de pádel", position: "50% 80%" },
   { src: "/photos/hero/3-sunset.jpg", alt: "Atardecer en la costa de Bali" },
 ];
@@ -30,7 +32,7 @@ const pillars = [
   {
     title: "Pádel en clubs premium",
     text:
-      "Pistas seleccionadas en cada destino. En Bali jugamos en BPA: 7 pistas cubiertas de clase mundial entre los arrozales de Canggu, con coaches NOX.",
+      "Pistas seleccionadas en cada destino. En Bali jugamos en BPA: 7 pistas cubiertas de clase mundial entre los arrozales de Canggu.",
     photo: "/photos/extra/bpa/aerial.jpg",
   },
   {
@@ -83,9 +85,6 @@ export default function Home() {
                 <span className="accent">Pádel y Aventura</span>
               </h1>
               <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto sm:mx-0">
-                <Link href="/bali/" className="px-9 py-4 rounded-full bg-white text-pt-green font-display font-semibold text-base md:text-lg text-center hover:bg-pt-cream transition">
-                  Descubre Bali 2027
-                </Link>
                 <Link href="/reservar/" className="px-9 py-4 rounded-full bg-pt-clay text-white font-display font-semibold text-base md:text-lg text-center hover:brightness-105 shadow-lg shadow-pt-ink/30 transition">
                   Reservar plaza
                 </Link>
@@ -129,7 +128,7 @@ export default function Home() {
               </h2>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
                 Padel Travellers nació como la unión de dos pasiones: viajar y el pádel. Diseñamos viajes en
-                grupo a destinos pensados, donde se combinan pista, cultura y descubrimiento.
+                grupo a destinos que conocemos bien, donde se combinan pista, cultura y descubrimiento.
               </p>
               <p className="text-pt-muted text-lg leading-relaxed mb-5">
                 Somos viajeros, jugadores y apasionados de los sitios que elegimos. Nuestra misión es abrir
@@ -267,9 +266,9 @@ export default function Home() {
             <div className="text-center mb-10">
               <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">Reseñas</span>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 text-pt-green leading-[1.05]">
-                Lo que dicen los que
+                Lo que dicen
                 <br />
-                <span className="accent text-pt-clay">ya volvieron</span>
+                <span className="accent text-pt-clay">nuestros viajeros</span>
               </h2>
               <div className="mt-7 flex justify-center"><RatingSummary /></div>
             </div>
