@@ -60,7 +60,7 @@ const A = "/photos/filipinas/web";
 const ALOJAMIENTOS = [
   { zona: "Manila", noches: "1 noche", text: "Hotel en la ciudad para la primera noche, antes de volar a Bohol.", photos: [`${A}/manila-bahia.jpg`] },
   { zona: "Bohol · Alona Beach", noches: "4 noches", text: "Hotel en la zona de Alona Beach, en Panglao.", photos: [`${A}/aloj-bohol.jpg`, `${A}/aloj-bohol-2.jpg`] },
-  { zona: "Moalboal", noches: "3 noches", text: "Resort frente al mar, con piscina.", photos: [`${A}/aloj-moalboal.jpg`, `${A}/aloj-moalboal-2.jpg`] },
+  { zona: "Moalboal", noches: "3 noches", text: "Coco del Rey: hotel boutique con piscina.", photos: ["/photos/filipinas/hoteles/coco-del-rey-piscina.jpg", "/photos/filipinas/hoteles/coco-del-rey-piscina-2.jpg"] },
   { zona: "Siargao · General Luna", noches: "5 noches", text: "Alojamiento entre palmeras, con piscina, en General Luna.", photos: [`${A}/aloj-siargao.jpg`, `${A}/aloj-siargao-2.jpg`, `${A}/aloj-siargao-3.jpg`] },
 ];
 

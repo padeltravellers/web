@@ -40,7 +40,7 @@ const pillars = [
     title: "Hoteles que también son parte del viaje",
     text:
       "Hoteles boutique y de 4 estrellas, muchos con piscina, elegidos uno a uno. Siempre en habitación privada: máximo dos personas y nunca compartes con desconocidos.",
-    photos: ["/photos/indonesia/hoteles/lombok-noche.jpg", "/photos/villa/1.jpg", "/photos/filipinas/web/aloj-moalboal.jpg"],
+    photos: ["/photos/indonesia/hoteles/lombok-noche.jpg", "/photos/villa/1.jpg", "/photos/filipinas/hoteles/coco-del-rey-piscina.jpg"],
   },
   {
     title: "Destinos que conocemos de primera mano",
