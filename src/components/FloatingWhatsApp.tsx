@@ -1,15 +1,22 @@
+"use client";
+import { usePathname } from "next/navigation";
 import { contact } from "@/data/content";
+
+// 2026-12-20: el mensaje depende de la página (antes siempre «el viaje a Bali»).
+const MSG: [string, string][] = [
+  ["/bali", "Hola! Me interesa el viaje a Bali"],
+  ["/indonesia", "Hola! Me interesa el viaje Pádel e Indonesia"],
+  ["/filipinas", "Hola! Me interesa el viaje Pádel y Filipinas"],
+];
 
 /**
  * Botón circular flotante de WhatsApp visible en todas las páginas.
  * En desktop bottom-right, en mobile bottom-right también (no estorba).
  * Conecta directo al WhatsApp de Padel Travellers.
  */
-export default function FloatingWhatsApp({
-  message = "Hola! Me interesa el viaje a Bali",
-}: {
-  message?: string;
-}) {
+export default function FloatingWhatsApp({ message }: { message?: string }) {
+  const path = usePathname() || "/";
+  message ??= MSG.find(([p]) => path.startsWith(p))?.[1] ?? "Hola! Me interesan vuestros viajes de pádel";
   const href = `${contact.whatsappLink}?text=${encodeURIComponent(message)}`;
   return (
     <a

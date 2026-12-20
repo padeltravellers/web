@@ -7,7 +7,7 @@ import { contact } from "@/data/content";
 export const metadata = {
   alternates: { canonical: "/sobre/" },
   title: "Sobre nosotros",
-  description: "Quiénes somos, cómo nació Padel Travellers, qué nos diferencia. Equipo pequeño con base en Bali —donde vivimos— y raíces en España.",
+  description: "Quiénes somos, cómo nació Padel Travellers y qué nos diferencia. Un equipo pequeño, con raíces en España, que organiza viajes de pádel en grupo a Bali, Indonesia y Filipinas.",
 };
 
 const principles = [
@@ -15,25 +15,25 @@ const principles = [
     n: "01",
     title: "Cada viaje primero lo viajamos nosotros",
     text:
-      "Antes de abrir un destino, lo recorremos. Probamos los clubes, dormimos en los hoteles, comemos donde proponemos comer. Si no nos convence a nosotros, no se abre.",
+      "Antes de abrir un destino, lo recorremos. Jugamos en los clubs, dormimos en los hoteles, hacemos las excursiones y comemos donde luego proponemos comer. Si no nos convence a nosotros, no se abre.",
   },
   {
     n: "02",
     title: "Sin bote común",
     text:
-      "Un precio cerrado y sin sorpresas al llegar.",
+      "Un precio cerrado que incluye alojamiento, pádel, actividades y entradas, traslados y coordinador. Sabes lo que pagas desde el primer día, sin sorpresas al llegar.",
   },
   {
     n: "03",
     title: "Grupos pequeños siempre",
     text:
-      "Máximo 12 personas por viaje. Es el tamaño que nos permite cuidar cada detalle: alojamiento, transporte, pista y atención.",
+      "Entre 8 y 12 personas por viaje. Es el tamaño que nos permite cuidar cada detalle: alojamiento, transporte, pista y atención.",
   },
   {
     n: "04",
     title: "Un coordinador que vive el viaje contigo",
     text:
-      "En cada viaje te acompaña de principio a fin un coordinador que conoce el destino y juega al pádel: te lo enseña desde dentro, comparte pista contigo y está para lo que necesites. En Bali es balinés y vive en la isla, junto al equipo español de Padel Travellers, que también vive allí. En las rutas por Indonesia y Filipinas viaja con el grupo el coordinador español de Padel Travellers.",
+      "En cada viaje va con el grupo, de principio a fin, un coordinador de Padel Travellers que conoce el destino y juega al pádel. Te recibe al aterrizar, te enseña cada sitio desde dentro, comparte pista contigo y está para lo que necesites.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function SobrePage() {
                 pádel, qué tal si lo abríamos a más gente.
               </p>
               <p>
-                Cuatro temporadas después somos un equipo pequeño con base en Bali —es donde vivimos y operamos— y raíces en España, con un puñado de viajeros que ya nos han dado la confianza para volver una segunda vez.
+                Cuatro temporadas después somos un equipo pequeño, con raíces en España, que organiza viajes de pádel en grupo a Bali, Indonesia y Filipinas. Y muchos de nuestros viajeros ya han repetido con nosotros.
               </p>
             </div>
           </div>
@@ -100,8 +100,8 @@ export default function SobrePage() {
               Si te has reconocido en cómo trabajamos, posiblemente tengamos que hablar.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/bali" className="px-9 py-4 rounded-full bg-pt-green text-white font-display font-bold text-base hover:bg-pt-green-soft transition">
-                Ver Bali 2027
+              <Link href="/#destinos" className="px-9 py-4 rounded-full bg-pt-green text-white font-display font-bold text-base hover:bg-pt-green-soft transition">
+                Ver destinos 2027
               </Link>
               <a href={contact.whatsappLink} className="px-9 py-4 rounded-full border-2 border-pt-green text-pt-green font-display font-bold text-base hover:bg-pt-green hover:text-white transition">
                 Hablamos por WhatsApp

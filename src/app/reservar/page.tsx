@@ -7,7 +7,7 @@ import BookingFlow from "@/components/booking/BookingFlow";
 export const metadata = {
   alternates: { canonical: "/reservar/" },
   title: "Reserva tu plaza · 2027",
-  description: "Reserva online tu plaza en el viaje de pádel y Bali 2027 con 100 € reembolsables hasta que se confirma el grupo.",
+  description: "Reserva online tu plaza en los viajes de pádel 2027 a Bali, Indonesia y Filipinas con 100 € reembolsables hasta que se confirma el grupo.",
 };
 
 export default function ReservarPage() {

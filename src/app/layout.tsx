@@ -86,7 +86,7 @@ const orgJsonLd = {
   logo: `${SITE_URL}/logos/monogram.png`,
   image: SITE_OG,
   description:
-    "Viajes en grupo que combinan pádel y aventura. Bali, Indonesia y Filipinas 2027. Alojamiento privado, coordinador local balinés.",
+    "Viajes en grupo que combinan pádel y aventura. Bali, Indonesia y Filipinas 2027. Alojamiento privado y coordinador de Padel Travellers con el grupo todo el viaje.",
   telephone: "+34 614 47 60 68",
   email: "info@padeltravellers.com",
   address: { "@type": "PostalAddress", addressCountry: "ES" },

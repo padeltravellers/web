@@ -17,15 +17,15 @@ const groups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "¿Qué incluye el precio?",
-        a: "13 noches en habitación privada con desayuno, 4 partidos con el grupo y 2 h de clase a la semana, todas las actividades y entradas del itinerario (Ubud, Uluwatu, norte de Bali, Amed, Tanah Lot, Taman Ayun, plantación de café y clase de surf), los traslados del aeropuerto y a las actividades, y el coordinador local con el grupo todo el viaje.",
+        a: "Alojamiento en habitación privada, los partidos de pádel con el grupo, todas las actividades y entradas del itinerario, los traslados y barcos durante el viaje y el coordinador de Padel Travellers con el grupo de principio a fin. El detalle de cada viaje lo tienes en la página de su destino.",
       },
       {
         q: "¿Qué no incluye?",
-        a: "Los vuelos, las comidas y cenas, el seguro de viaje (obligatorio), el visado (unos 30 €) y los planes opcionales de los días libres. No hay bote común ni recargos.",
+        a: "Los vuelos internacionales, las comidas y cenas, el seguro de viaje (obligatorio), el visado si hace falta y los planes opcionales de los días libres. En algunas rutas tampoco entran ciertos vuelos internos: lo indicamos en la página de cada viaje. No hay bote común ni recargos.",
       },
       {
         q: "¿Cuánto cuesta?",
-        a: "1.490 € por persona en habitación compartida y 1.725 € en habitación individual (suplemento de 235 €).",
+        a: "Depende del destino y la fecha. Por persona en habitación compartida: Bali, desde 1.490 €, e Indonesia, desde 1.675 €. El precio de Filipinas lo estamos cerrando. La habitación individual lleva suplemento. Tienes todos los precios en la página de cada viaje.",
       },
       {
         q: "¿Cuántas personas sois en cada grupo?",
@@ -37,23 +37,23 @@ const groups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "¿Cómo son las habitaciones?",
-        a: "Hotel con piscina y desayuno. Si vienes con alguien, compartís habitación entre vosotros; si vienes solo, habitación individual. Nunca te ponemos con alguien que no conoces.",
+        a: "Hoteles elegidos uno a uno, muchos con piscina. Si vienes con alguien, compartís habitación entre vosotros; si vienes solo, habitación individual. Nunca te ponemos con alguien que no conoces.",
       },
       {
         q: "¿Quién nos acompaña?",
-        a: "Un coordinador local balinés, que también juega al pádel, está con el grupo durante todo el viaje. Y con él, el equipo español de Padel Travellers, que también vive en Bali: siempre disponible y compartiendo con el grupo pista y planes durante el viaje.",
+        a: "Un coordinador de Padel Travellers, que conoce el destino y juega al pádel, va con el grupo durante todo el viaje: te recibe al aterrizar, organiza cada traslado y está para lo que necesites.",
       },
       {
         q: "¿Y las comidas y cenas?",
-        a: "No están incluidas, pero solemos comer y cenar juntos: el coordinador propone el sitio y cada uno paga lo suyo. Bali tiene muchísima oferta y a muy buen precio.",
+        a: "No están incluidas, pero solemos comer y cenar juntos: el coordinador propone el sitio y cada uno paga lo suyo. En todos nuestros destinos se come muy bien y a buen precio.",
       },
       {
         q: "¿Los días libres son realmente libres?",
-        a: "Sí. Son para que disfrutes de lo que más te apetece: Nusa Penida, quads por Ubud, Cretya, beach clubs, spa, surf… Al final el grupo siempre se acaba organizando y los planes se hacen juntos. Los opcionales se pagan aparte.",
+        a: "Sí. Son para que hagas lo que más te apetezca: una excursión, playa, beach clubs, spa, surf… Al final el grupo siempre se acaba organizando y los planes se hacen juntos. Los opcionales se pagan aparte.",
       },
       {
-        q: "¿Organizáis viajes a otros destinos?",
-        a: "Sí. En 2027 tenemos también el viaje Pádel e Indonesia: 15 días por Java, Lombok y Gili Trawangan, con salidas del 25 de julio al 8 de agosto y del 12 al 26 de septiembre. Tienes todo el itinerario en su página. Y tenemos el viaje Pádel y Filipinas: 14 días por Bohol, Moalboal y Siargao, del 4 al 17 de julio de 2027, con 6 partidos de pádel. Tienes el itinerario en su página.",
+        q: "¿Qué destinos tenéis?",
+        a: "En 2027 tenemos tres viajes: Bali (14 días, con 8 salidas de junio a octubre y una salida especial para mayores de 60), Pádel e Indonesia (15 días por Java, Lombok y Gili Trawangan, del 25 de julio al 8 de agosto y del 12 al 26 de septiembre) y Pádel y Filipinas (14 días por Bohol, Moalboal y Siargao, del 4 al 17 de julio). Cada uno tiene su página con el itinerario día a día.",
       },
     ],
   },
@@ -66,7 +66,7 @@ const groups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "¿Cómo es el pádel durante el viaje?",
-        a: "4 partidos con el grupo de 1,5 h y 2 h de clase a la semana con los entrenadores del club, en Bali Padel Academy. Las clases son en grupos de máximo 4, con los otros participantes del viaje.",
+        a: "Partidos con el grupo en parejas equilibradas, en los mejores clubs de cada destino. En Bali, además, 2 h de clase a la semana en grupos de máximo 4 jugadores. Cuántos partidos tiene cada viaje lo tienes en su página.",
       },
     ],
   },
@@ -104,19 +104,19 @@ const groups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "¿Necesito visado?",
-        a: "Los ciudadanos españoles necesitan un visado de turista de unos 30 €, que se puede sacar online en la web oficial de inmigración de Indonesia o a la llegada al aeropuerto. Si tienes otra nacionalidad, te ayudamos a comprobar los requisitos.",
+        a: "Depende del destino y de tu nacionalidad. Para Indonesia (Bali incluida), los ciudadanos españoles necesitan un visado de turista de unos 30 €, que se saca online en la web oficial de inmigración o al llegar al aeropuerto. Para Filipinas, los españoles no necesitan visado para estancias cortas. Si tienes otra nacionalidad, te ayudamos a comprobarlo.",
       },
       {
-        q: "¿Hay alguna tasa al llegar a Bali?",
-        a: "Sí. Bali cobra a los turistas extranjeros una tasa de 150.000 rupias (menos de 10 €) por persona, que se paga online o al llegar. No está incluida en el precio.",
+        q: "¿Hay alguna tasa al llegar?",
+        a: "En Bali, sí: cobra a los turistas extranjeros una tasa de 150.000 rupias (menos de 10 €) por persona, que se paga online o al llegar. No está incluida en el precio.",
       },
       {
         q: "¿Qué validez tiene que tener el pasaporte?",
-        a: "Al menos 6 meses desde la fecha de entrada en Indonesia. Compruébalo antes de comprar los vuelos.",
+        a: "Al menos 6 meses desde la fecha de entrada en el país. Compruébalo antes de comprar los vuelos.",
       },
       {
         q: "¿Hay vacunas obligatorias?",
-        a: "No hay ninguna vacuna obligatoria para entrar en Indonesia. Consulta con tu centro de salud o de vacunación internacional por si te recomiendan alguna.",
+        a: "No hay ninguna vacuna obligatoria para entrar en Indonesia ni en Filipinas. Consulta con tu centro de salud o de vacunación internacional por si te recomiendan alguna.",
       },
       {
         q: "¿Incluye los vuelos?",

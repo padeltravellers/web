@@ -36,7 +36,7 @@ export default function ContactoPage() {
             <div className="mt-10 text-center text-sm text-pt-muted">
               <span>O si prefieres ir directo: </span>
               <a
-                href={`${contact.whatsappLink}?text=${encodeURIComponent("Hola! Me interesa el viaje a Bali. ¿Me cuentas?")}`}
+                href={`${contact.whatsappLink}?text=${encodeURIComponent("Hola! Me interesan vuestros viajes de pádel. ¿Me contáis?")}`}
                 className="font-display font-semibold text-pt-green hover:underline"
               >
                 WhatsApp {contact.whatsapp}

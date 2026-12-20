@@ -13,7 +13,7 @@ export const metadata = {
   description: "Cómo reservar tu plaza paso a paso: reserva online con 100 € reembolsables, confirmación del grupo, segundo pago y pago final.",
 };
 
-const steps = bookingSteps({ salidas: "8 salidas a Bali de junio a octubre.", online: true });
+const steps = bookingSteps({ salidas: "Bali, Indonesia o Filipinas, con salidas de junio a octubre.", online: true });
 
 const cancellationRules = [
   {
@@ -113,8 +113,8 @@ export default function ReservarPage() {
                   </li>
                 </ul>
                 <p className="text-pt-cream/75 text-sm mt-7 leading-relaxed">
-                  Precio total Bali 2027: <strong className="text-white">{pricing.base}</strong> compartiendo
-                  habitación · <strong className="text-white">{pricing.solo}</strong> habitación individual.
+                  El precio total depende del destino y la fecha: Bali desde <strong className="text-white">{pricing.base}</strong> e
+                  Indonesia desde <strong className="text-white">1.675€</strong> por persona en habitación compartida. Lo tienes en la página de cada viaje.
                 </p>
               </div>
             </div>
@@ -156,7 +156,7 @@ export default function ReservarPage() {
             <div className="mt-10 text-center text-sm text-pt-muted">
               <span>O directo: </span>
               <a
-                href={`${contact.whatsappLink}?text=${encodeURIComponent("Hola! Me interesa el viaje a Bali. ¿Me cuentas?")}`}
+                href={`${contact.whatsappLink}?text=${encodeURIComponent("Hola! Me interesan vuestros viajes de pádel. ¿Me contáis?")}`}
                 className="font-display font-semibold text-pt-green hover:underline"
               >
                 WhatsApp {contact.whatsapp}
