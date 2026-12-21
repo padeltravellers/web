@@ -234,6 +234,10 @@ export default function Home() {
                   </div>
                 </div>
                 <div className={`order-1 lg:col-span-5 ${i % 2 ? "lg:order-1" : "lg:order-2"}`}>
+                  <div className="flex items-center gap-3 mb-3" aria-hidden>
+                    <span className="font-display font-semibold text-base md:text-lg tracking-[0.15em] tabular-nums text-pt-clay">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="h-px w-10 bg-pt-clay/50" />
+                  </div>
                   <h3 className="font-display font-medium text-3xl md:text-4xl leading-[1.1] text-pt-green mb-5">{p.title}</h3>
                   <p className="text-pt-muted text-lg leading-relaxed">{p.text}</p>
                 </div>
