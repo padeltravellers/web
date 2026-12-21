@@ -104,7 +104,7 @@ function tandaContinuar() {
 }
 
 function registrarTanda_(log) {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ss = SpreadsheetApp.openById(MKT_ID);
   const sh = ss.getSheetByName('Campaña tandas') || (function () {
     const s = ss.insertSheet('Campaña tandas');
     s.appendRow(['Fecha', 'Enviados', 'Errores', 'Excluidos', 'Rebotes detectados', 'Nuevos en lista', 'Pendientes', 'Cuota antes', 'Aviso']);
@@ -159,7 +159,7 @@ function ampliarLista_() {
   const head = crm.getRange(1, 1, 1, crm.getLastColumn()).getValues()[0].map(String);
   const colPub = head.indexOf(CRM_COL_PUBLICIDAD_HEADER) + 1;
   const datos = crm.getRange(2, 1, crm.getLastRow() - 1, crm.getLastColumn()).getValues();
-  const env = SpreadsheetApp.openById(SHEET_ID).getSheetByName(ENVIO_TAB);
+  const env = SpreadsheetApp.openById(MKT_ID).getSheetByName(ENVIO_TAB);
   const ya = new Set(env.getLastRow() > 1 ? env.getRange(2, 1, env.getLastRow() - 1, 1).getValues().map((r) => String(r[0]).trim().toLowerCase()) : []);
   // Si un email aparece en alguna fila excluida o con "Publicidad", se excluye entero.
   const fuera = new Set();
@@ -181,7 +181,7 @@ function ampliarLista_() {
 
 /** Busca rebotes de "dirección no existe" y los marca en el CRM (Publicidad) y en la lista. Devuelve cuántos nuevos. */
 function procesarRebotes_(lista) {
-  const env = SpreadsheetApp.openById(SHEET_ID).getSheetByName(ENVIO_TAB);
+  const env = SpreadsheetApp.openById(MKT_ID).getSheetByName(ENVIO_TAB);
   if (!env || env.getLastRow() < 2) return 0;
   const filas = env.getRange(2, 1, env.getLastRow() - 1, 4).getValues();
   const idx = {};

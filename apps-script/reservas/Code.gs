@@ -11,6 +11,8 @@
  */
 
 const SHEET_ID = '166Ba6Ap41pUus7wp102qZgBVVqVFehXLrtshSIL1ijE';
+// 2026-12-21 (Oriol): campañas, registro web, folleto y bajas viven en un Sheet aparte «Marketing PT 2027 (campañas y web)».
+const MKT_ID = '1xTii4AhCLBORwSz1yIKF4jfF1_AVyhoPlPsTd0i7xk0';
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 // ---------- entrada ----------
@@ -578,7 +580,7 @@ function registrarWeb_(evento, detalle, p) {
   try {
     let v1 = {};
     try { v1 = (JSON.parse(p.viajeros || '[]')[0]) || {}; } catch (e) {}
-    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const ss = SpreadsheetApp.openById(MKT_ID);
     let sh = ss.getSheetByName('Registro web');
     if (!sh) {
       sh = ss.insertSheet('Registro web');

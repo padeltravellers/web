@@ -41,7 +41,7 @@ function tipoDestino_(url) {
 }
 
 function datosInforme_() {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ss = SpreadsheetApp.openById(MKT_ID);
   const tz = 'Europe/Madrid';
   const esPrueba = (email) => PRUEBA_PERMITIDOS.indexOf(String(email).toLowerCase()) >= 0;
 
@@ -52,7 +52,7 @@ function datosInforme_() {
 
   // Reservas: busca la columna de email en "Viajeros".
   const reservas = new Set();
-  const vsh = ss.getSheetByName('Viajeros');
+  const vsh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Viajeros'); // Viajeros sigue en «Reservas PT 2027»
   if (vsh && vsh.getLastRow() > 1) {
     const head = vsh.getRange(1, 1, 1, vsh.getLastColumn()).getValues()[0].map((h) => String(h).toLowerCase());
     const col = head.findIndex((h) => /e-?mail|correo/.test(h));

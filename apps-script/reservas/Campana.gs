@@ -63,7 +63,7 @@ function idSeguimiento_(email) {
 }
 
 function hojaTracking_() {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ss = SpreadsheetApp.openById(MKT_ID);
   let sh = ss.getSheetByName(TRACK_TAB);
   if (!sh) {
     sh = ss.insertSheet(TRACK_TAB);
@@ -90,7 +90,7 @@ function registrarEnvio_(email, nombre) {
 
 const EVENTOS_TAB = 'Campaña eventos';
 function crearHojaEventos_() {
-  const sh = SpreadsheetApp.openById(SHEET_ID).insertSheet(EVENTOS_TAB);
+  const sh = SpreadsheetApp.openById(MKT_ID).insertSheet(EVENTOS_TAB);
   sh.appendRow(['Fecha', 'Email', 'Nombre', 'Tipo', 'Destino']);
   sh.setFrozenRows(1);
   sh.getRange(1, 1, 1, 5).setFontWeight('bold');
@@ -121,7 +121,7 @@ function registrarEvento_(id, tipo, url) {
     }
     sh.getRange(r, 10).setValue(ahora);
     // Registro de cada evento (para el informe): fecha, email, nombre, tipo, destino.
-    const ev = SpreadsheetApp.openById(SHEET_ID).getSheetByName(EVENTOS_TAB) || crearHojaEventos_();
+    const ev = SpreadsheetApp.openById(MKT_ID).getSheetByName(EVENTOS_TAB) || crearHojaEventos_();
     ev.appendRow([ahora, fila[0], fila[1], tipo === 'open' ? 'apertura' : 'click', tipo === 'open' ? '' : String(url || '').slice(0, 200)]);
   } finally {
     lock.releaseLock();
@@ -198,7 +198,7 @@ function campanaEnvio_(p) {
   const t0 = Date.now();
   const res = { ok: true, enviados: 0, errores: 0, saltados_baja: 0, pendientes: 0 };
   try {
-    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const ss = SpreadsheetApp.openById(MKT_ID);
     const sh = ss.getSheetByName(ENVIO_TAB);
     if (!sh) return json_({ ok: false, error: 'falta la pestaña ' + ENVIO_TAB });
     const bajasSh = ss.getSheetByName('Bajas publicidad');
@@ -264,7 +264,7 @@ function baja_(p) {
   }
   // Registro propio (por si el CRM no está accesible o el email no estaba en él).
   try {
-    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const ss = SpreadsheetApp.openById(MKT_ID);
     const log = ss.getSheetByName('Bajas publicidad') || ss.insertSheet('Bajas publicidad');
     if (log.getLastRow() === 0) log.appendRow(['Fecha', 'Email', 'Filas marcadas en el CRM']);
     log.appendRow([new Date(), email, marcadas]);
@@ -294,7 +294,7 @@ const FOLLETO_HEAD = ['Fecha', 'Origen', 'Dispositivo', 'App', 'Llega desde', 'I
 
 function registrarFolleto_(p) {
   const limpio = (v, n) => String(v || '').replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, n);
-  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ss = SpreadsheetApp.openById(MKT_ID);
   let sh = ss.getSheetByName(FOLLETO_TAB);
   if (!sh) {
     sh = ss.insertSheet(FOLLETO_TAB);
