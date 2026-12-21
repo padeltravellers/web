@@ -124,7 +124,8 @@ function crearReserva_(p) {
     const e = edad_(viajeros[i].nacimiento, salida.inicio);
     // 2026-12-20 (Oriol): «Viaje +60» (BALI-60), mismo viaje que el 6 pero solo para mayores de 60.
     const r60 = String(salida.viaje) === '+60';
-    if (r60 ? e < 60 : (e < EDAD_MIN || e > EDAD_MAX)) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
+    // 2026-12-22 (Oriol): se anuncia +60, pero la reserva online acepta desde 55.
+    if (r60 ? e < 55 : (e < EDAD_MIN || e > EDAD_MAX)) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
   }
   if (salida.libres < pax) return { ok: false, error: 'completo', libres: salida.libres };
 
