@@ -27,7 +27,7 @@ export const departures2027: Departure[] = [
   // 2026-12-20 (Oriol): «Viaje +60» — el mismo viaje 6 (fechas, precio, todo), solo para mayores de 60. Código BALI-60.
   { n: 60, label: "+60", ageMin: 60, ageMax: 100, start: "2027-08-29", end: "2027-09-11", range: "29 agosto – 11 septiembre", month: "Septiembre", photo: "/photos/bali/taman-ayun/1.jpg" },
   { n: 7, start: "2027-09-12", end: "2027-09-25", range: "12 – 25 septiembre", month: "Septiembre", photo: "/photos/bali/surf/1.jpg" },
-  { n: 8, start: "2027-09-26", end: "2027-10-10", range: "26 septiembre – 10 octubre", month: "Octubre", photo: "/photos/bali/partidos/1.jpg" },
+  { n: 8, start: "2027-09-26", end: "2027-10-09", range: "26 septiembre – 9 octubre", month: "Octubre", photo: "/photos/bali/partidos/1.jpg" },
 ];
 
 export const rooms = {

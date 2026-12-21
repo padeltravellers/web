@@ -19,7 +19,7 @@ export const baliFaqs: Faq[] = [
   },
   {
     q: "¿Cuánto cuesta y cuándo son las salidas en 2027?",
-    a: "1.490 € por persona en habitación compartida y 1.725 € en habitación individual. Hay 8 salidas de 14 días entre el 20 de junio y el 10 de octubre de 2027, una cada dos semanas.",
+    a: "1.490 € por persona en habitación compartida y 1.725 € en habitación individual. Hay 8 salidas de 14 días entre el 20 de junio y el 9 de octubre de 2027, una cada dos semanas.",
   },
   {
     q: "¿Puedo ir solo o sola?",

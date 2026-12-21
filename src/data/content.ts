@@ -55,7 +55,7 @@ export const trips2027 = [
   // 2026-12-20 (Oriol): el mismo viaje 6, solo para mayores de 60 (Sheet BALI-60).
   { n: 60, label: "+60", note: "para mayores de 60 años", range: "29 agosto – 11 septiembre", month: "Septiembre" },
   { n: 7, range: "12 – 25 septiembre", month: "Septiembre" },
-  { n: 8, range: "26 septiembre – 10 octubre", month: "Octubre" },
+  { n: 8, range: "26 septiembre – 9 octubre", month: "Octubre" },
 ];
 
 export const baliExperiences = [
