@@ -252,7 +252,7 @@ export default function Home() {
             <div className="text-center mb-12 lg:mb-16">
               <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/80">Cómo reservar</span>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 leading-[1.05]">
-                De la idea a la pista, <span className="accent text-pt-cream">en cuatro pasos</span>
+                Reserva tu plaza, <span className="accent text-pt-cream">en cuatro pasos</span>
               </h2>
             </div>
             <ol className="relative grid md:grid-cols-4 gap-8 md:gap-6">

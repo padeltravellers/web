@@ -206,7 +206,7 @@ function crearReserva_(p) {
       BIC: cfg.bic || 'Se indica en el email de confirmación',
       CONCEPTO: id + ' · ' + nombreCompleto + ' · ' + salida.destino + ' 2027 Viaje ' + salida.viaje,
       ACEPTACION: Utilities.formatDate(ahora, 'Europe/Madrid', 'dd/MM/yyyy HH:mm') + ' (hora de España), en padeltravellers.com' + (pax === 2 && i === 1 ? ', reserva hecha junto a ' + nombres[0] : ''),
-    }, id + ' · ' + salida.codigo + ' · ' + nombreCompleto, carpetaViaje_(cfg, salida), plantillaDe_(cfg, salida));
+    }, id + ' · ' + salida.codigo + ' · ' + nombreCompleto, carpetaViajero_(carpetaViaje_(cfg, salida), id, nombreCompleto), plantillaDe_(cfg, salida));
 
     const values = {
       'ID': id,
@@ -310,6 +310,23 @@ function carpetaViaje_(cfg, salida) {
   } catch (e) {
     console.error('carpetaViaje_ ' + salida.codigo + ': ' + e);
     return null;
+  }
+}
+
+// 2026-12-21 (Oriol): dentro de cada viaje, una carpeta por viajero («PT27-012 · Nombre Apellidos»)
+// para el contrato y, más adelante, el seguro. Si ya existe una que empieza por el ID, se reutiliza.
+function carpetaViajero_(viaje, id, nombreCompleto) {
+  if (!viaje) return null;
+  try {
+    const it = viaje.getFolders();
+    while (it.hasNext()) {
+      const f = it.next();
+      if (f.getName().indexOf(id + ' ') === 0) return f;
+    }
+    return viaje.createFolder(id + ' · ' + nombreCompleto);
+  } catch (e) {
+    console.error('carpetaViajero_ ' + id + ': ' + e);
+    return viaje;
   }
 }
 
