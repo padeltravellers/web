@@ -127,6 +127,8 @@ function crearReserva_(p) {
     // 2026-12-22 (Oriol): se anuncia +60, pero la reserva online acepta desde 55.
     if (r60 ? e < 55 : (e < EDAD_MIN || e > (EDAD_MAX_TEMPORAL[salida.codigo] || EDAD_MAX))) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
   }
+  // 2026-12-22 (seguridad): máximo 3 reservas por email y 20 en total cada hora; un robot no puede agotar las plazas.
+  if (!cupo_('email:' + String(viajeros[0].email).trim().toLowerCase(), 3, 3600) || !cupo_('reservas', 20, 3600)) return { ok: false, error: 'ocupado' };
   if (salida.libres < pax) return { ok: false, error: 'completo', libres: salida.libres };
 
   // 2026-12-09: precio por salida (columnas M y N de «Salidas», p. ej. Indonesia cambia según la fecha); si están vacías, el de Config.
@@ -269,7 +271,7 @@ function escribirFila_(sh, header, rowIndex, values) {
   const norm = (s) => String(s).normalize('NFC').trim();
   const byKey = {};
   Object.keys(values).forEach((k) => { byKey[norm(k)] = values[k]; });
-  const row = header.map((h) => (byKey.hasOwnProperty(norm(h)) ? byKey[norm(h)] : ''));
+  const row = header.map((h) => (byKey.hasOwnProperty(norm(h)) ? celda_(byKey[norm(h)]) : ''));
   const pIdx = header.map(norm).indexOf('Pendiente');
   if (pIdx < 0) {
     sh.getRange(rowIndex, 1, 1, row.length).setValues([row]);
@@ -612,9 +614,9 @@ function registrarWeb_(evento, detalle, p) {
       sh.setFrozenRows(1);
     }
     if (sh.getLastRow() > 20000) return; // tope de seguridad
-    sh.appendRow([new Date(), evento, String(detalle || '').slice(0, 1500), clean_(p.sesion || p.sid), clean_(p.salida), clean_(p.habitacion),
-      clean_((v1.nombre || '') + ' ' + (v1.apellidos || '')), clean_(v1.email), "'" + clean_(v1.telefono), clean_(v1.nacionalidad),
-      clean_(p.pagina), clean_(p.ua)]);
+    sh.appendRow([new Date(), celda_(evento), celda_(String(detalle || '').slice(0, 1500)), celda_(clean_(p.sesion || p.sid)), celda_(clean_(p.salida)), celda_(clean_(p.habitacion)),
+      celda_(clean_((v1.nombre || '') + ' ' + (v1.apellidos || ''))), celda_(clean_(v1.email)), "'" + clean_(v1.telefono), celda_(clean_(v1.nacionalidad)),
+      celda_(clean_(p.pagina)), celda_(clean_(p.ua))]);
   } catch (e) {
     console.error('No se pudo escribir en Registro web: ' + e);
   }
@@ -624,6 +626,7 @@ function registrarWeb_(evento, detalle, p) {
 function registrarRechazo_(r, p) {
   const motivo = (r.error || 'motivo desconocido') + (r.viajero ? ' (viajero ' + r.viajero + ')' : '') + (r.campos ? ' · campos: ' + r.campos.join(', ') : '') + (r.libres !== undefined ? ' · libres: ' + r.libres : '');
   registrarWeb_('rechazada', motivo, p);
+  if (!cupo_('aviso-rechazo', 15, 3600)) return; // no gastar la cuota de correo si alguien insiste
   try {
     let v1 = {};
     try { v1 = (JSON.parse(p.viajeros || '[]')[0]) || {}; } catch (e) {}
@@ -637,11 +640,21 @@ function registrarRechazo_(r, p) {
   }
 }
 
+/** Datos de la reserva para el correo de aviso, sin número de documento ni salud. */
+function sinSensibles_(p) {
+  const o = Object.assign({}, p);
+  try {
+    o.viajeros = JSON.parse(p.viajeros || '[]').map((v) => Object.assign({}, v, { docNumero: '(oculto)', salud: v.salud ? '(oculto)' : '' }));
+  } catch (e) { o.viajeros = '(ilegible)'; }
+  return JSON.stringify(o, null, 2);
+}
+
 function notificarError_(err, p) {
+  if (!cupo_('aviso-error', 15, 3600)) return;
   try {
     const cfg = config_();
     MailApp.sendEmail(cfg.copia_a || Session.getEffectiveUser().getEmail(), '⚠️ Error en reserva web',
-      'Error: ' + err + '\n\nDatos recibidos:\n' + JSON.stringify(p, null, 2));
+      'Error: ' + err + '\n\nDatos recibidos (sin documento ni salud):\n' + sinSensibles_(p));
   } catch (e) {
     console.error('No se pudo notificar el error: ' + e);
   }
@@ -655,6 +668,19 @@ function json_(o) {
 function num_(v) { const n = Number(String(v).replace(/[^\d.-]/g, '')); return isNaN(n) ? 0 : n; }
 /** Para el Sheet: un "+34 600…" se interpretaría como fórmula (#ERROR!). El apóstrofo lo fuerza a texto y no se ve. */
 function texto_(v) { const t = clean_(v); return t ? "'" + t : ''; }
+/** 2026-12-22 (seguridad): lo que escribe un visitante nunca puede entrar en el Sheet como fórmula («=IMPORTXML(…)» podría
+ * mandar fuera los datos de los viajeros). Un texto que empieza por = + - @ se guarda como texto; el apóstrofo no se ve. */
+function celda_(v) { return typeof v === 'string' && /^\s*[=+\-@]/.test(v) ? "'" + v : v; }
+/** 2026-12-22 (seguridad): true mientras no se pase de `max` usos de `clave` en `seg` segundos (robots que llenen plazas o gasten correos). */
+function cupo_(clave, max, seg) {
+  try {
+    const c = CacheService.getScriptCache();
+    const k = 'cupo:' + String(clave).slice(0, 200);
+    const n = Number(c.get(k) || 0) + 1;
+    c.put(k, String(n), seg);
+    return n <= max;
+  } catch (e) { return true; } // si la caché falla, nunca se pierde una reserva
+}
 function clean_(v) { return String(v || '').replace(/\s+/g, ' ').trim().slice(0, 300); }
 function esc_(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function eur_(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }

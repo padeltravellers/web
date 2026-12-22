@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LeadForm from "@/components/LeadForm";
 import { contact } from "@/data/content";
 
-export const metadata = {
-  alternates: { canonical: "/contacto/" },
+export const metadata = pageMeta({
+  path: "/contacto/",
   title: "Contacto",
-  description: "Escríbenos y te ayudamos. Resolvemos cualquier duda sobre los viajes a Bali, Indonesia y Filipinas.",
-};
+  description:
+    "Escríbenos y te ayudamos. Resolvemos cualquier duda sobre los viajes de pádel en grupo a Bali, Indonesia y Filipinas.",
+});
 
 export default function ContactoPage() {
   return (

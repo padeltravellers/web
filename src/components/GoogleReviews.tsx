@@ -1,16 +1,17 @@
 "use client";
 import { useRef } from "react";
+import { GOOGLE_COUNT } from "@/data/reviews";
 
 const REVIEWS = [
-  { name: "Sandra Garcia", badge: "Local Guide", meta: "169 reseñas", when: "hace 3 meses", color: "#0E3B2D",
+  { name: "Sandra Garcia", badge: "Local Guide", meta: "169 reseñas", color: "#0E3B2D",
     text: "Si te gusta el pádel y viajar, esto es otro nivel. Entrenas, juegas partidos… y al mismo tiempo estás en Bali, comiendo increíble, viendo atardeceres y compartiendo la experiencia con un grupo brutal. Organización de 10!! Gracias Miriam y Oriol 🙏 100% recomendado." },
-  { name: "Eva Lopez", badge: null, meta: "13 reseñas · 4 fotos", when: "hace 6 meses", color: "#B45309",
+  { name: "Eva Lopez", badge: null, meta: "13 reseñas · 4 fotos", color: "#B45309",
     text: "Mejor experiencia en años, se creó otra familia, la familia Pádel Travellers. Miriam y Oriol diez sobre diez. Divertidos, atentos, súper amables, fue genial genial. Top ten." },
-  { name: "Soledad Valverde", badge: "Local Guide", meta: "18 reseñas", when: "hace 6 meses", color: "#1a5841",
+  { name: "Soledad Valverde", badge: "Local Guide", meta: "18 reseñas", color: "#1a5841",
     text: "¡Una experiencia increíble en Bali! El viaje en grupo fue espectacular: combinamos turismo, relax y pádel, y no pudo salir mejor. Destacable la dedicación detrás de cada detalle de Oriol y Miriam, unos auténticos cracks: siempre atentos, flexibles y dispuestos a adaptarse. Un planazo todo el viaje, y además conocí personas estupendas. Sin duda repetiría mil destinos más con ellos. ¡Recomendadísimo!" },
-  { name: "Mar Cosp Pons", badge: "Local Guide", meta: "22 reseñas", when: "hace 6 meses", color: "#0E3B2D",
+  { name: "Mar Cosp Pons", badge: "Local Guide", meta: "22 reseñas", color: "#0E3B2D",
     text: "¡Uno de los mejores viajes de mi vida! Compartir experiencias con gente nueva, conocer un país nuevo y mucho pádel. Está todo organizado meticulosamente para que funcione sin ningún fallo. Recomiendo este viaje 100%, Bali + Pádel, gran combinación 😊" },
-  { name: "Laia", badge: null, meta: "3 reseñas · 7 fotos", when: "hace 6 meses", color: "#B45309",
+  { name: "Laia", badge: null, meta: "3 reseñas · 7 fotos", color: "#B45309",
     text: "Dos semanas en Bali que se sintieron como un sueño 🌴✨ El viaje, con el pádel como punto de unión, nos regaló un grupo increíble y momentos que recordaré siempre. Entre templos, arrozales, cascadas y risas infinitas, descubrimos una isla mágica. Nuestro coordinador fue clave: siempre atento y positivo. Vuelvo con el corazón lleno, nuevos amigos y ganas locas de repetir 💚 Terima kasih!" },
 ];
 
@@ -53,7 +54,7 @@ export function RatingSummary() {
           <span className="font-display font-bold text-2xl text-pt-ink">5,0</span>
           <Stars />
         </div>
-        <span className="text-xs text-black/50">Excelente · Reseñas verificadas en Google</span>
+        <span className="text-xs text-black/50">{GOOGLE_COUNT} reseñas en Google</span>
       </div>
     </a>
   );
@@ -98,7 +99,6 @@ export default function GoogleReviews() {
             </div>
             <div className="flex items-center gap-2 mt-3">
               <Stars />
-              <span className="text-xs text-black/40">{r.when}</span>
             </div>
             <p className="mt-2.5 text-[14px] leading-relaxed text-pt-ink/80 line-clamp-4 overflow-hidden">{r.text}</p>
             <a href="https://maps.app.goo.gl/VKFUsVDmY8sWB2DU7" target="_blank" rel="noreferrer"

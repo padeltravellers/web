@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -7,11 +8,13 @@ import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { destinations } from "@/data/destinations";
 
-export const metadata = {
-  title: { absolute: "Viajes de pádel en grupo a Bali, Indonesia y Filipinas 2027 · Padel Travellers" },
+export const metadata = pageMeta({
+  path: "/",
+  title: "Viajes de pádel en grupo a Bali, Indonesia y Filipinas 2027",
   description:
-    "Viajes de pádel en grupo a Bali, Indonesia y Filipinas en 2027. Pádel con partidos por niveles, cultura y aventura, alojamiento privado y coordinador con el grupo todo el viaje. Ven solo o acompañado.",
-};
+    "Viajes de pádel en grupo a Bali, Indonesia y Filipinas en 2027, desde 1.490 €. Partidos por niveles, cultura y aventura. Ven solo o acompañado.",
+  absolute: true,
+});
 
 const heroSlides = [
   { src: "/photos/hero/1-piscina.jpg", alt: "Piscina del club sobre los arrozales" },
@@ -22,6 +25,20 @@ const heroSlides = [
   { src: "/photos/hero/5-grupo-padel.jpg", alt: "Grupo de pádel", position: "50% 80%" },
   { src: "/photos/hero/3-sunset.jpg", alt: "Atardecer en la costa de Bali" },
 ];
+
+// Texto de cada foto para Google Imágenes y lectores de pantalla.
+const PHOTO_ALT: Record<string, string> = {
+  "/photos/indonesia/padel/la-reunion-pistas.jpg": "Pistas de pádel de Padel La Reunion, en Lombok (Indonesia)",
+  "/photos/bali/partidos/2.jpg": "Partido de pádel del grupo en Bali",
+  "/photos/villa/1.jpg": "Alojamiento del viaje de pádel a Bali",
+  "/photos/filipinas/hoteles/coco-del-rey-piscina.jpg": "Piscina del hotel del viaje de pádel a Filipinas",
+  "/photos/filipinas/2026/osmena-peak.jpg": "Mirador de Osmeña Peak, en Cebú (Filipinas)",
+  "/photos/bali/amed/3.jpg": "Costa de Amed, en el este de Bali",
+  "/photos/filipinas/2026/intro-kawasan.jpg": "Cascadas de Kawasan, en Cebú (Filipinas)",
+  "/photos/bali/ubud/1.jpg": "Ubud, en el centro de Bali",
+  "/photos/bali/surf/1.jpg": "Clase de surf en Bali",
+  "/photos/extra/comida/acai-bowl-siargao.jpg": "Desayuno en Siargao (Filipinas)",
+};
 
 const ptStats = [
   { value: "4", label: "Años organizando", suffix: "" },
@@ -227,9 +244,9 @@ export default function Home() {
                     <div className="group relative col-span-3 row-span-2 rounded-3xl overflow-hidden">
                       <Img src={p.photos[0]} alt={p.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:1024px) 60vw, 35vw" />
                     </div>
-                    {p.photos.slice(1).map((ph) => (
+                    {p.photos.slice(1).map((ph, k) => (
                       <div key={ph} className="group relative col-span-2 rounded-3xl overflow-hidden">
-                        <Img src={ph} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:1024px) 40vw, 22vw" />
+                        <Img src={ph} alt={PHOTO_ALT[ph] ?? `${p.title} (foto ${k + 2})`} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:1024px) 40vw, 22vw" />
                       </div>
                     ))}
                   </div>

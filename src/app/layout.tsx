@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Jost, Inter, Petit_Formal_Script } from "next/font/google";
 import CookieConsent from "@/components/CookieConsent";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { GOOGLE_URL, TRIPADVISOR_URL, googleRatingLd } from "@/data/reviews";
 import "./globals.css";
 
 const jost = Jost({
@@ -66,6 +67,7 @@ export const metadata: Metadata = {
     description: "Pádel, cultura y aventura. Bali, Indonesia y Filipinas 2027.",
     images: [SITE_OG],
   },
+  referrer: "strict-origin-when-cross-origin",
   robots: {
     index: true,
     follow: true,
@@ -81,6 +83,10 @@ export const metadata: Metadata = {
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
+  "@id": `${SITE_URL}/#organization`,
+  foundingDate: "2023",
+  slogan: "Viajes de pádel en grupo, solo o acompañado",
+  knowsAbout: ["Viajes de pádel en grupo", "Pádel en Bali", "Pádel en Indonesia", "Pádel en Filipinas"],
   name: "Padel Travellers",
   url: SITE_URL,
   logo: `${SITE_URL}/logos/monogram.png`,
@@ -93,14 +99,22 @@ const orgJsonLd = {
   areaServed: ["ES", "AD", "ID", "PH"],
   sameAs: [
     "https://instagram.com/padeltravellers",
-    "https://maps.app.goo.gl/VKFUsVDmY8sWB2DU7",
+    GOOGLE_URL,
+    TRIPADVISOR_URL,
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "5",
-    bestRating: "5",
-  },
+  aggregateRating: googleRatingLd,
+};
+
+// Nombre del sitio en Google.
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: "Padel Travellers",
+  alternateName: ["PadelTravellers", "Pádel Travellers"],
+  inLanguage: "es",
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
 export default function RootLayout({
@@ -114,7 +128,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, siteJsonLd]) }}
         />
         {/* Google Analytics 4 + Meta Pixel con consentimiento (2026-11-19). Sin aceptar cookies:
             GA en Consent Mode (sin cookies) y el píxel de Meta ni se carga. Ver src/lib/track.ts */}

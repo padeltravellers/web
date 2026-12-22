@@ -1,14 +1,16 @@
+import { pageMeta } from "@/lib/seo";
 import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { contact } from "@/data/content";
 
-export const metadata = {
-  alternates: { canonical: "/sobre/" },
-  title: "Sobre nosotros",
-  description: "Quiénes somos, cómo nació Padel Travellers y qué nos diferencia. Un equipo pequeño, con raíces en España, que organiza viajes de pádel en grupo a Bali, Indonesia y Filipinas.",
-};
+export const metadata = pageMeta({
+  path: "/sobre/",
+  title: "Quiénes somos",
+  description:
+    "Quiénes somos y qué nos diferencia: un equipo pequeño, con raíces en España, que organiza viajes de pádel en grupo a Bali, Indonesia y Filipinas desde 2023.",
+});
 
 const principles = [
   {

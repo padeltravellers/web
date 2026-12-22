@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { contact } from "@/data/content";
 
-export const metadata = {
-  alternates: { canonical: "/preguntas/" },
-  title: "Preguntas frecuentes",
-  description: "Qué incluye el viaje, cómo se reserva y se paga, cancelaciones, nivel de pádel, habitaciones, vuelos, seguro, visado y pasaporte.",
-};
+export const metadata = pageMeta({
+  path: "/preguntas/",
+  title: "Preguntas frecuentes sobre los viajes de pádel",
+  description:
+    "Qué incluye el viaje, cómo se reserva y se paga, cancelaciones, nivel de pádel, habitaciones, vuelos, seguro, visado y pasaporte.",
+});
 
 type Faq = { q: string; a: string };
 

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -33,15 +34,15 @@ const heroSlides = [
 const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(msg)}`;
 const WA_INFO = wa("Hola! Me interesa el viaje Pádel y Filipinas 2027 (4-17 julio). ¿Me contáis más?");
 
-export const metadata = {
-  alternates: { canonical: "/filipinas/" },
-  title: "Viaje de pádel a Filipinas en grupo 2027 · 14 días",
+export const metadata = pageMeta({
+  path: "/filipinas/",
+  title: "Viaje de pádel a Filipinas en grupo 2027, 14 días",
   description:
-    "Pádel y Filipinas 2027: 14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio. 6 partidos de pádel, snorkel con sardinas, Kawasan Falls e island hopping.",
-  openGraph: {
-    images: [{ url: "https://padeltravellers.com/og/filipinas.jpg", width: 1200, height: 630, alt: "Costa de Siargao — viaje Pádel y Filipinas 2027" }],
-  },
-};
+    "14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio de 2027: 6 partidos de pádel, snorkel, cascadas e islas. Desde 1.850 €.",
+  image: "/og/filipinas.jpg",
+  imageAlt: "Costa de Siargao, viaje Pádel y Filipinas 2027",
+  absolute: true,
+});
 
 function SpotCard({ e }: { e: Experience }) {
   return (

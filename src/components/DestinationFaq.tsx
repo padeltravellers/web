@@ -36,7 +36,7 @@ export default function DestinationFaq({ title, faqs, trip }: { title: string; f
         "@type": "ItemList",
         itemListElement: trip.places.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Place", name: p } })),
       },
-      provider: { "@type": "TravelAgency", name: "Padel Travellers", url: SITE },
+      provider: { "@id": `${SITE}/#organization` },
       ...(trip.offers?.length
         ? {
             offers: trip.offers.map((o) => ({
@@ -46,11 +46,32 @@ export default function DestinationFaq({ title, faqs, trip }: { title: string; f
               priceCurrency: "EUR",
               url,
               availability: "https://schema.org/InStock",
-              ...(o.validFrom ? { availabilityStarts: o.validFrom } : {}),
             })),
           }
         : {}),
     },
+    // Precio visible en Google. Bali lleva su propia ficha (con las reseñas) en su página.
+    ...(trip.slug !== "bali" && trip.offers?.length
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: trip.name,
+            description: trip.description,
+            image: `${SITE}${trip.image}`,
+            brand: { "@type": "Brand", name: "Padel Travellers" },
+            offers: {
+              "@type": "AggregateOffer",
+              lowPrice: Math.min(...trip.offers.map((o) => o.price)),
+              highPrice: Math.max(...trip.offers.map((o) => o.price)),
+              offerCount: trip.offers.length,
+              priceCurrency: "EUR",
+              availability: "https://schema.org/InStock",
+              url,
+            },
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",

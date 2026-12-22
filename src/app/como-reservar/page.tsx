@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Img from "@/components/Img";
 import Header from "@/components/Header";
@@ -7,11 +8,12 @@ import BookingSteps from "@/components/BookingSteps";
 import { contact, pricing } from "@/data/content";
 import { destinations } from "@/data/destinations";
 
-export const metadata = {
-  alternates: { canonical: "/como-reservar/" },
-  title: "Cómo reservar",
-  description: "Cómo reservar tu plaza paso a paso: reserva online con 100 € reembolsables, confirmación del grupo, segundo pago y pago final.",
-};
+export const metadata = pageMeta({
+  path: "/como-reservar/",
+  title: "Cómo reservar tu viaje de pádel",
+  description:
+    "Cómo reservar tu plaza paso a paso: reserva online con 100 € reembolsables, confirmación del grupo, segundo pago y pago final.",
+});
 
 const cancellationRules = [
   {

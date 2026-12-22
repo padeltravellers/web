@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -33,15 +34,15 @@ const heroSlides = [
 const wa = (msg: string) => `${contact.whatsappLink}?text=${encodeURIComponent(msg)}`;
 const WA_INFO = wa("Hola! Me interesa el viaje Pádel e Indonesia 2027 (Java, Lombok y Gili Trawangan). ¿Me contáis más?");
 
-export const metadata = {
-  alternates: { canonical: "/indonesia/" },
-  title: "Viaje de pádel a Indonesia en grupo 2027 · 15 días",
+export const metadata = pageMeta({
+  path: "/indonesia/",
+  title: "Viaje de pádel a Indonesia en grupo 2027, 15 días",
   description:
-    "Pádel e Indonesia 2027: 15 días en grupo por Java, Lombok y Gili Trawangan. Borobudur, el amanecer en el Bromo, playas, cascadas y 5 partidos de pádel. Salidas en julio y septiembre.",
-  openGraph: {
-    images: [{ url: "https://padeltravellers.com/og/indonesia.jpg", width: 1200, height: 630, alt: "Volcán Bromo al amanecer — viaje Pádel e Indonesia 2027" }],
-  },
-};
+    "15 días en grupo por Java, Lombok y Gili Trawangan: Borobudur, amanecer en el Bromo, playas y 5 partidos de pádel. Julio y septiembre de 2027, desde 1.675 €.",
+  image: "/og/indonesia.jpg",
+  imageAlt: "Volcán Bromo al amanecer, viaje Pádel e Indonesia 2027",
+  absolute: true,
+});
 
 function SpotCard({ e }: { e: Experience }) {
   return (

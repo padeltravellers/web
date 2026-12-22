@@ -8,7 +8,7 @@ const ENDPOINT =
   process.env.NEXT_PUBLIC_LEAD_FORM_URL ||
   "https://script.google.com/macros/s/AKfycbyDoTntTQ9VVzWzSac6C7dxRHGIAyXtElrKRotFHhSvFsL2_wn6fpXnPle486W2fRnb/exec";
 
-const PDF_URL = asset("/programa-bali-2026.pdf");
+const PDF_URL = asset("/programa-bali-2027.pdf");
 
 export default function LeadForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");

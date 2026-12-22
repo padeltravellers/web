@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -11,6 +12,7 @@ import TripCards from "@/components/TripCards";
 import BookingSteps from "@/components/BookingSteps";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
+import { googleRatingLd } from "@/data/reviews";
 import { getDestination, Experience } from "@/data/destinations";
 
 
@@ -37,15 +39,15 @@ const GROUP_LABEL = {
   actividades:  { title: "Actividades", kicker: "Y más aventura" },
 };
 
-export const metadata = {
-  alternates: { canonical: "/bali/" },
-  title: "Viaje de pádel a Bali en grupo 2027 · 14 días desde 1.490 €",
+export const metadata = pageMeta({
+  path: "/bali/",
+  title: "Viaje de pádel a Bali en grupo 2027, desde 1.490 €",
   description:
-    "14 días en Bali. Pádel en BPA, alojamiento privado con desayuno, cultura, surf y aventura. 8 salidas en 2027, desde 1.490€. Itinerario completo día a día.",
-  openGraph: {
-    images: [{ url: "https://padeltravellers.com/og/bali.jpg", width: 1200, height: 630, alt: "Bali con Padel Travellers — piscina del club sobre los arrozales" }],
-  },
-};
+    "14 días de pádel en Bali: 4 partidos, clases en BPA, hotel con desayuno, templos, surf y playas. 8 salidas de junio a octubre de 2027, desde 1.490 €.",
+  image: "/og/bali.jpg",
+  imageAlt: "Bali con Padel Travellers: piscina del club sobre los arrozales",
+  absolute: true,
+});
 
 function ExperienceCard({ e }: { e: Experience }) {
   return (
@@ -72,7 +74,7 @@ const productJsonLd = {
   "@type": "Product",
   name: "Viaje Padel y Bali 2027",
   description:
-    "14 días en Bali combinando pádel en Bali Padel Academy con cultura, surf y aventura. Alojamiento privado con desayuno, coordinador local balinés, 8 salidas en 2027.",
+    "14 días en Bali combinando pádel en Bali Padel Academy con cultura, surf y aventura. Alojamiento privado con desayuno, coordinador de Padel Travellers todo el viaje y 8 salidas en 2027.",
   image: "https://padeltravellers.com/og/bali.jpg",
   brand: { "@type": "Brand", name: "Padel Travellers" },
   offers: {
@@ -81,15 +83,9 @@ const productJsonLd = {
     priceCurrency: "EUR",
     availability: "https://schema.org/InStock",
     url: `https://padeltravellers.com/bali/`,
-    validFrom: "2027-01-01",
     priceValidUntil: "2027-06-20",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "5",
-    bestRating: "5",
-  },
+  aggregateRating: googleRatingLd,
 };
 
 export default function BaliPage() {

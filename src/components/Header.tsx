@@ -62,11 +62,11 @@ export default function Header({ transparent = false }: { transparent?: boolean 
               width={703}
               height={232}
               priority
-              className={`object-contain w-auto transition-all duration-300 ${scrolled ? "h-10 lg:h-12" : "h-12 md:h-14 lg:h-[72px]"} ${light ? "brightness-0 invert" : ""}`}
+              className={`object-contain w-auto transition-all duration-300 ${scrolled ? "h-10 lg:h-12" : "h-12 md:h-14 xl:h-[72px]"} ${light ? "brightness-0 invert" : ""}`}
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-10 text-lg font-display font-semibold">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8 2xl:gap-10 text-base xl:text-lg font-display font-semibold whitespace-nowrap">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="hover:opacity-70 transition">
                 {n.label}
@@ -75,7 +75,7 @@ export default function Header({ transparent = false }: { transparent?: boolean 
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden md:block">
+            <div className="hidden md:block lg:hidden xl:block">
               <SocialIcons tone={light ? "light" : "dark"} size={scrolled ? "sm" : "md"} />
             </div>
             <Link

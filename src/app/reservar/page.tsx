@@ -1,14 +1,16 @@
+import { pageMeta } from "@/lib/seo";
 import Img from "@/components/Img";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
 import BookingFlow from "@/components/booking/BookingFlow";
 
-export const metadata = {
-  alternates: { canonical: "/reservar/" },
-  title: "Reserva tu plaza · 2027",
-  description: "Reserva online tu plaza en los viajes de pádel 2027 a Bali, Indonesia y Filipinas con 100 € reembolsables hasta que se confirma el grupo.",
-};
+export const metadata = pageMeta({
+  path: "/reservar/",
+  title: "Reserva tu viaje de pádel 2027",
+  description:
+    "Reserva online tu plaza en los viajes de pádel 2027 a Bali, Indonesia y Filipinas con 100 € reembolsables hasta que se confirma el grupo.",
+});
 
 export default function ReservarPage() {
   return (

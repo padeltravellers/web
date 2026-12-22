@@ -100,7 +100,7 @@ export const bookingDests: Record<string, BookingDest> = {
       ["🛕", "Borobudur, Prambanan y el amanecer en el Bromo"],
       ["🏝", "Playas, cascadas y Secret Gili en Lombok"],
       ["🚐", "Van privada, jeep en el Bromo y todos los traslados"],
-      ["🧭", "Coordinador español de Padel Travellers todo el viaje"],
+      ["🧭", "Coordinador de Padel Travellers todo el viaje"],
     ],
     notIncluded: "No incluye vuelos internacionales, los vuelos internos Yakarta – Yogyakarta y Surabaya – Lombok, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).",
     conditionsHref: "/condiciones-de-contratacion/indonesia/",
