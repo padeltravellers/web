@@ -53,6 +53,11 @@ export const indonesiaDepartures: Departure[] = [
   { n: 2, start: "2027-09-12", end: "2027-09-26", range: "12 – 26 septiembre", month: "Septiembre", photo: "/photos/indonesia/ruta/gili-aerea.jpg", prices: { compartida: 1675, individual: 1975 } },
 ];
 
+// 2026-12-22 (Oriol): reserva online abierta también para Filipinas.
+export const filipinasDepartures: Departure[] = [
+  { n: 1, start: "2027-07-04", end: "2027-07-17", range: "4 – 17 julio", month: "Julio", photo: "/photos/filipinas/2026/siargao-costa.jpg", prices: { compartida: 1850, individual: 2275 } },
+];
+
 export type BookingDest = {
   slug: string;
   name: string;
@@ -97,6 +102,22 @@ export const bookingDests: Record<string, BookingDest> = {
     ],
     notIncluded: "No incluye vuelos internacionales, los vuelos internos Yakarta – Yogyakarta y Surabaya – Lombok, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).",
     conditionsHref: "/condiciones-de-contratacion/indonesia/",
+  },
+  filipinas: {
+    slug: "filipinas",
+    name: "Filipinas",
+    prefix: "FIL",
+    departures: filipinasDepartures,
+    includes: [
+      ["🏨", "13 noches en habitación privada"],
+      ["🎾", "6 partidos: 2 en Bohol y 4 en Siargao"],
+      ["🏝", "Balicasag, island hopping y Sugba Lagoon"],
+      ["🤿", "Sardinas, tortugas y barranquismo en Kawasan"],
+      ["⛴", "Traslados de la ruta y todos los ferrys"],
+      ["🧭", "Coordinador de Padel Travellers todo el viaje"],
+    ],
+    notIncluded: "No incluye vuelos internacionales, los vuelos internos Manila – Bohol, Cebú – Siargao y Siargao – Cebú, desayunos, comidas y cenas, ni el seguro (obligatorio, con pádel y actividades).",
+    conditionsHref: "/condiciones-de-contratacion/filipinas/",
   },
 };
 

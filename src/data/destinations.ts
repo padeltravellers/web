@@ -628,7 +628,7 @@ export const destinations: Destination[] = [
   {
     slug: "filipinas",
     name: "Filipinas",
-    status: "info",
+    status: "open", // 22-dic-2026 (Oriol): reserva online abierta
     shortPitch: "14 días por Bohol, Moalboal y Siargao: islas, snorkel, pádel y aventura.",
     cardTagline: "Pádel · Bohol · Moalboal · Siargao",
     description:

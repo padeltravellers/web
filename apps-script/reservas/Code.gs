@@ -158,7 +158,10 @@ function crearReserva_(p) {
     // 2026-12-14 (Oriol): Indonesia empieza en Yakarta (1 noche en el FM7 Resort Hotel, con desayuno): 15 días / 14 noches.
     const hoteles = /^IND-/.test(String(salida.codigo))
       ? 'Alojamiento durante 14 noches en hotel: 12 noches con desayuno (Yakarta, Yogyakarta, Bromo, Surabaya y Lombok) y 2 noches en Gili Trawangan sin desayuno (el hotel de Gili Trawangan no lo incluye)'
-      : 'Alojamiento durante 13 noches en hotel con desayuno';
+      // 2026-12-22 (Oriol): Filipinas (FIL-1), 13 noches sin desayuno (se paga aparte en los hoteles).
+      : /^FIL-/.test(String(salida.codigo))
+        ? 'Alojamiento durante 13 noches en hotel, sin desayuno'
+        : 'Alojamiento durante 13 noches en hotel con desayuno';
     const alojamiento = pax === 2
       ? hoteles + ', en habitación doble compartida únicamente con ' + acompanante + ', con quien el Viajero ha hecho la reserva conjunta. Nunca se comparte habitación con otros viajeros.'
       : hoteles + ', en habitación individual de uso exclusivo del Viajero.';

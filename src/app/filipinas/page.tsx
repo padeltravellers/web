@@ -102,9 +102,9 @@ export default function FilipinasPage() {
                 <Link href="#fechas" className="px-9 py-4 rounded-full bg-white text-pt-green font-display font-semibold text-base md:text-lg text-center hover:bg-pt-cream transition">
                   Fechas 2027
                 </Link>
-                <a href={WA_INFO} className="px-9 py-4 rounded-full bg-pt-clay text-white font-display font-semibold text-base md:text-lg text-center hover:brightness-105 shadow-lg shadow-pt-ink/30 transition">
-                  Quiero información
-                </a>
+                <Link href="/reservar/?destino=filipinas&viaje=1" className="px-9 py-4 rounded-full bg-pt-clay text-white font-display font-semibold text-base md:text-lg text-center hover:brightness-105 shadow-lg shadow-pt-ink/30 transition">
+                  Reservar plaza
+                </Link>
               </div>
             </div>
           </div>
@@ -400,9 +400,7 @@ export default function FilipinasPage() {
                 trips={d.trips}
                 prefix="FIL"
                 gridClass="grid-cols-1"
-                hrefs={Object.fromEntries(
-                  d.trips.map((t) => [t.n, wa(`Hola! Me interesa el viaje Pádel y Filipinas 2027, salida del ${t.range}.`)])
-                )}
+                hrefs={Object.fromEntries(d.trips.map((t) => [t.n, `/reservar/?destino=filipinas&viaje=${t.n}`]))}
               />
             </div>
 
@@ -418,7 +416,7 @@ export default function FilipinasPage() {
         <DestinationFaq title="Lo que más nos preguntan sobre Filipinas" faqs={filipinasFaqs} trip={filipinasTrip} />
 
         {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
-        <BookingSteps salidas="1 salida a Filipinas, en julio." online={false} />
+        <BookingSteps salidas="1 salida a Filipinas, en julio." online />
 
         {/* CTA FINAL */}
         <section className="py-10 lg:py-12 px-6 lg:px-12 bg-pt-cream">

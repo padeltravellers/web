@@ -13,8 +13,9 @@ export default function CondicionesPage() {
   return (
     <LegalLayout kicker="Legal" title="Condiciones de contratación">
       <p>
-        Estas son las condiciones del viaje <strong>Pádel e Indonesia</strong> (Java, Lombok y Gili Trawangan). Las del viaje a Bali están en{" "}
-        <Link href="/condiciones-de-contratacion/">condiciones de Bali</Link>.
+        Estas son las condiciones del viaje <strong>Pádel e Indonesia</strong> (Java, Lombok y Gili Trawangan). Las de los otros viajes están en{" "}
+        <Link href="/condiciones-de-contratacion/">condiciones de Bali</Link> y{" "}
+        <Link href="/condiciones-de-contratacion/filipinas/">condiciones de Pádel y Filipinas</Link>.
       </p>
       <p>
         Son las que aceptas al reservar tu plaza. El servicio lo presta{" "}
