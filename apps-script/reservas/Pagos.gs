@@ -157,7 +157,7 @@ function revisarPagos(opciones) {
         if (!tiene_(r, 'último día')) { enviarPago_(cfg, r, sal, 'ultimo'); anotarAviso_(ctx, r, 'último día'); registrarPago_(r, 'Último día (tarde)', ''); return; }
         if (comp && comp.pagado > 0) {
           if (!tiene_(r, 'decide Oriol')) {
-            avisoInterno_(cfg, '⚠️ ' + r.id + ': su compañero/a de habitación ha pagado y él/ella no',
+            avisoInterno_(cfg, '⚠️ ' + r.nombre + ' ' + r.apellidos + ' (' + r.id + '): su compañero/a de habitación ha pagado y él/ella no',
               r.nombre + ' ' + r.apellidos + ' (' + r.id + ', ' + r.salida + ') no ha pagado la reserva y ' + comp.nombre + ' (' + comp.id + ') sí.\n' +
               'No anulo nada automáticamente: decide tú (anular solo a ' + r.nombre + ' y pasar a ' + comp.nombre + ' a individual, dar más tiempo con «Pausado», etc.).');
             anotarAviso_(ctx, r, 'decide Oriol'); registrarPago_(r, 'Compañero pagado, decide Oriol', comp.id);
@@ -167,13 +167,13 @@ function revisarPagos(opciones) {
         enviarPago_(cfg, r, sal, 'anulada'); anotarAviso_(ctx, r, 'anulada');
         escribir_(ctx, r, { 'Estado': 'Cancelada', 'Resultado reserva': 'Anulada por impago ' + dm_(new Date()) });
         registrarPago_(r, 'Anulada por impago', 'plazo ' + dm_(r.plazo)); log.push(r.id + ' anulada');
-        avisoInterno_(cfg, 'Reserva ' + r.id + ' anulada por impago', r.nombre + ' ' + r.apellidos + ' · ' + r.salida + ' (' + r.fechas + '). La plaza ya está libre en la web.');
+        avisoInterno_(cfg, 'Reserva anulada por impago · ' + r.nombre + ' ' + r.apellidos + ' (' + r.id + ')', r.nombre + ' ' + r.apellidos + ' · ' + r.salida + ' (' + r.fechas + '). La plaza ya está libre en la web.');
         return;
       }
       // 3) día 7 → último día + aviso interno
       if (diasAntes === 0 && !tiene_(r, 'último día')) {
         enviarPago_(cfg, r, sal, 'ultimo'); anotarAviso_(ctx, r, 'último día'); registrarPago_(r, 'Último día', '');
-        avisoInterno_(cfg, '⏰ Mañana se anula ' + r.id + ' si no apuntas el pago',
+        avisoInterno_(cfg, '⏰ Mañana se anula la reserva de ' + r.nombre + ' ' + r.apellidos + ' (' + r.id + ') si no apuntas el pago',
           r.nombre + ' ' + r.apellidos + ' (' + r.salida + ', ' + r.fechas + ') no tiene el pago de la reserva apuntado.\n' +
           'Si ya ha pagado, pon el importe en «Pago reserva €». Si quieres darle más tiempo, escribe «Pausado» en «Resultado reserva».\n' +
           'Si no haces nada, mañana a las 9:00 se le envía el email de anulación y la plaza se libera.');
@@ -215,25 +215,26 @@ function textosPago_(r, sal, tipo) {
   const plazo = r.plazo ? fechaLargaDia_(r.plazo) : '';
   const disculpa = 'Si ya has hecho el pago, disculpa las molestias y avísanos por WhatsApp al ' + WA_TEXTO + ' para que lo comprobemos.';
   const ayuda = 'Si te da cualquier problema hacer el pago (la transferencia, Revolut, un dato del banco…) o necesitas algo más de tiempo, escríbenos y lo vemos juntos, sin ningún problema.';
+  const quien = (r.nombre + ' ' + (r.apellidos || '')).trim(); // en el asunto, para identificar la copia de un vistazo
   const T = {
-    aviso: { asunto: 'Tu plaza para ' + destino + ' te está esperando (' + r.id + ')', titulo: 'Tu plaza te está esperando',
+    aviso: { asunto: quien + ', tu plaza para ' + destino + ' te está esperando (' + r.id + ')', titulo: 'Tu plaza te está esperando',
       parrafos: ['Te escribimos por tu reserva para el viaje a ' + viaje + ' (' + r.id + '). ¡Qué ganas de tenerte en el grupo! Para dejar tu plaza confirmada solo falta el pago de la reserva, de 100 €.',
                  'Para poder organizar bien las plazas, te la guardamos hasta el <b>' + plazo + '</b>. Si para entonces no nos ha llegado, la plaza volvería a quedar libre para otra persona.',
                  ayuda],
       pago: true, cierre: [disculpa] },
-    recordatorio: { asunto: 'Tu plaza para ' + destino + ' sigue reservada (' + r.id + ')', titulo: '¿Te echamos una mano con el pago?',
+    recordatorio: { asunto: quien + ', tu plaza para ' + destino + ' sigue reservada (' + r.id + ')', titulo: '¿Te echamos una mano con el pago?',
       parrafos: ['Solo un recordatorio por si se te había pasado: tu plaza para el viaje a ' + viaje + ' sigue reservada a tu nombre y te la guardamos hasta el <b>' + plazo + '</b>. Para confirmarla falta el pago de la reserva, de 100 €.',
                  ayuda],
       pago: true, cierre: [disculpa] },
-    ultimo: { asunto: 'Último día para confirmar tu plaza (' + r.id + ')', titulo: 'Te guardamos la plaza hasta hoy',
+    ultimo: { asunto: quien + ', último día para confirmar tu plaza (' + r.id + ')', titulo: 'Te guardamos la plaza hasta hoy',
       parrafos: ['Hoy es el último día que podemos guardarte la plaza para el viaje a ' + viaje + '. Para confirmarla solo falta el pago de la reserva, de 100 €. Si no nos llega, a partir de mañana la plaza volverá a quedar libre para otra persona.',
                  'Si te ha surgido cualquier cosa o necesitas un par de días más, escríbenos por WhatsApp y lo hablamos, de verdad que no hay problema.'],
       pago: true, cierre: [disculpa] },
-    anulada: { asunto: 'Sobre tu reserva ' + r.id + ' para ' + destino, titulo: 'Tu plaza ha quedado libre',
+    anulada: { asunto: quien + ', sobre tu reserva ' + r.id + ' para ' + destino, titulo: 'Tu plaza ha quedado libre',
       parrafos: ['Como no nos ha llegado el pago de la reserva, hemos tenido que liberar tu plaza del viaje a ' + viaje + ' (reserva ' + r.id + ').',
                  'Si sigues con ganas de venir, nos encantará tenerte: puedes volver a reservar cuando quieras en <a href="https://padeltravellers.com/reservar/" style="color:' + C_.verde + ';font-weight:bold">padeltravellers.com/reservar</a>, mientras queden plazas, o escribirnos y te ayudamos a encontrar la salida que mejor te encaje.'],
       pago: false, cierre: ['Si ha sido un error o ya habías hecho el pago, disculpa las molestias y avísanos por WhatsApp al ' + WA_TEXTO + ' y lo arreglamos enseguida.'] },
-    recibido: { asunto: 'Pago recibido · Tu plaza está confirmada (' + r.id + ')', titulo: '¡Pago recibido, ' + r.nombre + '!',
+    recibido: { asunto: 'Pago recibido · ' + quien + ' · Tu plaza está confirmada (' + r.id + ')', titulo: '¡Pago recibido, ' + r.nombre + '!',
       parrafos: ['Hemos recibido el pago de la reserva de tu viaje a ' + viaje + ' (' + r.id + '). Tu plaza está confirmada y ya formas parte del grupo.',
                  'Te avisaremos en cuanto el grupo llegue a 8 viajeros. A partir de ese momento ya puedes comprar tus vuelos.'],
       pago: false, cierre: ['Cualquier duda, escríbenos por WhatsApp al ' + WA_TEXTO + ' o responde a este email.'] },

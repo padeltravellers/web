@@ -364,7 +364,8 @@ function enviarEmail_(cfg, r) {
     replyTo: cfg.remitente || undefined,
     bcc: cfg.copia_a || undefined,
   };
-  const asunto = 'Reserva confirmada · ' + r.salida.destino + ' 2027 · Viaje ' + r.salida.viaje + ' (' + r.id + ')';
+  // 2026-12-22 (Oriol): el nombre va en el asunto para identificar la copia de un vistazo.
+  const asunto = 'Reserva confirmada · ' + (r.completo || r.nombre) + ' · ' + r.salida.destino + ' 2027 · Viaje ' + r.salida.viaje + ' (' + r.id + ')';
   const texto = emailTexto_(cfg, r, m);
   try {
     GmailApp.sendEmail(r.email, asunto, texto, Object.assign({ from: cfg.remitente }, opts));
