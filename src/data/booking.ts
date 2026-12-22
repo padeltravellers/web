@@ -61,6 +61,8 @@ export type BookingDest = {
   departures: Departure[];
   includes: [string, string][];
   notIncluded: string;
+  /** Página con las condiciones que se aceptan al reservar este destino. */
+  conditionsHref: string;
 };
 
 export const bookingDests: Record<string, BookingDest> = {
@@ -78,6 +80,7 @@ export const bookingDests: Record<string, BookingDest> = {
       ["🧭", "Coordinador local con el grupo todo el viaje"],
     ],
     notIncluded: "No incluye vuelos, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).",
+    conditionsHref: "/condiciones-de-contratacion/",
   },
   indonesia: {
     slug: "indonesia",
@@ -92,7 +95,8 @@ export const bookingDests: Record<string, BookingDest> = {
       ["🚐", "Van privada, jeep en el Bromo y todos los traslados"],
       ["🧭", "Coordinador español de Padel Travellers todo el viaje"],
     ],
-    notIncluded: "No incluye vuelos internacionales, el vuelo Surabaya – Lombok, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).",
+    notIncluded: "No incluye vuelos internacionales, los vuelos internos Yakarta – Yogyakarta y Surabaya – Lombok, comidas y cenas, seguro (obligatorio, con pádel) ni visado (aprox. 30 €).",
+    conditionsHref: "/condiciones-de-contratacion/indonesia/",
   },
 };
 

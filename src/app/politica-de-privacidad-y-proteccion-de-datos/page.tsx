@@ -26,8 +26,15 @@ export default function Privacidad() {
       <h2>2. Datos que recogemos</h2>
       <p>Tratamos los siguientes datos según la finalidad:</p>
       <ul>
-        <li><strong>Formulario de contacto / reserva:</strong> nombre, correo electrónico,
-            teléfono, destino de interés y mensaje libre.</li>
+        <li><strong>Formulario de contacto:</strong> nombre, correo electrónico, teléfono, destino
+            de interés y mensaje libre.</li>
+        <li><strong>Reserva de un viaje:</strong> nombre y apellidos, correo electrónico, teléfono,
+            fecha de nacimiento, nacionalidad, documento de identidad o pasaporte, ciudad, nivel de
+            pádel, viaje elegido y pagos. Antes del viaje, también tus vuelos y la copia de tu seguro.</li>
+        <li><strong>Lesiones o alergias:</strong> solo si quieres contárnoslas al reservar. Es un
+            campo opcional.</li>
+        <li><strong>Contacto de emergencia:</strong> nombre y teléfono de la persona que nos indiques.
+            Avísala de que nos das sus datos; solo los usamos si hay una emergencia.</li>
         <li><strong>WhatsApp y email:</strong> los datos que voluntariamente compartas en la
             conversación.</li>
         <li><strong>Datos de navegación:</strong> dirección IP, navegador, dispositivo, páginas
@@ -40,6 +47,8 @@ export default function Privacidad() {
         <li>Gestionar la reserva, contratación y prestación de los servicios contratados.</li>
         <li>Enviarte información comercial sobre nuestros viajes y novedades, siempre que hayas
             consentido expresamente.</li>
+        <li>Cuidar de tu seguridad durante el viaje (lesiones, alergias y contacto de emergencia).</li>
+        <li>Medir el resultado de nuestras campañas y mostrar anuncios de nuestros viajes.</li>
         <li>Cumplir con las obligaciones legales aplicables.</li>
         <li>Mejorar el funcionamiento del sitio web mediante análisis estadísticos.</li>
       </ul>
@@ -51,6 +60,8 @@ export default function Privacidad() {
             conversaciones por WhatsApp/email.</li>
         <li>La <strong>ejecución de un contrato</strong> cuando contratas alguno de nuestros
             viajes.</li>
+        <li>Tu <strong>consentimiento explícito</strong> para los datos de salud que decidas
+            contarnos. Puedes retirarlo cuando quieras.</li>
         <li>El <strong>cumplimiento de obligaciones legales</strong> aplicables.</li>
         <li>El <strong>interés legítimo</strong> en mejorar nuestros servicios y atender a los
             usuarios.</li>
@@ -68,12 +79,17 @@ export default function Privacidad() {
         Como regla general, no cedemos tus datos a terceros salvo:
       </p>
       <ul>
+        <li>Nuestro operador local en Indonesia, PT Rantau Experience Group, que presta los
+            servicios de los viajes a Bali e Indonesia.</li>
         <li>Proveedores que nos prestan servicios necesarios para la operación del viaje
             (alojamientos, transporte, clubes deportivos, etc.), únicamente los datos
             imprescindibles para esa prestación.</li>
         <li>Proveedores tecnológicos que actúan como encargados del tratamiento (correo
             electrónico, alojamiento web, herramientas de mensajería, análisis y CRM), bajo
             contrato de tratamiento conforme al GDPR.</li>
+        <li>Meta (Facebook e Instagram), para medir nuestras campañas y elegir a quién mostramos o
+            no nuestros anuncios. Le enviamos el correo y el teléfono cifrados (hash), nunca los
+            datos de tu documento ni de salud. Si no quieres que lo hagamos, escríbenos a {c.email}.</li>
         <li>Autoridades competentes cuando exista una obligación legal de comunicación.</li>
       </ul>
       <p>

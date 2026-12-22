@@ -88,7 +88,7 @@ export const baliExperiences = [
     title: "Uluwatu — acantilados al sur",
     short: "Templo en el borde del mar",
     text:
-      "El templo de Uluwatu sobre los acantilados, la danza kecak con el océano de fondo y la puesta de sol en Jimbaran. Una de las tardes que más recordarás.",
+      "El templo de Uluwatu sobre los acantilados, las playas del sur y la puesta de sol sobre el océano. Una de las tardes que más recordarás.",
     photos: ["/photos/bali/uluwatu/1.jpg", "/photos/bali/uluwatu/2.jpg"],
   },
   {

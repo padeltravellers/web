@@ -70,18 +70,13 @@ export default function Cookies() {
             <td>Contar las visitas de forma agregada (páginas vistas, de dónde llegan, tipo de dispositivo). No usa cookies ni guarda tu IP ni ningún dato que te identifique; la presta Oryx Technology Solutions como encargado del tratamiento. Respeta la opción «No rastrear» de tu navegador.</td>
             <td>—</td>
           </tr>
-          <tr>
-            <td>Google Fonts / CDN</td>
-            <td>Servir fuentes tipográficas e infraestructura del sitio.</td>
-            <td><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Política Google</a></td>
-          </tr>
         </tbody>
       </table>
 
       <h2>4. Cómo gestionar las cookies</h2>
       <p>
-        Puedes aceptar, rechazar o configurar las cookies en cualquier momento desde el panel de
-        consentimiento al entrar al Sitio Web, o desde la configuración de tu navegador. Aquí
+        Puedes aceptar o rechazar las cookies en cualquier momento desde el aviso que
+        aparece al entrar al Sitio Web, con «Configurar cookies» en el pie de página, o desde la configuración de tu navegador. Aquí
         tienes instrucciones para los principales navegadores:
       </p>
       <ul>

@@ -210,17 +210,18 @@ function avisoPlazo_(id) {
 // ---------- emails ----------
 
 function textosPago_(r, sal, tipo) {
-  const viaje = 'Bali del ' + r.fechas.replace(' – ', ' al ');
+  const destino = sal.destino || 'Bali';
+  const viaje = destino + ' del ' + r.fechas.replace(' – ', ' al ');
   const plazo = r.plazo ? fechaLargaDia_(r.plazo) : '';
   const disculpa = 'Si ya has hecho el pago, disculpa las molestias y avísanos por WhatsApp al ' + WA_TEXTO + ' para que lo comprobemos.';
   const ayuda = 'Si te da cualquier problema hacer el pago (la transferencia, Revolut, un dato del banco…) o necesitas algo más de tiempo, escríbenos y lo vemos juntos, sin ningún problema.';
   const T = {
-    aviso: { asunto: 'Tu plaza para Bali te está esperando (' + r.id + ')', titulo: 'Tu plaza te está esperando',
+    aviso: { asunto: 'Tu plaza para ' + destino + ' te está esperando (' + r.id + ')', titulo: 'Tu plaza te está esperando',
       parrafos: ['Te escribimos por tu reserva para el viaje a ' + viaje + ' (' + r.id + '). ¡Qué ganas de tenerte en el grupo! Para dejar tu plaza confirmada solo falta el pago de la reserva, de 100 €.',
                  'Para poder organizar bien las plazas, te la guardamos hasta el <b>' + plazo + '</b>. Si para entonces no nos ha llegado, la plaza volvería a quedar libre para otra persona.',
                  ayuda],
       pago: true, cierre: [disculpa] },
-    recordatorio: { asunto: 'Tu plaza para Bali sigue reservada (' + r.id + ')', titulo: '¿Te echamos una mano con el pago?',
+    recordatorio: { asunto: 'Tu plaza para ' + destino + ' sigue reservada (' + r.id + ')', titulo: '¿Te echamos una mano con el pago?',
       parrafos: ['Solo un recordatorio por si se te había pasado: tu plaza para el viaje a ' + viaje + ' sigue reservada a tu nombre y te la guardamos hasta el <b>' + plazo + '</b>. Para confirmarla falta el pago de la reserva, de 100 €.',
                  ayuda],
       pago: true, cierre: [disculpa] },
@@ -228,7 +229,7 @@ function textosPago_(r, sal, tipo) {
       parrafos: ['Hoy es el último día que podemos guardarte la plaza para el viaje a ' + viaje + '. Para confirmarla solo falta el pago de la reserva, de 100 €. Si no nos llega, a partir de mañana la plaza volverá a quedar libre para otra persona.',
                  'Si te ha surgido cualquier cosa o necesitas un par de días más, escríbenos por WhatsApp y lo hablamos, de verdad que no hay problema.'],
       pago: true, cierre: [disculpa] },
-    anulada: { asunto: 'Sobre tu reserva ' + r.id + ' para Bali', titulo: 'Tu plaza ha quedado libre',
+    anulada: { asunto: 'Sobre tu reserva ' + r.id + ' para ' + destino, titulo: 'Tu plaza ha quedado libre',
       parrafos: ['Como no nos ha llegado el pago de la reserva, hemos tenido que liberar tu plaza del viaje a ' + viaje + ' (reserva ' + r.id + ').',
                  'Si sigues con ganas de venir, nos encantará tenerte: puedes volver a reservar cuando quieras en <a href="https://padeltravellers.com/reservar/" style="color:' + C_.verde + ';font-weight:bold">padeltravellers.com/reservar</a>, mientras queden plazas, o escribirnos y te ayudamos a encontrar la salida que mejor te encaje.'],
       pago: false, cierre: ['Si ha sido un error o ya habías hecho el pago, disculpa las molestias y avísanos por WhatsApp al ' + WA_TEXTO + ' y lo arreglamos enseguida.'] },

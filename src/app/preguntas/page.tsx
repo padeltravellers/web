@@ -91,7 +91,7 @@ const groups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "¿Quién organiza el viaje?",
-        a: "Padel Travellers, un equipo español que vive en Bali. Llevamos 4 temporadas organizando viajes y más de 61 viajeros han venido con nosotros.",
+        a: "Padel Travellers, un equipo español que vive en Bali. Llevamos 4 temporadas organizando viajes y 61 viajeros han venido con nosotros.",
       },
     ],
   },
@@ -100,7 +100,7 @@ const groups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "¿Necesito seguro de viaje?",
-        a: "Sí, es obligatorio. Tiene que cubrir asistencia médica, repatriación y la práctica de pádel, y nos envías una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el seguro Mochilero de IATI.",
+        a: "Sí, es obligatorio. Tiene que cubrir asistencia médica, repatriación, el pádel y las actividades del viaje, y nos envías una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el seguro Mochilero de IATI, que es para residentes en España de hasta 70 años. Si no es tu caso, escríbenos y lo vemos.",
       },
       {
         q: "¿Necesito visado?",

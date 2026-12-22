@@ -393,7 +393,7 @@ const baliItinerary: ItineraryDay[] = [
 
 const baliHighlights = [
   { icon: "🎾", title: "Pádel en BPA", text: "Club Bali Padel Academy: pistas premium, comunidad local, partidos y clases." },
-  { icon: "🏝", title: "13 experiencias incluidas", text: "Templos, mercados, cascadas, surf, snorkel, café, danza tradicional, beach clubs." },
+  { icon: "🏝", title: "Actividades incluidas", text: "Templos, mercados, arrozales, cascada, clase de surf, snorkel y plantación de café." },
   { icon: "🍜", title: "Cultura real, no postal", text: "Vamos a los sitios donde van los locales, no donde van los turistas." },
   { icon: "🧭", title: "Coordinador local", text: "Un coordinador balinés que juega al pádel vive el viaje con el grupo. Y el equipo español PT, que también vive en Bali, de apoyo." },
 ];
@@ -576,7 +576,7 @@ export const destinations: Destination[] = [
     shortPitch: "14 días en Indonesia — pádel, cultura, surf y aventura.",
     cardTagline: "Pádel, Cultura y Aventura",
     description:
-      "Nuestro destino fundacional. Llevamos años llevando grupos a Bali y conocemos la isla como si fuera nuestra casa. Pádel en el club BPA, 13 experiencias en la isla, alojamiento privado y coordinador local acompañando el viaje completo.",
+      "Nuestro destino fundacional. Llevamos años llevando grupos a Bali y conocemos la isla como si fuera nuestra casa. Pádel en el club BPA, actividades por toda la isla, alojamiento privado y coordinador local acompañando el viaje completo.",
     hero: "/photos/extra/atardecer/1.jpg",
     heroAlt: "Acantilados de Uluwatu al atardecer",
     duration: "14 días",

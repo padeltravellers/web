@@ -523,7 +523,7 @@ export default function BookingFlow() {
                 <input type="checkbox" className="mt-1 w-5 h-5 accent-[var(--pt-green)] shrink-0" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
                 <span className="text-sm text-pt-ink/90 leading-relaxed">
                   {pax === 2 ? "Los dos hemos leído y aceptamos" : "He leído y acepto"} las{" "}
-                  <a href="/condiciones-de-contratacion/" target="_blank" className="underline underline-offset-2 text-pt-green font-medium">condiciones del viaje</a> y la{" "}
+                  <a href={bd.conditionsHref} target="_blank" className="underline underline-offset-2 text-pt-green font-medium">condiciones del viaje</a> y la{" "}
                   <a href="/politica-de-privacidad-y-proteccion-de-datos/" target="_blank" className="underline underline-offset-2 text-pt-green font-medium">política de privacidad</a>.
                 </span>
               </label>
@@ -994,7 +994,7 @@ function Confirmation({ travellers, trip, price, destName }: { travellers: Trave
           [`Paga la reserva de ${eur(DEPOSIT)}${pax === 2 ? " por persona" : ""}`, "En el mismo email tienes cómo pagarla. Hasta que se confirme el grupo, es 100 % reembolsable."],
           ["Te avisamos al confirmarse el grupo", `Entonces se abonan ${eur(SECOND_PAYMENT)} y el resto (${eur(price - DEPOSIT - SECOND_PAYMENT)}) antes del ${finalPaymentDate(trip.start)}${pax === 2 ? ", por persona" : ""}.`],
           ["Compra tus vuelos", "Cuando el grupo esté confirmado. Te diremos la ventana ideal de llegada y salida."],
-          ["Contrata tu seguro de viaje", "Es obligatorio y tiene que cubrir la práctica de pádel. Envíanos una copia al menos 15 días antes de salir."],
+          ["Contrata tu seguro de viaje", "Es obligatorio y tiene que cubrir el pádel y las actividades del viaje. Envíanos una copia al menos 15 días antes de salir."],
         ].map(([title, text], i) => (
           <li key={title} className="flex gap-4 bg-white border border-pt-green/10 rounded-3xl p-5">
             <span className="font-display font-medium text-3xl text-pt-clay/80 w-10 shrink-0">{String(i + 1).padStart(2, "0")}</span>
@@ -1008,7 +1008,7 @@ function Confirmation({ travellers, trip, price, destName }: { travellers: Trave
       <div className="mt-6 bg-pt-green text-white rounded-3xl p-6 md:p-7 text-left">
         <p className="font-display font-bold text-lg">¿Aún sin seguro?</p>
         <p className="text-sm text-pt-cream/80 mt-1 leading-relaxed">
-          Nuestros viajeros suelen ir con el seguro Mochilero de IATI. Comprueba que cubra deportes como el pádel, asistencia médica y repatriación.
+          Nuestros viajeros suelen ir con el seguro Mochilero de IATI, que es para residentes en España de hasta 70 años. Si no es tu caso, escríbenos y lo vemos.
         </p>
         <div className="flex flex-wrap gap-3 mt-5">
           <a href="https://www.iatiseguros.com/seguros-viaje/21841/seguro-de-viaje-mochilero/?r=09220966471371" target="_blank" rel="noreferrer" className="font-display font-semibold bg-white text-pt-green px-5 py-2.5 rounded-full hover:bg-pt-cream transition">Contratar con IATI →</a>

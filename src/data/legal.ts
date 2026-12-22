@@ -7,5 +7,5 @@ export const legalCompany = {
   phone: "+1 (505) 537-5284",
   activity: "Coordinación, planificación y diseño de experiencias, viajes y eventos. Consultoría y asesoría de viajes.",
   website: "https://padeltravellers.com",
-  updatedAt: "13 de mayo de 2026",
+  updatedAt: "22 de diciembre de 2026",
 };
