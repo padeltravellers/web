@@ -495,10 +495,10 @@ const indonesiaNotIncluded = [
   "Todo lo que no se mencione en «Incluido»",
 ];
 
-// === FILIPINAS 2027 (4-17 julio). Precio por confirmar. Sin fotos propias de cada actividad todavía. ===
+// === FILIPINAS 2027 (4-17 julio). Precio (Oriol 22-dic-2026): 1.850 € compartida, 2.275 € individual. Sin fotos propias de cada actividad todavía. ===
 const F = "/photos/filipinas";
 export const filipinasTrips2027 = [
-  { n: 1, range: "4 – 17 julio", month: "Julio" },
+  { n: 1, range: "4 – 17 julio", month: "Julio", shared: "1.850 €", privada: "2.275 €" },
 ];
 
 export const filipinasStops: { region: string; days: string; text: string; spots: Experience[] }[] = [
@@ -637,8 +637,8 @@ export const destinations: Destination[] = [
     heroAlt: "Palmeras y playa de arena blanca en Filipinas",
     duration: "14 días",
     groupSize: "8–12 personas",
-    basePrice: "Por confirmar",
-    solo: "Por confirmar",
+    basePrice: "1.850€",
+    solo: "2.275€",
     deposit: "100€",
     trips: filipinasTrips2027,
     highlights: [

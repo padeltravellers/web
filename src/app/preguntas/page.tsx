@@ -25,7 +25,7 @@ const groups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "¿Cuánto cuesta?",
-        a: "Depende del destino y la fecha. Por persona en habitación compartida: Bali, desde 1.490 €, e Indonesia, desde 1.675 €. El precio de Filipinas lo estamos cerrando. La habitación individual lleva suplemento. Tienes todos los precios en la página de cada viaje.",
+        a: "Depende del destino y la fecha. Por persona en habitación compartida: Bali, desde 1.490 €; Indonesia, desde 1.675 €, y Filipinas, 1.850 €. La habitación individual lleva suplemento. Tienes todos los precios en la página de cada viaje.",
       },
       {
         q: "¿Cuántas personas sois en cada grupo?",

@@ -12,7 +12,7 @@ import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { getDestination, filipinasStops, Experience } from "@/data/destinations";
 
-// Programa Pádel y Filipinas 2027 (4-17 julio). Precio por confirmar. Fotos del viaje 2026 en /photos/filipinas/2026.
+// Programa Pádel y Filipinas 2027 (4-17 julio). Precio: 1.850 € compartida, 2.275 € individual. Fotos del viaje 2026 en /photos/filipinas/2026.
 
 const TAG_LABEL: Record<string, { label: string; color: string }> = {
   padel:      { label: "Pádel",       color: "bg-pt-green text-white" },
@@ -407,7 +407,7 @@ export default function FilipinasPage() {
             </div>
 
             <p className="mt-8 text-sm text-pt-muted text-center max-w-2xl mx-auto leading-relaxed">
-              Estamos cerrando el precio: escríbenos y te lo enviamos en cuanto esté. La reserva es de 100 €.
+              Precio por persona según el tipo de habitación. Reservas tu plaza con 100 €, reembolsables hasta que se confirma el grupo.
               <br />
               ¿Tienes dudas? <a href={WA_INFO} className="text-pt-green font-medium hover:underline">Pregúntanos por WhatsApp</a>.
             </p>

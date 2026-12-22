@@ -105,7 +105,7 @@ export const filipinasFaqs: Faq[] = [
   },
   {
     q: "¿Cuándo es y cuánto cuesta?",
-    a: "Es un viaje de 14 días, del 4 al 17 de julio de 2027. El precio está por confirmar: escríbenos por WhatsApp y te avisamos en cuanto esté.",
+    a: "Es un viaje de 14 días, del 4 al 17 de julio de 2027. Cuesta 1.850 € por persona en habitación compartida y 2.275 € en habitación individual. Los vuelos van aparte y la plaza se reserva con 100 €.",
   },
   {
     q: "¿Qué ruta hace el viaje?",
@@ -129,4 +129,8 @@ export const filipinasTrip: TripSchema = {
     "14 días en grupo por Bohol, Moalboal y Siargao, del 4 al 17 de julio de 2027: islas, snorkel, cascadas y 6 partidos de pádel.",
   image: "/og/filipinas.jpg",
   places: ["Manila", "Bohol", "Moalboal", "Siargao"],
+  offers: [
+    { name: "4 – 17 julio · habitación compartida", price: 1850, validFrom: "2027-07-04" },
+    { name: "4 – 17 julio · habitación individual", price: 2275, validFrom: "2027-07-04" },
+  ],
 };
