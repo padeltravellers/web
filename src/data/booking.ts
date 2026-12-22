@@ -17,12 +17,15 @@ export type Departure = {
   /** Edad mínima que acepta de verdad la reserva online, si es más baja que la anunciada (Viaje +60 acepta desde 55). */
   ageCheckMin?: number;
   ageMax?: number;
+  /** Edad máxima que acepta de verdad la reserva online, si es más alta que la anunciada (excepciones puntuales). */
+  ageCheckMax?: number;
 };
 
 export const departures2027: Departure[] = [
   { n: 1, start: "2027-06-20", end: "2027-07-03", range: "20 junio – 3 julio", month: "Junio", photo: "/photos/bali/club-bali/1.jpg" },
   { n: 2, start: "2027-07-04", end: "2027-07-17", range: "4 – 17 julio", month: "Julio", photo: "/photos/bali/ubud/1.jpg" },
-  { n: 3, start: "2027-07-18", end: "2027-07-31", range: "18 – 31 julio", month: "Julio", photo: "/photos/bali/uluwatu/1.jpg" },
+  // TEMPORAL 2026-12-22 (Oriol): acepta hasta 60 años para que entre una reserva; quitar ageCheckMax cuando avise (y EDAD_MAX_TEMPORAL en Code.gs).
+  { n: 3, ageCheckMax: 60, start: "2027-07-18", end: "2027-07-31", range: "18 – 31 julio", month: "Julio", photo: "/photos/bali/uluwatu/1.jpg" },
   { n: 4, start: "2027-08-01", end: "2027-08-14", range: "1 – 14 agosto", month: "Agosto", photo: "/photos/bali/amed/1.jpg" },
   { n: 5, start: "2027-08-15", end: "2027-08-28", range: "15 – 28 agosto", month: "Agosto", photo: "/photos/bali/tanah-lot/1.jpg" },
   { n: 6, start: "2027-08-29", end: "2027-09-11", range: "29 agosto – 11 septiembre", month: "Septiembre", photo: "/photos/bali/ubud-norte/1.jpg" },
@@ -281,11 +284,12 @@ export const AGE_MAX = 55;
 
 /** Rango de edad de una salida y cómo decirlo («de 25 a 55 años» / «de 60 años o más»). */
 // 2026-12-22 (Oriol): la +60 se sigue anunciando «de 60 años o más», pero la validación acepta desde 55 (ageCheckMin).
-export function ageRange(d?: { ageMin?: number; ageCheckMin?: number; ageMax?: number } | null): { min: number; max: number; text: string } {
+export function ageRange(d?: { ageMin?: number; ageCheckMin?: number; ageMax?: number; ageCheckMax?: number } | null): { min: number; max: number; text: string } {
   const shown = d?.ageMin ?? AGE_MIN;
   const min = d?.ageCheckMin ?? shown;
-  const max = d?.ageMax ?? AGE_MAX;
-  return { min, max, text: d?.ageMin ? `de ${shown} años o más` : `de ${shown} a ${max} años` };
+  const shownMax = d?.ageMax ?? AGE_MAX;
+  const max = d?.ageCheckMax ?? shownMax;
+  return { min, max, text: d?.ageMin ? `de ${shown} años o más` : `de ${shown} a ${shownMax} años` };
 }
 
 export const tripName = (d: { n: number; label?: string }) => `Viaje ${d.label ?? d.n}`;

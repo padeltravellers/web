@@ -125,7 +125,7 @@ function crearReserva_(p) {
     // 2026-12-20 (Oriol): «Viaje +60» (BALI-60), mismo viaje que el 6 pero solo para mayores de 60.
     const r60 = String(salida.viaje) === '+60';
     // 2026-12-22 (Oriol): se anuncia +60, pero la reserva online acepta desde 55.
-    if (r60 ? e < 55 : (e < EDAD_MIN || e > EDAD_MAX)) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
+    if (r60 ? e < 55 : (e < EDAD_MIN || e > (EDAD_MAX_TEMPORAL[salida.codigo] || EDAD_MAX))) return { ok: false, error: 'edad', viajero: viajeros.length > 1 ? i + 1 : undefined };
   }
   if (salida.libres < pax) return { ok: false, error: 'completo', libres: salida.libres };
 
@@ -281,6 +281,8 @@ function escribirFila_(sh, header, rowIndex, values) {
 
 const EDAD_MIN = 25;
 const EDAD_MAX = 55;
+// TEMPORAL 2026-12-22 (Oriol): Bali viaje 3 acepta hasta 60 para que entre una reserva; vaciar ({}) cuando avise.
+const EDAD_MAX_TEMPORAL = { 'BALI-3': 60 };
 
 function edad_(iso, en) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
