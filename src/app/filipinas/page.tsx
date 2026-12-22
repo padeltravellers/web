@@ -416,7 +416,7 @@ export default function FilipinasPage() {
         <DestinationFaq title="Lo que más nos preguntan sobre Filipinas" faqs={filipinasFaqs} trip={filipinasTrip} />
 
         {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
-        <BookingSteps salidas="1 salida a Filipinas, en julio." online />
+        <BookingSteps dest="filipinas" salidas="1 salida, del 4 al 17 de julio" />
 
         {/* CTA FINAL */}
         <section className="py-10 lg:py-12 px-6 lg:px-12 bg-pt-cream">

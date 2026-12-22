@@ -2,6 +2,7 @@ import Img from "@/components/Img";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BookingSteps from "@/components/BookingSteps";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
 import { destinations } from "@/data/destinations";
@@ -245,60 +246,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CÓMO RESERVAR — recorrido con línea que une los pasos + calendario de pagos */}
-        <section className="relative bg-pt-green text-pt-cream py-14 lg:py-20 px-6 lg:px-12 overflow-hidden">
-          <div className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-pt-clay/20 blur-3xl" aria-hidden />
-          <div className="relative max-w-6xl mx-auto">
-            <div className="text-center mb-12 lg:mb-16">
-              <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/80">Cómo reservar</span>
-              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 leading-[1.05]">
-                Reserva tu plaza, <span className="accent text-pt-cream">en cuatro pasos</span>
-              </h2>
-            </div>
-            <ol className="relative grid md:grid-cols-4 gap-8 md:gap-6">
-              <span className="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] border-t-2 border-dashed border-pt-cream/30" aria-hidden />
-              <span className="md:hidden absolute left-7 top-7 bottom-7 border-l-2 border-dashed border-pt-cream/30" aria-hidden />
-              {[
-                { n: "1", title: "Eliges destino y fecha", text: "Bali, Indonesia o Filipinas, de junio a octubre. ¿Dudas? Te ayudamos por WhatsApp." },
-                { n: "2", title: "Reservas online", text: "En cinco minutos: eliges habitación, rellenas tus datos y te llega la confirmación por email." },
-                { n: "3", title: "Aseguras tu plaza", text: "Con 100 €, reembolsables hasta que se confirma el grupo." },
-                { n: "4", title: "Vives el viaje", text: "Te recibimos al aterrizar y te acompañamos hasta el último día." },
-              ].map((s, i) => (
-                <li key={s.n} className="relative flex gap-5 md:flex-col md:items-center md:text-center">
-                  <div className={`relative z-10 shrink-0 w-14 h-14 rounded-full grid place-items-center font-display font-semibold text-xl ring-8 ring-pt-green ${i === 3 ? "bg-pt-clay text-white" : "bg-pt-cream text-pt-green"}`}>{s.n}</div>
-                  <div className="pt-2 md:pt-5">
-                    <h3 className="font-display font-semibold text-xl mb-2">{s.title}</h3>
-                    <p className="text-pt-cream/80 leading-relaxed text-[15px] md:max-w-[15rem] md:mx-auto">{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-14 lg:mt-16 rounded-3xl bg-pt-cream/[0.07] border border-pt-cream/15 p-6 md:p-8">
-              <p className="font-display uppercase tracking-[0.14em] text-xs font-semibold text-pt-cream/70 mb-5 text-center md:text-left">Así pagas, sin sorpresas</p>
-              <div className="grid sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x divide-pt-cream/15">
-                {[
-                  { when: "Hoy, al reservar", amount: "100 €", note: "Reembolsables hasta que se confirma el grupo" },
-                  { when: "Al confirmarse el grupo", amount: "1.000 €", note: "Con un mínimo de 8 viajeros" },
-                  { when: "30 días antes de salir", amount: "El resto", note: "Y a hacer la maleta" },
-                ].map((p) => (
-                  <div key={p.when} className="sm:px-6 first:sm:pl-0 last:sm:pr-0 text-center sm:text-left">
-                    <div className="text-sm text-pt-cream/70">{p.when}</div>
-                    <div className="font-display font-semibold text-3xl my-1">{p.amount}</div>
-                    <div className="text-xs text-pt-cream/60">{p.note}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="mt-12 flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/reservar/" className="inline-block text-center px-10 py-4 rounded-full bg-pt-cream text-pt-green font-display font-semibold text-lg hover:bg-white transition shadow-2xl shadow-pt-ink/30">
-                Reservar plaza
-              </Link>
-              <a href={contact.whatsappLink} className="inline-block text-center px-10 py-4 rounded-full border-2 border-pt-cream/40 font-display font-semibold text-lg hover:bg-pt-cream/10 transition">
-                Preguntar por WhatsApp
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* CÓMO RESERVAR — el mismo bloque que en los destinos */}
+        <BookingSteps />
 
         {/* REVIEWS — Featurable widget (real Google reviews) */}
         <section className="py-10 lg:py-10 px-6 lg:px-12">

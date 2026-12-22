@@ -546,7 +546,7 @@ export default function IndonesiaPage() {
         <DestinationFaq title="Lo que más nos preguntan sobre Indonesia" faqs={indonesiaFaqs} trip={indonesiaTrip} />
 
         {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
-        <BookingSteps salidas="2 salidas a Indonesia, en julio y septiembre." online />
+        <BookingSteps dest="indonesia" salidas="2 salidas, en julio y septiembre" />
 
         {/* CTA FINAL */}
         <section className="py-10 lg:py-12 px-6 lg:px-12 bg-pt-cream">

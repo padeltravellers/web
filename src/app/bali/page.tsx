@@ -473,7 +473,7 @@ export default function BaliPage() {
         </section>
 
         {/* FECHAS — compacto en cards */}
-        <section id="fechas" className="py-12 lg:py-12 px-6 lg:px-12 bg-white">
+        <section id="fechas" className="py-12 lg:py-12 px-6 lg:px-12 bg-white scroll-mt-20">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Calendario 2027</p>
@@ -496,7 +496,7 @@ export default function BaliPage() {
         <DestinationFaq title="Lo que más nos preguntan sobre Bali" faqs={baliFaqs} trip={baliTrip} />
 
         {/* CÓMO RESERVAR — mismo componente en todos los destinos */}
-        <BookingSteps salidas="8 salidas a Bali de junio a octubre." online />
+        <BookingSteps dest="bali" salidas="8 salidas, de junio a octubre" />
 
         {/* PDF LEAD MAGNET */}
         <section className="px-6 lg:px-12 py-6 lg:py-8">

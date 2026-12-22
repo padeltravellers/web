@@ -3,7 +3,7 @@ import Img from "@/components/Img";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LeadForm from "@/components/LeadForm";
-import { bookingSteps, StepsList } from "@/components/BookingSteps";
+import BookingSteps from "@/components/BookingSteps";
 import { contact, pricing } from "@/data/content";
 import { destinations } from "@/data/destinations";
 
@@ -12,8 +12,6 @@ export const metadata = {
   title: "Cómo reservar",
   description: "Cómo reservar tu plaza paso a paso: reserva online con 100 € reembolsables, confirmación del grupo, segundo pago y pago final.",
 };
-
-const steps = bookingSteps({ salidas: "Bali, Indonesia o Filipinas, con salidas de junio a octubre.", online: true });
 
 const cancellationRules = [
   {
@@ -35,22 +33,8 @@ export default function ReservarPage() {
     <>
       <Header />
       <main className="text-pt-ink">
-        <section className="px-6 lg:px-12 pt-14 pb-12 lg:pt-14 lg:pb-12 max-w-5xl mx-auto text-center">
-          <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Cómo reservar</p>
-          <h1 className="font-display font-medium text-5xl md:text-7xl text-pt-green leading-[1.05]">
-            Cuatro pasos
-            <br />
-            <span className="accent text-pt-clay">sin sorpresas</span>
-          </h1>
-          <p className="text-lg text-pt-muted max-w-2xl mx-auto mt-7 leading-relaxed">
-            Reserva con 100 € reembolsables y el resto, en dos pagos antes del viaje.
-          </p>
-        </section>
-
-        <section className="px-6 lg:px-12 pb-10 max-w-6xl mx-auto">
-          {/* Móvil: línea de tiempo compacta. Escritorio: 4 tarjetas. */}
-          <StepsList steps={steps} />
-        </section>
+        {/* Los pagos van más abajo, junto a la política de cancelación */}
+        <BookingSteps heading="h1" payments={false} />
 
         {/* DESTINOS */}
         <section className="bg-pt-cream/50 py-10 lg:py-10 px-6 lg:px-12">

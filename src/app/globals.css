@@ -195,3 +195,25 @@ details[open] .day-arrow { transform: rotate(180deg); }
 }
 .tape::before { top: -10px; left: 12%; transform: rotate(-4deg); }
 .tape::after  { top: -10px; right: 12%; transform: rotate(3deg); }
+
+/* «Cómo reservar»: la bola bota de paso en paso (una vez, al entrar en pantalla) y se queda en el 4.
+   Sin JS o con movimiento reducido se ve el bloque completo, solo que sin bola. */
+.bounce { --hop: 0.72s; }
+.bounce-ball { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bounce.is-in .bounce-x { animation: bounce-x calc(var(--hop) * 3) linear 0.25s both; }
+  .bounce.is-in .bounce-ball {
+    animation:
+      bounce-up calc(var(--hop) / 2) cubic-bezier(0.333, 0.667, 0.667, 1) 0.25s 6 alternate both,
+      bounce-show calc(var(--hop) * 3) linear 0.25s both;
+  }
+  .bounce.is-in .bounce-hit { animation: bounce-hit 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--hop) * var(--hit)) both; }
+}
+@keyframes bounce-x { to { transform: translateX(100%); } }
+@keyframes bounce-up { to { transform: translateY(-60px); } }
+@keyframes bounce-show { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bounce-hit {
+  0% { transform: none; box-shadow: 0 0 0 0 rgba(254, 250, 224, 0.45); }
+  30% { transform: translateY(5px) scale(1.06, 0.94); }
+  100% { transform: none; box-shadow: 0 0 0 16px rgba(254, 250, 224, 0); }
+}
