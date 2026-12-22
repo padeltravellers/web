@@ -24,8 +24,7 @@ export type Departure = {
 export const departures2027: Departure[] = [
   { n: 1, start: "2027-06-20", end: "2027-07-03", range: "20 junio – 3 julio", month: "Junio", photo: "/photos/bali/club-bali/1.jpg" },
   { n: 2, start: "2027-07-04", end: "2027-07-17", range: "4 – 17 julio", month: "Julio", photo: "/photos/bali/ubud/1.jpg" },
-  // TEMPORAL 2026-12-22 (Oriol): acepta hasta 60 años para que entre una reserva; quitar ageCheckMax cuando avise (y EDAD_MAX_TEMPORAL en Code.gs).
-  { n: 3, ageCheckMax: 60, start: "2027-07-18", end: "2027-07-31", range: "18 – 31 julio", month: "Julio", photo: "/photos/bali/uluwatu/1.jpg" },
+  { n: 3, start: "2027-07-18", end: "2027-07-31", range: "18 – 31 julio", month: "Julio", photo: "/photos/bali/uluwatu/1.jpg" },
   { n: 4, start: "2027-08-01", end: "2027-08-14", range: "1 – 14 agosto", month: "Agosto", photo: "/photos/bali/amed/1.jpg" },
   { n: 5, start: "2027-08-15", end: "2027-08-28", range: "15 – 28 agosto", month: "Agosto", photo: "/photos/bali/tanah-lot/1.jpg" },
   { n: 6, start: "2027-08-29", end: "2027-09-11", range: "29 agosto – 11 septiembre", month: "Septiembre", photo: "/photos/bali/ubud-norte/1.jpg" },

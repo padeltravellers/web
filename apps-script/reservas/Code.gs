@@ -281,8 +281,8 @@ function escribirFila_(sh, header, rowIndex, values) {
 
 const EDAD_MIN = 25;
 const EDAD_MAX = 55;
-// TEMPORAL 2026-12-22 (Oriol): Bali viaje 3 acepta hasta 60 para que entre una reserva; vaciar ({}) cuando avise.
-const EDAD_MAX_TEMPORAL = { 'BALI-3': 60 };
+// Excepciones puntuales de edad máxima por salida, p. ej. { 'BALI-3': 60 }. Vacío = nadie (22-dic-2026: usada y retirada).
+const EDAD_MAX_TEMPORAL = {};
 
 function edad_(iso, en) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
