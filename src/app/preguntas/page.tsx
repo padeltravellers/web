@@ -100,7 +100,7 @@ const groups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "¿Necesito seguro de viaje?",
-        a: "Sí, es obligatorio. Tiene que cubrir asistencia médica, repatriación, el pádel y las actividades del viaje, y nos envías una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el seguro Mochilero de IATI, que es para residentes en España de hasta 70 años. Si no es tu caso, escríbenos y lo vemos.",
+        a: "Sí, es obligatorio. Tiene que cubrir asistencia médica, repatriación, el pádel y las actividades del viaje, y nos envías una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el seguro Mochilero de IATI, que es para residentes en España de hasta 70 años. Si no es tu caso, elige otro que cubra lo mismo.",
       },
       {
         q: "¿Necesito visado?",

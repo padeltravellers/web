@@ -1008,7 +1008,7 @@ function Confirmation({ travellers, trip, price, destName }: { travellers: Trave
       <div className="mt-6 bg-pt-green text-white rounded-3xl p-6 md:p-7 text-left">
         <p className="font-display font-bold text-lg">¿Aún sin seguro?</p>
         <p className="text-sm text-pt-cream/80 mt-1 leading-relaxed">
-          Nuestros viajeros suelen ir con el seguro Mochilero de IATI, que es para residentes en España de hasta 70 años. Si no es tu caso, escríbenos y lo vemos.
+          Nuestros viajeros suelen ir con el seguro Mochilero de IATI, que es para residentes en España de hasta 70 años. Si no es tu caso, elige otro que cubra lo mismo.
         </p>
         <div className="flex flex-wrap gap-3 mt-5">
           <a href="https://www.iatiseguros.com/seguros-viaje/21841/seguro-de-viaje-mochilero/?r=09220966471371" target="_blank" rel="noreferrer" className="font-display font-semibold bg-white text-pt-green px-5 py-2.5 rounded-full hover:bg-pt-cream transition">Contratar con IATI →</a>

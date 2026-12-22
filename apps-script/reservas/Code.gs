@@ -442,7 +442,7 @@ function emailHtml_(cfg, r, m) {
     '<ol style="padding-left:20px;margin:0;font-size:14px;line-height:1.65">' +
     '<li>Realizar el pago de la reserva. Cuando lo recibamos, te lo confirmamos.</li>' +
     '<li>Te avisamos en cuanto el grupo llegue a 8 viajeros. Entonces ya puedes comprar tus vuelos.</li>' +
-    '<li>Contrata tu seguro de viaje (obligatorio, que cubra el pádel y las actividades del viaje) y envíanos una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el <a href="' + (cfg.iati_url || 'https://www.iatiseguros.com/seguros-viaje/21841/seguro-de-viaje-mochilero/?r=09220966471371') + '" style="color:' + C_.verde + '">seguro Mochilero de IATI</a>, que es para residentes en España de hasta 70 años. Si no es tu caso, escríbenos y lo vemos.</li>' +
+    '<li>Contrata tu seguro de viaje (obligatorio, que cubra el pádel y las actividades del viaje) y envíanos una copia al menos 15 días antes de salir. Nuestros viajeros suelen ir con el <a href="' + (cfg.iati_url || 'https://www.iatiseguros.com/seguros-viaje/21841/seguro-de-viaje-mochilero/?r=09220966471371') + '" style="color:' + C_.verde + '">seguro Mochilero de IATI</a>, que es para residentes en España de hasta 70 años. Si no es tu caso, elige otro que cubra lo mismo.</li>' +
     '</ol>' +
     // Contacto
     '<div style="text-align:center;margin:30px 0 6px">' +
