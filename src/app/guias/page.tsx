@@ -1,7 +1,6 @@
-import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Img from "@/components/Img";
+import { GuideCard, Kicker } from "@/components/guias/Sections";
 import { guias } from "@/data/guias";
 import { pageMeta } from "@/lib/seo";
 
@@ -9,28 +8,25 @@ export const metadata = pageMeta({
   path: "/guias/",
   title: "Guías para viajar a Bali y jugar al pádel",
   description: "Lo que conviene saber antes de viajar a Bali: ir solo en grupo, jugar al pádel, la mejor época y cuánto cuesta.",
+  image: "/og/bali.jpg",
+  imageAlt: "Bali con Padel Travellers: piscina del club sobre los arrozales",
 });
 
 export default function GuiasPage() {
   return (
     <>
       <Header />
-      <main className="text-pt-ink px-6 lg:px-12 pt-12 pb-6 max-w-6xl mx-auto">
-        <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Guías</p>
-        <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.05] tracking-tight text-pt-green text-balance max-w-3xl">Antes de viajar a Bali</h1>
-        <ul className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-12">
-          {guias.map((g) => (
-            <li key={g.slug}>
-              <Link href={`/guias/${g.slug}/`} className="group block">
-                <span className="relative block aspect-[3/2] rounded-3xl overflow-hidden">
-                  <Img src={g.photo} alt={g.photoAlt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
-                </span>
-                <span className="mt-5 block font-display font-semibold text-2xl text-pt-green leading-snug text-balance">{g.h1}</span>
-                <span className="mt-2 block text-pt-muted leading-relaxed text-pretty">{g.description}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <main className="text-pt-ink px-6 lg:px-12 pt-10 lg:pt-14">
+        <div className="max-w-7xl mx-auto">
+          <Kicker>Guías</Kicker>
+          <h1 className="font-display font-medium text-5xl md:text-7xl leading-[1] tracking-tight text-pt-green text-balance">
+            Antes de viajar <span className="accent text-pt-clay">a Bali</span>
+          </h1>
+          <p className="mt-5 text-pt-muted text-lg md:text-xl leading-relaxed max-w-2xl text-pretty">Cuándo ir, cuánto cuesta, cómo es viajar solo y dónde se juega al pádel. Con lo que hemos aprendido en 9 viajes.</p>
+          <ul className="mt-9 md:mt-12 grid sm:grid-cols-2 gap-5 lg:gap-6">
+            {guias.map((g) => <li key={g.slug}><GuideCard g={g} big sizes="(max-width:640px) 100vw, 50vw" /></li>)}
+          </ul>
+        </div>
       </main>
       <Footer />
     </>

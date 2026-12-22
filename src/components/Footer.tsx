@@ -17,6 +17,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Padel World Experience LLC. Todos los derechos reservados.</span>
         <nav className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
           <Link href="/como-reservar/" className="hover:text-pt-cream/90">Cómo reservar</Link>
+          <Link href="/guias/" className="hover:text-pt-cream/90">Guías</Link>
           <Link href="/aviso-legal/" className="hover:text-pt-cream/90">Aviso legal</Link>
           <Link href="/condiciones-de-contratacion/" className="hover:text-pt-cream/90">Condiciones de contratación</Link>
           <Link href="/politica-de-privacidad-y-proteccion-de-datos/" className="hover:text-pt-cream/90">Privacidad</Link>

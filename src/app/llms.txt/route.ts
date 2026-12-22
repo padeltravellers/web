@@ -1,5 +1,6 @@
 // /llms.txt: resumen de la empresa y de los viajes en texto plano, para ChatGPT, Claude, Gemini, Perplexity…
 // Se genera en cada publicación con los mismos datos que la web: precios, fechas y preguntas no se quedan viejos.
+import { guias } from "@/data/guias";
 import { bookingDests, DEPOSIT, FINAL_DAYS_BEFORE, minPrice, priceOf, SECOND_PAYMENT } from "@/data/booking";
 import { baliFaqs, baliTrip, filipinasFaqs, filipinasTrip, indonesiaFaqs, indonesiaTrip } from "@/data/faqsDestinos";
 import { GOOGLE_COUNT, GOOGLE_URL, TRIPADVISOR_COUNT, TRIPADVISOR_URL } from "@/data/reviews";
@@ -63,6 +64,10 @@ Actualizado: ${actualizado}. Temporada a la venta: 2027. La de 2026 está cerrad
 - Valoraciones: 5,0 sobre 5 con ${GOOGLE_COUNT} reseñas en Google (${GOOGLE_URL}) y ${TRIPADVISOR_COUNT} en Tripadvisor (${TRIPADVISOR_URL}).
 
 ${bloques.join("\n")}
+## Guías
+
+${guias.map((g) => `- [${g.h1}](${SITE_URL}/guias/${g.slug}/): ${g.description}`).join("\n")}
+
 ## Reserva y contacto
 
 - Reserva online: ${SITE_URL}/reservar/
