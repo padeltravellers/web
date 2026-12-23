@@ -194,7 +194,6 @@ export default function IndonesiaPage() {
         <section className="px-6 lg:px-12 py-12 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 order-2 lg:order-1">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Pádel e Indonesia</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-pt-green mb-7">
                 Más allá
                 <br />
@@ -231,7 +230,6 @@ export default function IndonesiaPage() {
         <section className="py-12 lg:py-14 px-6 lg:px-12 bg-pt-cream/30">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-10 max-w-2xl mx-auto">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">La ruta</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl text-pt-green leading-[1.05]">Tres islas, un viaje</h2>
             </div>
             {indonesiaStops.map((s, si) => (
@@ -253,7 +251,6 @@ export default function IndonesiaPage() {
         <section id="itinerario" className="py-12 lg:py-14 px-6 lg:px-12 bg-pt-green-pale/40 scroll-mt-20">
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 text-center">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Itinerario</p>
               <h2 className="font-display font-medium text-4xl md:text-6xl text-pt-green leading-tight">15 días. Día a día.</h2>
               <p className="text-pt-muted mt-3">Pulsa cada día para ver el detalle.</p>
             </div>
@@ -311,7 +308,6 @@ export default function IndonesiaPage() {
         <section className="py-12 lg:py-14 px-6 lg:px-12 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">El pádel</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl leading-[1.05] text-pt-green mb-6">
                 5 partidos de pádel
                 <br />
@@ -343,7 +339,6 @@ export default function IndonesiaPage() {
           <div className="pointer-events-none absolute -bottom-48 -left-40 w-[560px] h-[560px] rounded-full bg-white/5 blur-3xl" aria-hidden />
           <div className="relative max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-10 lg:mb-12">
-              <p className="font-display uppercase tracking-[0.16em] text-base md:text-lg font-semibold text-pt-cream/70 mb-3">Alojamiento</p>
               <h2 className="font-display font-medium text-4xl md:text-6xl leading-[1.05]">
                 Hoteles que también
                 <br />
@@ -435,7 +430,6 @@ export default function IndonesiaPage() {
         <section className="py-12 px-6 lg:px-12">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Qué incluye</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-pt-green leading-[1.05]">Nos encargamos de todo</h2>
             </div>
             <div className="grid md:grid-cols-5 gap-5">
@@ -478,7 +472,6 @@ export default function IndonesiaPage() {
         {/* ¿ES PARA TI? */}
         <section className="py-12 px-6 lg:px-12 bg-pt-green-pale/40">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">¿Es este viaje para ti?</p>
             <h2 className="font-display font-medium text-3xl md:text-5xl text-pt-green leading-[1.05] mb-6">Más que un viaje turístico</h2>
             <p className="text-pt-muted text-lg leading-relaxed mb-4">
               Es compartir cada día con un grupo que viene con ganas de jugar, reír y vivir algo diferente. Partidos en los
@@ -495,8 +488,7 @@ export default function IndonesiaPage() {
         <section className="py-12 lg:py-14 px-6 lg:px-12">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-10">
-              <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">Reseñas</span>
-              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 text-pt-green leading-[1.05]">
+              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-pt-green leading-[1.05]">
                 Lo que dicen los que
                 <br />
                 <span className="accent text-pt-clay">ya viajaron</span>

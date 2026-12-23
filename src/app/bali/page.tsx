@@ -165,7 +165,6 @@ export default function BaliPage() {
         <section className="px-6 lg:px-12 py-12 lg:py-12 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 order-2 lg:order-1">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Nuestra isla favorita</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-pt-green mb-7">
                 Donde empezó
                 <br />
@@ -218,7 +217,6 @@ export default function BaliPage() {
         <section id="itinerario" className="py-12 lg:py-14 px-6 lg:px-12 bg-pt-green-pale/40 scroll-mt-20">
           <div className="max-w-6xl mx-auto">
             <div className="mb-8 text-center">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Itinerario</p>
               <h2 className="font-display font-medium text-4xl md:text-6xl text-pt-green leading-tight">
                 14 días. Día a día.
               </h2>
@@ -308,7 +306,6 @@ export default function BaliPage() {
         <section className="py-12 lg:py-12 px-6 lg:px-12 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Nuestro hogar</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-pt-green mb-6">
                 Hotel
                 <br />
@@ -351,7 +348,6 @@ export default function BaliPage() {
         <section className="py-12 lg:py-12 px-6 lg:px-12 bg-pt-cream/40">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Qué incluye</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-pt-green leading-[1.05]">
                 Todo lo que incluye tu viaje
               </h2>
@@ -398,8 +394,7 @@ export default function BaliPage() {
         <section className="py-12 lg:py-14 px-6 lg:px-12">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-10">
-              <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">Reseñas</span>
-              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 text-pt-green leading-[1.05]">
+              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-pt-green leading-[1.05]">
                 Lo que dicen
                 <br />
                 <span className="accent text-pt-clay">nuestros viajeros</span>
@@ -428,33 +423,32 @@ export default function BaliPage() {
           <div className="absolute -left-32 -bottom-32 w-96 h-96 rounded-full bg-pt-green-soft/40 blur-3xl" />
           <div className="relative max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/70">Precio Bali 2027</span>
-              <h2 className="font-display font-medium text-3xl md:text-5xl mt-2 leading-tight">
+              <h2 className="font-display font-medium text-3xl md:text-5xl leading-tight text-balance">
                 Un precio cerrado, sin sorpresas
               </h2>
             </div>
-            <div className="grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-              <div className="bg-white/10 backdrop-blur rounded-3xl p-8 md:p-9 border border-white/20 flex flex-col">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+              <div className="bg-white/10 backdrop-blur rounded-3xl p-6 sm:p-8 md:p-9 border border-white/20 flex flex-col">
                 <div className="flex items-center justify-between h-7 mb-5">
-                  <span className="text-pt-cream/85 text-sm font-display font-semibold uppercase tracking-[0.12em]">Habitación compartida</span>
-                  <span className="text-xs px-3 py-1 rounded-full bg-pt-cream/20">Recomendado</span>
+                  <span className="text-pt-cream/85 text-[13px] sm:text-sm font-display font-semibold uppercase tracking-[0.06em] sm:tracking-[0.12em] whitespace-nowrap">Habitación compartida</span>
+                  <span className="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-pt-cream/20">Recomendado</span>
                 </div>
                 <div className="flex items-baseline gap-2 mb-3">
-                  <span className="font-display font-bold text-6xl">{d.basePrice}</span>
-                  <span className="text-pt-cream/70">/ persona</span>
+                  <span className="font-display font-bold text-5xl sm:text-6xl">{d.basePrice}</span>
+                  <span className="text-pt-cream/70 whitespace-nowrap">/ persona</span>
                 </div>
                 <p className="text-pt-cream/80 text-[15px] mb-7 whitespace-nowrap">Para dos personas que viajan juntas.</p>
                 <Link href="/reservar/?destino=bali" className="mt-auto block text-center px-6 py-3.5 rounded-full bg-pt-cream text-pt-green font-display font-semibold text-lg hover:bg-white transition">
                   Reservar plaza
                 </Link>
               </div>
-              <div className="bg-white text-pt-ink rounded-3xl p-8 md:p-9 flex flex-col">
+              <div className="bg-white text-pt-ink rounded-3xl p-6 sm:p-8 md:p-9 flex flex-col">
                 <div className="flex items-center h-7 mb-5">
-                  <span className="text-pt-clay text-sm font-display font-semibold uppercase tracking-[0.12em]">Habitación individual</span>
+                  <span className="text-pt-clay text-[13px] sm:text-sm font-display font-semibold uppercase tracking-[0.06em] sm:tracking-[0.12em] whitespace-nowrap">Habitación individual</span>
                 </div>
                 <div className="flex items-baseline gap-2 mb-3">
-                  <span className="font-display font-bold text-6xl text-pt-green">{d.solo}</span>
-                  <span className="text-pt-muted">/ persona</span>
+                  <span className="font-display font-bold text-5xl sm:text-6xl text-pt-green">{d.solo}</span>
+                  <span className="text-pt-muted whitespace-nowrap">/ persona</span>
                 </div>
                 <p className="text-pt-muted text-[15px] mb-7 whitespace-nowrap">Una habitación solo para ti.</p>
                 <Link href="/reservar/?destino=bali" className="mt-auto block text-center px-6 py-3.5 rounded-full bg-pt-green text-white font-display font-semibold text-lg hover:bg-pt-green-soft transition">

@@ -87,7 +87,6 @@ export default function DestinationFaq({ title, faqs, trip }: { title: string; f
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
-          <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Preguntas frecuentes</p>
           <h2 className="font-display font-medium text-3xl md:text-5xl text-pt-green leading-[1.05] text-balance">{title}</h2>
         </div>
         <div className="space-y-3">
