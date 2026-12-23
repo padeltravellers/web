@@ -101,8 +101,8 @@ export default function LeadForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="bg-white border border-pt-green/10 rounded-3xl p-7 md:p-9 grid gap-5">
-      <div className="grid md:grid-cols-2 gap-5">
+    <form onSubmit={onSubmit} className="bg-white border border-pt-green/10 rounded-3xl p-6 sm:p-7 md:p-9 grid grid-cols-1 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <label className="block">
           <span className="block font-display font-medium text-sm text-pt-ink mb-1.5">Nombre*</span>
           <input

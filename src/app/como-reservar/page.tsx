@@ -41,7 +41,6 @@ export default function ReservarPage() {
         {/* DESTINOS */}
         <section className="bg-pt-cream/50 py-10 lg:py-10 px-6 lg:px-12">
           <div className="max-w-6xl mx-auto">
-            <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3 text-center">Elige destino</p>
             <h2 className="font-display font-medium text-3xl md:text-5xl text-pt-green text-center leading-[1.05] mb-12">
               ¿A dónde quieres viajar?
             </h2>
@@ -107,7 +106,7 @@ export default function ReservarPage() {
 
             <div className="bg-white border border-pt-green/10 rounded-3xl p-7 md:p-12">
               <p className="font-display uppercase tracking-[0.26em] text-xs font-semibold text-pt-clay mb-5">Política de cancelación</p>
-              <h2 className="font-display font-medium text-3xl md:text-4xl text-pt-green leading-tight mb-7">
+              <h2 className="font-display font-medium text-3xl md:text-4xl text-pt-green leading-tight mb-7 text-balance">
                 Flexibles cuando podemos
               </h2>
               <ul className="space-y-3">
@@ -126,7 +125,6 @@ export default function ReservarPage() {
         <section className="py-10 lg:py-10 px-6 lg:px-12 bg-pt-cream">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-10">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Empieza por aquí</p>
               <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-pt-green leading-[1.05] mb-6">
                 Déjanos tus datos
                 <br />

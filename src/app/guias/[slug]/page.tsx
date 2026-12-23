@@ -73,7 +73,7 @@ export default async function GuiaPage({ params }: Props) {
             <div className="absolute inset-0 flex items-end">
               <div className="w-full px-6 lg:px-12 pb-10 lg:pb-14 text-white fade-up">
                 <div className="max-w-7xl mx-auto">
-                <Link href="/guias/" className="inline-block font-display uppercase tracking-[0.12em] text-pt-cream text-base md:text-lg font-semibold mb-3 hover:text-white">Guías · {g.kicker}</Link>
+                <Link href="/guias/" className="inline-block font-display uppercase tracking-[0.12em] text-pt-cream text-base md:text-lg font-semibold mb-3 hover:text-white">Guías</Link>
                 <h1 className="font-display font-medium text-5xl md:text-7xl lg:text-8xl leading-[0.98] tracking-tight text-balance max-w-5xl">{g.h1}</h1>
                 </div>
               </div>

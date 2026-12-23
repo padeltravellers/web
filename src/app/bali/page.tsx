@@ -492,7 +492,7 @@ export default function BaliPage() {
         {/* PDF LEAD MAGNET */}
         <section className="px-6 lg:px-12 py-6 lg:py-8">
           <div className="max-w-6xl mx-auto">
-            <PdfLeadMagnet variant="dark" kicker="¿Quieres todo el detalle? · PDF" />
+            <PdfLeadMagnet variant="dark" />
           </div>
         </section>
 

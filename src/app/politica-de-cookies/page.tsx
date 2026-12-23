@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function Cookies() {
   return (
-    <LegalLayout kicker="Cookies" title="Política de cookies">
+    <LegalLayout title="Política de cookies">
       <p>
         En {c.website} utilizamos cookies y tecnologías similares para mejorar tu experiencia de
         navegación, analizar el uso del sitio y mostrar contenido relevante. En esta política te
@@ -61,7 +61,7 @@ export default function Cookies() {
             <td><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Política Google</a></td>
           </tr>
           <tr>
-            <td>Meta (Facebook/Instagram)</td>
+            <td>Meta (Facebook e Instagram)</td>
             <td>Medición de campañas publicitarias y remarketing.</td>
             <td><a href="https://www.facebook.com/about/privacy" target="_blank" rel="noreferrer">Política Meta</a></td>
           </tr>

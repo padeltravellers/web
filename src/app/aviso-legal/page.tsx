@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function AvisoLegal() {
   return (
-    <LegalLayout kicker="Términos y condiciones" title="Aviso legal">
+    <LegalLayout title="Aviso legal">
       <p>
         El presente aviso legal regula el acceso, navegación y uso del sitio web {c.website}{" "}
         (en adelante, el «Sitio Web»), titularidad de {c.name}. El acceso al Sitio Web implica

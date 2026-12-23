@@ -27,7 +27,6 @@ export type Guia = {
   title: string; // título para Google
   h1: string;
   description: string;
-  kicker: string;
   hero: Photo;
   og: string;
   /** Respuesta directa, en 2-3 frases: es lo que citan Google y los asistentes de IA. */
@@ -73,7 +72,6 @@ export const months: { name: string; rain: 0 | 1 | 2; crowd: 1 | 2 | 3; note?: s
 const lista: Guia[] = [
   {
     slug: "viajar-solo-a-bali-en-grupo",
-    kicker: "Viajar solo",
     title: "Viajar solo a Bali en grupo: cómo funciona",
     h1: "Viajar solo a Bali en grupo",
     description: "Cómo es ir solo o sola a Bali con un grupo: con quién viajas, cómo son las habitaciones, cuánto cuesta y qué mirar antes de reservar.",
@@ -88,7 +86,7 @@ const lista: Guia[] = [
     ],
     sections: [
       {
-        t: "split", id: "grupo", nav: "Con quién viajas", kicker: "El grupo", title: "Con quién", accent: "vas a viajar",
+        t: "split", id: "grupo", nav: "Con quién viajas", title: "Con quién", accent: "vas a viajar",
         text: [
           "Los grupos son de **8 a 12 personas**. Hay gente que viene sola, parejas y amigos. La mayoría tiene entre 30 y 50 años y algo en común desde el primer día: el pádel.",
           "Eso cambia mucho las cosas. El segundo día ya hay partido y vamos rotando parejas, así que en una mañana has jugado con casi todos. No hace falta forzar la conversación.",
@@ -99,7 +97,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "split", id: "habitacion", nav: "Las habitaciones", kicker: "Las habitaciones", title: "Si vienes solo,", accent: "duermes solo", tone: "cream", flip: true,
+        t: "split", id: "habitacion", nav: "Las habitaciones", title: "Si vienes solo,", accent: "duermes solo", tone: "cream", flip: true,
         text: [
           "**Nunca te ponemos con alguien que no conoces.** Es lo primero que conviene preguntar en cualquier viaje en grupo, porque en muchos se comparte habitación con desconocidos.",
           `La habitación individual cuesta ${eur(I)} y la compartida, ${eur(C)} por persona. Son ${eur(I - C)} de diferencia por 13 noches con tu propio espacio.`,
@@ -110,7 +108,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "cards", id: "plan", nav: "Qué está organizado", kicker: "El plan", title: "Qué está organizado y qué haces a tu aire",
+        t: "cards", id: "plan", nav: "Qué está organizado", title: "Qué está organizado y qué haces a tu aire",
         items: [
           { title: "Organizado", text: "El hotel, los desayunos, los traslados, los partidos, las clases, las visitas y las entradas.", photo: { src: "/photos/bali/ubud/3.jpg", alt: "Grupo en los arrozales de Ubud", pos: "50% 75%" } },
           { title: "Acompañado", text: "Un coordinador local, balinés y jugador de pádel, está con el grupo todo el viaje.", photo: { src: "/photos/bali/cafe/2.jpg", alt: "El grupo escucha la explicación en una plantación de café" } },
@@ -124,7 +122,7 @@ const lista: Guia[] = [
         photo: { src: "/photos/bali/amed/4.jpg", alt: "Volcán de Bali sobre un mar de nubes al amanecer" },
       },
       {
-        t: "qa", id: "preguntas-clave", nav: "Qué preguntar antes", kicker: "Antes de reservar", title: "5 preguntas para hacer", accent: "a cualquier viaje en grupo", tone: "pale",
+        t: "qa", id: "preguntas-clave", nav: "Qué preguntar antes", title: "5 preguntas para hacer", accent: "a cualquier viaje en grupo", tone: "pale",
         intro: "Con nosotros o con otros. Estas son nuestras respuestas.",
         items: [
           { q: "¿Dormiré con alguien que no conozco?", a: "No, nunca." },
@@ -144,7 +142,6 @@ const lista: Guia[] = [
   },
   {
     slug: "jugar-al-padel-en-bali",
-    kicker: "Pádel",
     title: "Jugar al pádel en Bali: pistas, clima y consejos",
     h1: "Jugar al pádel en Bali",
     description: "Cómo es jugar al pádel en Bali: el club, las pistas cubiertas, a qué hora jugar con el calor, qué llevar en la maleta y cómo encontrar partido.",
@@ -159,7 +156,7 @@ const lista: Guia[] = [
     ],
     sections: [
       {
-        t: "split", id: "club", nav: "El club", kicker: "Bali Padel Academy", title: "Un club", accent: "entre arrozales",
+        t: "split", id: "club", nav: "El club", title: "Un club", accent: "entre arrozales",
         text: [
           "Hace unos años casi nadie jugaba al pádel en Bali. Hoy hay clubs por toda la zona de Canggu y una comunidad de jugadores que viven en la isla o están de paso.",
           "El club de nuestros viajes es Bali Padel Academy. Juegas a la sombra y no pierdes el partido si llueve.",
@@ -171,7 +168,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "cards", id: "dia", nav: "Un día de pádel", kicker: "A qué hora jugar", title: "Un día de pádel en Bali", tone: "cream",
+        t: "cards", id: "dia", nav: "Un día de pádel", title: "Un día de pádel en Bali", tone: "cream",
         intro: "Bali es húmeda todo el año y un partido de hora y media se nota más que en España. Por eso lo ponemos por la mañana.",
         items: [
           { tag: "Mañana", title: "Partido o clase", text: "Hora y media de partido por niveles, o una hora de clase en grupos de hasta 4.", photo: { src: "/photos/bali/partidos/2.jpg", alt: "Partido del grupo en Bali Padel Academy", pos: "50% 70%" } },
@@ -180,7 +177,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "panel", id: "maleta", nav: "Qué llevar", kicker: "La maleta", title: "Qué llevar para jugar",
+        t: "panel", id: "maleta", nav: "Qué llevar", title: "Qué llevar para jugar",
         photo: { src: "/photos/bali/entrenos/1.jpg", alt: "Clase de pádel con un entrenador del club", pos: "50% 60%" },
         items: [
           { title: "Tu pala", text: "Pregunta a tu aerolínea si la aceptan en cabina. Si no, bien protegida en la maleta facturada." },
@@ -191,7 +188,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "split", id: "libre", nav: "Si vas por libre", kicker: "Por tu cuenta", title: "Encontrar partido", accent: "si vas por libre", flip: true,
+        t: "split", id: "libre", nav: "Si vas por libre", title: "Encontrar partido", accent: "si vas por libre", flip: true,
         text: [
           "Bali Padel Academy está en Playtomic, así que puedes reservar pista o apuntarte a partidos igual que en España.",
           "Reserva con días de margen si viajas en julio o agosto. Y el primer día, baja una marcha: vienes de un vuelo largo y con 6 horas de diferencia en verano.",
@@ -199,7 +196,7 @@ const lista: Guia[] = [
         photos: [{ src: "/photos/extra/padel-action/5.jpg", alt: "Pista de Bali Padel Academy vista desde la zona de descanso" }],
       },
       {
-        t: "split", id: "viaje", nav: "En nuestro viaje", kicker: "Con Padel Travellers", title: "El pádel", accent: "en nuestro viaje", tone: "pale",
+        t: "split", id: "viaje", nav: "En nuestro viaje", title: "El pádel", accent: "en nuestro viaje", tone: "pale",
         text: [
           "En 14 días jugamos **4 partidos de hora y media** y hacemos **2 horas de clase a la semana**. Las parejas rotan y los partidos se organizan por niveles.",
           "No todo es pádel. También hay templos, arrozales, playas y una clase de surf. Lo tienes día a día en el [viaje de pádel a Bali](/bali/).",
@@ -216,7 +213,6 @@ const lista: Guia[] = [
   },
   {
     slug: "mejor-epoca-para-viajar-a-bali",
-    kicker: "Cuándo ir",
     title: "Mejor época para viajar a Bali, mes a mes",
     h1: "Mejor época para viajar a Bali",
     description: "Cuándo ir a Bali: época seca de abril a octubre, lluvias de noviembre a marzo, qué meses hay más gente y cuáles elegir para playa, surf y pádel.",
@@ -231,11 +227,11 @@ const lista: Guia[] = [
     ],
     sections: [
       {
-        t: "months", id: "calendario", nav: "Mes a mes", kicker: "El año en Bali", title: "Bali, mes a mes", tone: "cream",
+        t: "months", id: "calendario", nav: "Mes a mes", title: "Bali, mes a mes", tone: "cream",
         intro: "En Bali no hay invierno ni verano. Hay una época seca y otra de lluvias, y la temperatura cambia poco de un mes a otro.",
       },
       {
-        t: "cards", id: "elegir", nav: "Qué mes elegir", kicker: "Qué mes elegir", title: "Según lo que busques",
+        t: "cards", id: "elegir", nav: "Qué mes elegir", title: "Según lo que busques",
         items: [
           { tag: "Abril y mayo", title: "Bali en verde", text: "Acaban las lluvias y los arrozales y las cascadas están en su mejor momento.", photo: { src: "/photos/bali/ubud-norte/2.jpg", alt: "Cascada en el norte de Bali" } },
           { tag: "Junio y septiembre", title: "El equilibrio", text: "Tiempo seco y menos gente que en pleno verano. Si puedes elegir, son una gran opción.", photo: { src: "/photos/bali/uluwatu/2.jpg", alt: "Templo de Uluwatu sobre el acantilado" } },
@@ -271,7 +267,6 @@ const lista: Guia[] = [
   },
   {
     slug: "cuanto-cuesta-viajar-a-bali",
-    kicker: "Presupuesto",
     title: "Cuánto cuesta viajar a Bali 2 semanas en 2027",
     h1: "Cuánto cuesta viajar a Bali",
     description: "Presupuesto real para 2 semanas en Bali en 2027: vuelos desde España, hotel, visado, tasa turística, seguro y comidas, con un ejemplo sumado.",
@@ -286,12 +281,12 @@ const lista: Guia[] = [
     ],
     sections: [
       {
-        t: "budget", id: "ejemplo", nav: "El ejemplo, sumado", kicker: "El ejemplo", title: "Dos semanas en Bali, sumadas",
+        t: "budget", id: "ejemplo", nav: "El ejemplo, sumado", title: "Dos semanas en Bali, sumadas",
         intro: "Lo que más pesa es el viaje y el vuelo. Una vez allí, el día a día es barato.",
         note: "Faltan por sumar el seguro de viaje, las comidas y cenas y lo que hagas en los días libres.",
       },
       {
-        t: "split", id: "vuelo", nav: "El vuelo", kicker: "El vuelo", title: "Entre 800 y 1.100 €,", accent: "con una escala", tone: "pale",
+        t: "split", id: "vuelo", nav: "El vuelo", title: "Entre 800 y 1.100 €,", accent: "con una escala", tone: "pale",
         text: [
           `No hay vuelos directos entre España y Bali: se hace una escala como mínimo. Con antelación, lo habitual es pagar entre ${X.vueloMin} y ${eur(X.vueloMax)} ida y vuelta.`,
           "Julio y agosto son los meses más caros. Es un precio orientativo que cambia cada día, así que compra en cuanto se confirme el grupo.",
@@ -302,7 +297,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "cards", id: "alli", nav: "Los gastos allí", kicker: "En Bali", title: "Lo que pagarás allí", tone: "cream",
+        t: "cards", id: "alli", nav: "Los gastos allí", title: "Lo que pagarás allí", tone: "cream",
         items: [
           { tag: `Unos ${eur(X.visado)}`, title: "Visado", text: "500.000 rupias. Se saca online antes de viajar o al llegar al aeropuerto. El pasaporte debe tener 6 meses de validez.", photo: { src: "/photos/extra/templos/2.jpg", alt: "Templo junto a una calle de Bali", pos: "50% 60%" } },
           { tag: "Menos de 10 €", title: "Tasa turística", text: "150.000 rupias por persona. Se paga online o al llegar a la isla.", photo: { src: "/photos/bali/tanah-lot/1.jpg", alt: "Templo de Tanah Lot al atardecer", pos: "50% 60%" } },
@@ -311,7 +306,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "split", id: "incluye", nav: "Qué incluye el viaje", kicker: "El viaje", title: "Qué entra", accent: `en los ${eur(C)}`, flip: true,
+        t: "split", id: "incluye", nav: "Qué incluye el viaje", title: "Qué entra", accent: `en los ${eur(C)}`, flip: true,
         text: [`No hay bote común al llegar. Se paga en 3 plazos: ${eur(DEPOSIT)} al reservar, ${eur(SECOND_PAYMENT)} cuando se confirma el grupo y el resto, ${FINAL_DAYS_BEFORE} días antes de salir.`],
         list: [
           "13 noches de hotel en habitación privada, con desayuno",
@@ -326,7 +321,7 @@ const lista: Guia[] = [
         ],
       },
       {
-        t: "panel", id: "ahorrar", nav: "Cómo gastar menos", kicker: "Ahorrar", title: "Cómo gastar menos",
+        t: "panel", id: "ahorrar", nav: "Cómo gastar menos", title: "Cómo gastar menos",
         photo: { src: "/photos/bali/ubud/4.jpg", alt: "Viajeros en el mercado de Ubud" },
         items: [
           { title: "Comparte habitación", text: `Si vienes con alguien, son ${eur(I - C)} menos por persona.` },

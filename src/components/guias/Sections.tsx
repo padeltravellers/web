@@ -133,7 +133,6 @@ function Panel({ s }: { s: Section & { t: "panel" } }) {
     <div className="max-w-7xl mx-auto grid lg:grid-cols-12 rounded-3xl overflow-hidden bg-pt-green text-white">
       <Shot p={s.photo} className="lg:col-span-5 aspect-[4/3] lg:aspect-auto lg:min-h-[36rem]" sizes="(max-width:1024px) 100vw, 42vw" />
       <div className="lg:col-span-7 p-7 md:p-12 lg:p-14 self-center">
-        <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/70 mb-3">{s.kicker}</p>
         <h2 className="font-display font-medium text-4xl md:text-5xl leading-[1.05] text-balance mb-7">{s.title}</h2>
         <ul className="divide-y divide-white/15">
           {s.items.map((x) => (
@@ -289,7 +288,6 @@ export function GuideCard({ g, sizes, big = false }: { g: Guia; sizes: string; b
         <Img src={g.hero.src} alt={g.hero.alt} fill sizes={sizes} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={g.hero.pos ? { objectPosition: g.hero.pos } : undefined} />
         <div className="absolute inset-0 bg-gradient-to-t from-pt-ink/90 via-pt-ink/25 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-white">
-          <p className="font-display font-semibold text-pt-cream mb-1.5">{g.kicker}</p>
           <p className={`font-display font-medium leading-[1.08] text-balance ${big ? "text-3xl md:text-4xl lg:text-5xl" : "text-3xl"}`}>{g.h1}</p>
           <p className="mt-4 inline-flex items-center gap-2 font-display font-semibold">
             Leer la guía

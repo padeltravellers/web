@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { GuideCard, Kicker } from "@/components/guias/Sections";
+import { GuideCard } from "@/components/guias/Sections";
 import { guias } from "@/data/guias";
 import { pageMeta } from "@/lib/seo";
 
@@ -18,7 +18,6 @@ export default function GuiasPage() {
       <Header />
       <main className="text-pt-ink px-6 lg:px-12 pt-10 lg:pt-14">
         <div className="max-w-7xl mx-auto">
-          <Kicker>Guías</Kicker>
           <h1 className="font-display font-medium text-5xl md:text-7xl leading-[1] tracking-tight text-pt-green text-balance">
             Antes de viajar <span className="accent text-pt-clay">a Bali</span>
           </h1>

@@ -148,7 +148,6 @@ export default function PreguntasPage() {
       <Header />
       <main className="text-pt-ink">
         <section className="px-6 lg:px-12 pt-14 pb-10 lg:pt-14 lg:pb-12 max-w-4xl mx-auto text-center">
-          <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">Preguntas frecuentes</p>
           <h1 className="font-display font-medium text-5xl md:text-7xl text-pt-green leading-[1.05]">
             Lo que nos
             <br />

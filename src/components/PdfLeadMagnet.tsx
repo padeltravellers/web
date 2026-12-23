@@ -5,8 +5,6 @@ interface Props {
   variant?: "card" | "inline" | "dark";
   /** override del título */
   title?: React.ReactNode;
-  /** override del kicker */
-  kicker?: string;
 }
 
 // === CTA hacia el form único de contacto ===
@@ -18,7 +16,6 @@ const CTA_HREF = "/contacto?wants=pdf";
 export default function PdfLeadMagnet({
   variant = "card",
   title,
-  kicker,
 }: Props) {
   // === VARIANT: dark (fondo verde profundo) — COMPACTO ===
   if (variant === "dark") {
@@ -27,9 +24,6 @@ export default function PdfLeadMagnet({
         <div className="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-pt-clay/20 blur-3xl" />
         <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
           <div className="md:flex-1">
-            <p className="font-display uppercase tracking-[0.22em] text-[10px] md:text-xs font-semibold text-pt-cream/70 mb-2">
-              {kicker || "Programa completo · PDF"}
-            </p>
             <h3 className="font-display font-medium text-xl md:text-2xl leading-snug">
               {title || (
                 <>Recibe el dossier completo del viaje <span className="accent text-pt-cream">al instante</span></>
@@ -76,9 +70,6 @@ export default function PdfLeadMagnet({
     <div className="bg-white border border-pt-green/15 rounded-3xl p-8 md:p-12 shadow-sm">
       <div className="grid md:grid-cols-[1fr_auto] gap-10 items-center">
         <div>
-          <p className="font-display uppercase tracking-[0.26em] text-xs md:text-sm font-semibold text-pt-clay mb-4">
-            {kicker || "Programa completo"}
-          </p>
           <h3 className="font-display font-medium text-3xl md:text-5xl leading-[1.05] text-pt-green mb-5">
             {title || (
               <>

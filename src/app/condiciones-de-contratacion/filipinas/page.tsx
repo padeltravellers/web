@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function CondicionesPage() {
   return (
-    <LegalLayout kicker="Legal" title="Condiciones de contratación">
+    <LegalLayout title="Condiciones de contratación">
       <p>
         Estas son las condiciones del viaje <strong>Pádel y Filipinas</strong> (Manila, Bohol, Moalboal y Siargao). Las de los otros viajes están en{" "}
         <Link href="/condiciones-de-contratacion/">condiciones de Bali</Link> y{" "}

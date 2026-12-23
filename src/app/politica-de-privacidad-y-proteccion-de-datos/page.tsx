@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function Privacidad() {
   return (
-    <LegalLayout kicker="Protección de datos" title="Política de privacidad">
+    <LegalLayout title="Política de privacidad">
       <p>
         La privacidad de los usuarios es una prioridad para {c.name}. En esta Política de
         Privacidad explicamos cómo recabamos, tratamos y protegemos tus datos personales cuando
