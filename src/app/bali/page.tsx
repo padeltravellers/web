@@ -331,16 +331,16 @@ export default function BaliPage() {
             </div>
             <div className="lg:col-span-7 grid grid-cols-2 grid-rows-2 gap-3 lg:gap-4">
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                <Img src="/photos/villa/1.jpg" alt="Habitación" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                <Img src="/photos/villa/1.jpg" alt="Habitación del hotel en Canggu" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
               </div>
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                <Img src="/photos/villa/2.jpg" alt="Piscina" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                <Img src="/photos/villa/2.jpg" alt="Desayuno del hotel" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
               </div>
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                <Img src="/photos/villa/3.jpg" alt="Hotel" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                <Img src="/photos/villa/3.jpg" alt="Baño de la habitación" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
               </div>
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                <Img src="/photos/villa/4.jpg" alt="Desayuno" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
+                <Img src="/photos/villa/4.jpg" alt="Piscina del hotel" fill className="object-cover" sizes="(max-width:1024px) 50vw, 30vw" />
               </div>
             </div>
           </div>
