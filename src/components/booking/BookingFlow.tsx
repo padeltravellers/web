@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Img from "@/components/Img";
 import CountryPicker from "@/components/CountryPicker";
-import { track } from "@/lib/track";
+import { track, trackStep } from "@/lib/track";
+import { WA_ICON } from "@/components/SocialIcons";
 import { destinations } from "@/data/destinations";
 import { contact } from "@/data/content";
 import {
@@ -95,6 +96,41 @@ const emptyTraveller = (): Traveller => ({
   emergenciaTelefono: "",
 });
 
+// 2026-12-23 (Oriol): si alguien sale a medias, al volver encuentra lo que llevaba. El viaje elegido se guarda 30 días en su
+// navegador; nombre, email, teléfono, ciudad y nivel, solo mientras la pestaña siga abierta. El documento, la fecha de
+// nacimiento, la salud y el contacto de emergencia NO se guardan nunca: se piden siempre.
+const SAVE_TRIP = "pt_reserva";
+const SAVE_PEOPLE = "pt_reserva_datos";
+const SAVE_DAYS = 30;
+const SAFE_FIELDS = ["nombre", "apellidos", "email", "prefijo", "telefono", "ciudad", "nivel"] as const;
+type Saved = { dest: string; n: number; room: RoomKey | null; ts: number };
+function readSaved(): Saved | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_TRIP) || "null") as Saved | null;
+    if (!s || Date.now() - s.ts > SAVE_DAYS * 86400000) return null;
+    const d = bookingDests[s.dest]?.departures.find((x) => x.n === s.n);
+    return d && Date.parse(d.start) > Date.now() ? s : null;
+  } catch {
+    return null;
+  }
+}
+function readPeople(): Partial<Traveller>[] {
+  try {
+    const p = JSON.parse(sessionStorage.getItem(SAVE_PEOPLE) || "[]");
+    return Array.isArray(p) ? p : [];
+  } catch {
+    return [];
+  }
+}
+function clearSaved() {
+  try {
+    localStorage.removeItem(SAVE_TRIP);
+    sessionStorage.removeItem(SAVE_PEOPLE);
+  } catch {}
+}
+
+const STEP_LABEL = ["paso-1-destino", "paso-2-fecha", "paso-3-datos", "paso-4-confirmar"];
+
 type Errors = Partial<Record<keyof Traveller, string>>;
 
 const EDAD_FUERA = "edad_fuera";
@@ -140,6 +176,34 @@ export default function BookingFlow() {
   const [errMsg, setErrMsg] = useState("");
   const [plazas, setPlazas] = useState<Record<string, Plaza>>({});
   const [hp, setHp] = useState(""); // honeypot anti-bots
+  const [saved, setSaved] = useState<Saved | null>(null);
+
+  // Lo que dejó a medias la última vez
+  useEffect(() => {
+    setSaved(readSaved());
+    const people = readPeople();
+    if (people.length) setTravellers(people.slice(0, 2).map((p) => ({ ...emptyTraveller(), ...Object.fromEntries(SAFE_FIELDS.filter((k) => typeof p?.[k] === "string").map((k) => [k, p[k]])) })));
+  }, []);
+  useEffect(() => {
+    if (!dest || tripN === null || status === "done") return;
+    try {
+      localStorage.setItem(SAVE_TRIP, JSON.stringify({ dest, n: tripN, room, ts: Date.now() }));
+    } catch {}
+  }, [dest, tripN, room, status]);
+  useEffect(() => {
+    if (status === "done" || !travellers.some((t) => t.nombre || t.email || t.telefono)) return;
+    try {
+      sessionStorage.setItem(SAVE_PEOPLE, JSON.stringify(travellers.map((t) => Object.fromEntries(SAFE_FIELDS.map((k) => [k, t[k]])))));
+    } catch {}
+  }, [travellers, status]);
+
+  // Medición: a qué paso llega cada visita (una vez por paso)
+  const seenSteps = useRef(new Set<number>());
+  useEffect(() => {
+    if (seenSteps.current.has(step)) return;
+    seenSteps.current.add(step);
+    trackStep(STEP_LABEL[step]);
+  }, [step]);
 
   useEffect(() => {
     if (!ENDPOINT) return;
@@ -194,6 +258,24 @@ export default function BookingFlow() {
       return n === 2 ? [tv[0], tv[1] || emptyTraveller()] : [tv[0]];
     });
   }, [room]);
+
+  /** Sigue donde lo dejó. Apunta los pasos en el historial para que «atrás» funcione como siempre. */
+  function resume(s: Saved) {
+    setDest(s.dest);
+    setTripN(s.n);
+    setRoom(s.room);
+    setSaved(null);
+    const n = s.room === "compartida" ? 2 : 1;
+    const l = plazas[`${bookingDests[s.dest].prefix}-${s.n}`]?.libres;
+    const to = s.room && (l === undefined || l >= n) ? 2 : 1;
+    const st = window.history.state || {};
+    window.history.replaceState({ ...st, ptStep: 0 }, "");
+    for (let i = 1; i <= to; i++) window.history.pushState({ ...st, ptStep: i }, "");
+    setTouched(false);
+    setStep(to);
+    trackStep("reanuda");
+    document.getElementById("reserva")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   const bd = bookingDests[dest || "bali"];
   const code = (n: number) => `${bd.prefix}-${n}`;
@@ -327,6 +409,8 @@ export default function BookingFlow() {
         console.info("[reserva prototipo]", Object.fromEntries(body));
       }
       setStatus("done");
+      clearSaved();
+      trackStep("reserva-enviada");
       track("Purchase", { content_name: code(trip.n), content_category: room, value: priceOf(trip, room) * travellers.length, currency: "EUR", num_items: travellers.length });
       document.getElementById("reserva")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
@@ -349,8 +433,9 @@ export default function BookingFlow() {
           {/* PASO 1 · DESTINO */}
           {step === 0 && (
             <section>
+              {saved && <ResumeCard saved={saved} onResume={() => resume(saved)} onDiscard={() => { clearSaved(); setSaved(null); setTravellers([emptyTraveller()]); }} />}
               <StepTitle eyebrow="Paso 1" title="Elige destino" />
-              <div className="grid md:grid-cols-3 gap-5">
+              <div className="grid lg:grid-cols-3 gap-5">
                 {destinations.map((d) => {
                   const open = BOOKABLE.includes(d.slug);
                   return (
@@ -363,16 +448,23 @@ export default function BookingFlow() {
                         setDest(d.slug);
                         go(1);
                       }}
-                      className={`group relative text-left rounded-3xl overflow-hidden aspect-[4/5] md:aspect-[3/4] transition ${open ? "cursor-pointer hover:shadow-2xl hover:-translate-y-1 focus-visible:ring-4 focus-visible:ring-pt-clay/40 outline-none" : "cursor-not-allowed"}`}
+                      className={`group relative text-left rounded-3xl overflow-hidden aspect-[4/5] sm:aspect-[16/9] lg:aspect-[3/4] transition ${open ? "cursor-pointer hover:shadow-2xl hover:-translate-y-1 focus-visible:ring-4 focus-visible:ring-pt-clay/40 outline-none" : "cursor-not-allowed"}`}
                     >
-                      <Img src={d.hero} alt={d.name} fill sizes="(max-width:768px) 100vw, 33vw" className={`object-cover transition-transform duration-700 ${open ? "group-hover:scale-105" : "grayscale-[60%]"}`} />
+                      <Img src={d.hero} alt={d.name} fill sizes="(max-width:1024px) 100vw, 33vw" className={`object-cover transition-transform duration-700 ${open ? "group-hover:scale-105" : "grayscale-[60%]"}`} />
                       <div className="absolute inset-0 bg-gradient-to-t from-pt-ink/90 via-pt-ink/25 to-transparent" />
                       <span className={`absolute top-4 left-4 px-3 py-1.5 rounded-full text-[10px] font-display uppercase tracking-[0.22em] ${open ? "bg-white text-pt-green" : "bg-white/20 backdrop-blur text-white"}`}>
                         {open ? "Reserva abierta 2027" : d.status === "info" ? "Nuevo 2027" : "Próximamente"}
                       </span>
                       <div className="absolute left-6 right-6 bottom-6 text-white">
                         <h3 className="font-display font-medium text-5xl leading-none">{d.name}</h3>
-                        <p className="text-white/90 text-base mt-3 leading-relaxed">{d.shortPitch}</p>
+                        <p className="text-white/90 text-base mt-3 leading-relaxed text-pretty lg:min-h-[4.9rem]">{d.shortPitch}</p>
+                        {open && (
+                          <p className="mt-4 font-display">
+                            <span className="text-white/80 text-sm">Desde </span>
+                            <span className="font-semibold text-2xl tabular-nums">{eur(minPrice(bookingDests[d.slug].departures, "compartida"))}</span>
+                            <span className="text-white/80 text-sm"> / persona</span>
+                          </p>
+                        )}
                         {open ? (
                           <span className="inline-flex items-center gap-2 mt-6 font-display font-semibold text-lg bg-pt-clay text-white px-7 py-3.5 rounded-full shadow-lg group-hover:gap-3 group-hover:brightness-105 transition-all">
                             Reservar {d.name} <span aria-hidden>→</span>
@@ -475,7 +567,7 @@ export default function BookingFlow() {
               <StepTitle
                 eyebrow="Paso 3"
                 title={pax === 2 ? "Vuestros datos" : "Tus datos"}
-                text="Tal como aparecen en el pasaporte."
+                text="Ten a mano el DNI o el pasaporte y escríbelos tal como aparecen."
               />
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] w-px h-px opacity-0" value={hp} onChange={(e) => setHp(e.target.value)} />
               <div className="space-y-6">
@@ -545,6 +637,9 @@ export default function BookingFlow() {
             </section>
           )}
 
+          {/* Dudas: WhatsApp con el viaje ya escrito */}
+          {step > 0 && <HelpLine text={trip ? `Hola! Estoy reservando el viaje a ${bd.name} (Viaje ${trip.label ?? trip.n}, del ${trip.range.replace(/\s*–\s*/, " al ")} de 2027) y tengo una duda` : `Hola! Me interesa el viaje a ${bd.name} y tengo una duda sobre la reserva`} />}
+
           {/* Navegación */}
           {step > 0 && (
             <div className="flex items-center justify-between gap-4 mt-10">
@@ -580,10 +675,10 @@ export default function BookingFlow() {
 
       {/* Barra móvil */}
       {step > 0 && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-pt-green/10 pl-4 pr-24 py-3 flex items-center justify-between gap-3">
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-pt-green/10 pl-4 pr-24 py-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="text-[11px] uppercase tracking-[0.18em] text-pt-muted font-display truncate">{trip ? `${bd.name} · ${trip.range}` : `${bd.name} 2027`}</p>
-            <p className="font-display font-bold text-pt-green truncate">{price ? `${eur(price * pax)} · hoy ${eur(DEPOSIT * pax)}` : `Reserva con ${eur(DEPOSIT)}`}</p>
+            <p className="font-display font-bold text-pt-green text-[13px] min-[420px]:text-base whitespace-nowrap">{price ? `${eur(price * pax)} · hoy ${eur(DEPOSIT * pax)}` : `Reserva con ${eur(DEPOSIT)}`}</p>
           </div>
           {step < STEPS.length - 1 ? (
             <button type="button" onClick={next} className={`shrink-0 font-display font-semibold bg-pt-green text-white px-5 py-3 rounded-full ${canNext ? "" : "opacity-50"}`}>
@@ -783,6 +878,40 @@ function Stepper({ step, onJump }: { step: number; onJump: (i: number) => void }
         );
       })}
     </ol>
+  );
+}
+
+/** Reserva a medias de otra visita: seguir o empezar de nuevo. */
+function ResumeCard({ saved, onResume, onDiscard }: { saved: Saved; onResume: () => void; onDiscard: () => void }) {
+  const b = bookingDests[saved.dest];
+  const d = b.departures.find((x) => x.n === saved.n)!;
+  return (
+    <div className="mb-10 rounded-3xl border-2 border-pt-clay/40 bg-pt-cream/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+      <div>
+        <p className="font-display font-semibold text-pt-clay text-sm">Tienes una reserva a medias</p>
+        <p className="font-display font-medium text-xl text-pt-green mt-1 text-balance">{b.name}, {d.range}</p>
+        {saved.room && <p className="text-sm text-pt-muted mt-0.5">{rooms[saved.room].label}</p>}
+      </div>
+      <div className="flex items-center gap-5">
+        <button type="button" onClick={onResume} className="font-display font-semibold bg-pt-green text-white px-7 py-3.5 rounded-full hover:bg-pt-ink transition">Seguir</button>
+        <button type="button" onClick={onDiscard} className="font-display font-medium text-sm text-pt-green underline underline-offset-4">Empezar de nuevo</button>
+      </div>
+    </div>
+  );
+}
+
+function HelpLine({ text }: { text: string }) {
+  return (
+    <a
+      href={`${contact.whatsappLink}?text=${encodeURIComponent(text)}`}
+      target="_blank"
+      rel="noopener"
+      className="mt-8 flex items-center gap-3 rounded-2xl border border-pt-green/15 bg-white px-5 py-4 text-pt-green hover:border-pt-green/40 transition-colors"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="shrink-0 text-[#1fa855]"><path d={WA_ICON} /></svg>
+      <span className="text-[15px] leading-snug"><strong className="font-display font-semibold block">¿Dudas?</strong>Escríbenos por WhatsApp</span>
+      <span aria-hidden className="ml-auto">→</span>
+    </a>
   );
 }
 

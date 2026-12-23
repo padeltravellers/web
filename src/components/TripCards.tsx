@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { contact } from "@/data/content";
+import { WA_ICON } from "@/components/SocialIcons";
 
 // Plazas reales de cada salida, leídas en directo del Sheet "Reservas PT 2027" a través del Apps Script
 // (se actualizan solas en cada visita: en cuanto entra una reserva, la web la cuenta).
@@ -9,6 +11,11 @@ import Link from "next/link";
 // Sin endpoint (o si falla), las tarjetas se muestran sin contador.
 const ENDPOINT = process.env.NEXT_PUBLIC_BOOKING_ENDPOINT || "";
 const MAX = 12;
+
+// 2026-12-23 (Oriol): cada salida lleva su propio enlace de WhatsApp con el viaje ya escrito.
+const VIAJE: Record<string, string> = { BALI: "el viaje a Bali", IND: "el viaje Pádel e Indonesia", FIL: "el viaje Pádel y Filipinas" };
+const waTrip = (prefix: string, t: { range: string; label?: string }) =>
+  `${contact.whatsappLink}?text=${encodeURIComponent(`Hola! Me interesa ${VIAJE[prefix] ?? "el viaje"}${t.label ? ` (${t.label})` : ""}, del ${t.range.replace(/\s*–\s*/, " al ")} de 2027. ¿Me contáis más?`)}`;
 
 type Trip = { n: number; range: string; month: string; shared?: string; privada?: string; days?: number; label?: string; note?: string };
 type Plaza = { codigo: string; libres: number; estado: string };
@@ -153,9 +160,8 @@ export default function TripCards({
             {body}
           </div>
         ) : (
-          <Link
+          <div
             key={t.n}
-            href={hrefs?.[t.n] ?? `${bookHref}?viaje=${t.n}`}
             className={`${base} hover:-translate-y-0.5 ${
               urgent
                 ? "bg-pt-clay/5 border-pt-clay/30 hover:border-pt-clay hover:shadow-xl"
@@ -164,8 +170,19 @@ export default function TripCards({
                 : "bg-white border-pt-green/10 hover:border-pt-green hover:shadow-xl"
             }`}
           >
+            {/* El enlace a la reserva cubre toda la tarjeta; el de WhatsApp queda por encima */}
+            <Link href={hrefs?.[t.n] ?? `${bookHref}?viaje=${t.n}`} aria-label={`Reservar Viaje ${t.label ?? t.n}, ${t.range}`} className="absolute inset-0 z-[1] rounded-2xl" />
             {body}
-          </Link>
+            <a
+              href={waTrip(prefix, t)}
+              target="_blank"
+              rel="noopener"
+              className="relative z-[2] -mx-5 -mb-5 mt-5 flex items-center justify-center gap-2 border-t border-pt-green/10 rounded-b-2xl px-3 py-3 font-display font-semibold text-sm text-pt-green hover:bg-pt-green-pale/60 transition-colors"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="text-[#1fa855]"><path d={WA_ICON} /></svg>
+              Preguntar por WhatsApp
+            </a>
+          </div>
         );
       })}
     </div>

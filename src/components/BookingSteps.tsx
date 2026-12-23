@@ -55,8 +55,7 @@ export default function BookingSteps({ dest, salidas, heading = "h2", payments =
       <div className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-pt-clay/20 blur-3xl" aria-hidden />
       <div className="relative max-w-6xl mx-auto">
         <div className="text-center mb-10 md:mb-24">
-          <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-cream/80">Cómo reservar</p>
-          <H className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 leading-[1.05] text-balance">
+          <H className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-balance">
             Reserva tu plaza, <span className="accent text-pt-cream">en cuatro pasos</span>
           </H>
         </div>

@@ -130,6 +130,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, siteJsonLd]) }}
         />
+        {/* 2026-12-23: los enlaces que manda la asistente de WhatsApp llevan «?m=1» (corto). Aquí se convierte en la
+            etiqueta que entienden GA y nuestra medición, antes de que se carguen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var q=new URLSearchParams(location.search);if(q.get('m')!=='1')return;q.delete('m');q.set('utm_source','asistente');q.set('utm_medium','whatsapp');history.replaceState(history.state,'',location.pathname+'?'+q.toString()+location.hash)}catch(e){}})();`,
+          }}
+        />
         {/* Google Analytics 4 + Meta Pixel con consentimiento (2026-11-19). Sin aceptar cookies:
             GA en Consent Mode (sin cookies) y el píxel de Meta ni se carga. Ver src/lib/track.ts */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLNXCY4BM8" />
@@ -300,7 +307,12 @@ export default function RootLayout({
         />
         {/* Medición de visitas propia (Oryx, 2026-12-03): sin cookies ni datos personales, cuenta también a quien
             rechaza las cookies. Script y datos en el worker oryx-website (src/analytics.js, OA_CROSS_SITES). */}
-        <script defer src="https://oryxtechnologysolutions.com/_a/oa.js?x=1&v=2" />
+        {/* 2026-12-23: solo se carga cuando la página se ve de verdad (el buscador precarga páginas que nadie abre). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document,ok=0;function go(){if(ok||d.prerendering||d.visibilityState!=='visible')return;ok=1;var s=d.createElement('script');s.async=true;s.src='https://oryxtechnologysolutions.com/_a/oa.js?x=1&v=2';d.head.appendChild(s)}d.addEventListener('visibilitychange',go);d.addEventListener('prerenderingchange',go);go()})();`,
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col bg-white text-pt-ink">
         {children}

@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import TripCards from "@/components/TripCards";
+import StickyMobileCta from "@/components/StickyMobileCta";
 import BookingSteps from "@/components/BookingSteps";
 import GoogleReviews, { RatingSummary } from "@/components/GoogleReviews";
 import { contact } from "@/data/content";
@@ -571,6 +572,7 @@ export default function IndonesiaPage() {
           </div>
         </section>
       </main>
+      <StickyMobileCta price={getDestination("indonesia")!.basePrice} dest="indonesia" />
       <Footer />
     </>
   );

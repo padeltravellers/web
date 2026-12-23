@@ -66,8 +66,13 @@ export default function Cookies() {
             <td><a href="https://www.facebook.com/about/privacy" target="_blank" rel="noreferrer">Política Meta</a></td>
           </tr>
           <tr>
+            <td>Reserva a medias (almacenamiento de tu navegador)</td>
+            <td>Recordar el viaje que has elegido (30 días) y tu nombre, email, teléfono, ciudad y nivel de pádel (hasta que cierras la pestaña), para que no tengas que volver a empezar. Se queda en tu dispositivo y se borra al reservar. No guarda tu documento, fecha de nacimiento, datos de salud ni contacto de emergencia.</td>
+            <td>—</td>
+          </tr>
+          <tr>
             <td>Medición de visitas propia (sin cookies)</td>
-            <td>Contar las visitas de forma agregada (páginas vistas, de dónde llegan, tipo de dispositivo). No usa cookies ni guarda tu IP ni ningún dato que te identifique; la presta Oryx Technology Solutions como encargado del tratamiento. Respeta la opción «No rastrear» de tu navegador.</td>
+            <td>Contar las visitas de forma agregada (páginas vistas, pasos de la reserva, de dónde llegan, tipo de dispositivo). No usa cookies ni guarda tu IP ni ningún dato que te identifique; la presta Oryx Technology Solutions como encargado del tratamiento. Respeta la opción «No rastrear» de tu navegador.</td>
             <td>—</td>
           </tr>
         </tbody>

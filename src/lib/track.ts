@@ -53,3 +53,21 @@ export function track(event: string, params: Params = {}): string {
   } catch {}
   return id;
 }
+
+/** 2026-12-23: pasos de la reserva en nuestra medición propia (Oryx, sin cookies ni datos personales) y en GA4.
+ * El script oa.js no ve los pasos porque la URL no cambia. Se guarda solo la etiqueta del paso. */
+export function trackStep(label: string, params: Params = {}): void {
+  if (typeof window === "undefined") return;
+  try {
+    (window as TrackWindow).gtag?.("event", "booking_step", { step: label, ...params });
+  } catch {}
+  try {
+    if (navigator.doNotTrack === "1" || !navigator.sendBeacon) return;
+    let int = 0;
+    try {
+      int = localStorage.getItem("oa_int") === "1" ? 1 : 0;
+    } catch {}
+    const page = window.location.pathname.replace(/(.)\/$/, "$1");
+    navigator.sendBeacon("https://oryxtechnologysolutions.com/_a/t", new Blob([JSON.stringify({ page, type: "section", label, lang: "es", int })], { type: "text/plain" }));
+  } catch {}
+}

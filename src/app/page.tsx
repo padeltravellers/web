@@ -121,7 +121,7 @@ export default function Home() {
         {/* STATS — compacto */}
         <section className="bg-pt-cream py-12 lg:py-12 px-6 lg:px-12">
           <div className="max-w-5xl mx-auto text-center">
-            <div className="grid grid-cols-3 items-end gap-4 md:gap-8 divide-x divide-pt-green/25">
+            <div className="grid grid-cols-3 items-stretch gap-4 md:gap-8 divide-x divide-pt-green/25">
               {ptStats.map((s) => (
                 <div key={s.label} className="px-1 md:px-4">
                   <div className="flex items-start justify-center text-pt-green">
@@ -141,51 +141,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ¿Qué es Padel Travellers? */}
-        <section className="px-6 lg:px-12 py-10 lg:py-10 max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-5">
-              <p className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay mb-3">¿Qué es Padel Travellers?</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-pt-green mb-8">
-                Viajes que combinan
-                <br />
-                <span className="accent text-pt-clay">pádel y aventura</span>
-              </h2>
-              <p className="text-pt-muted text-lg leading-relaxed mb-5">
-                Padel Travellers nació como la unión de dos pasiones: viajar y el pádel. Diseñamos viajes en
-                grupo a destinos que conocemos bien, donde se combinan pista, cultura y descubrimiento.
-              </p>
-              <p className="text-pt-muted text-lg leading-relaxed mb-5">
-                Somos viajeros, jugadores y apasionados de los sitios que elegimos. Nuestra misión es abrir
-                esas puertas al resto del mundo, vivir cada destino como locales: enseñar los rincones que nos
-                inspiran, colaborar con proveedores de la zona y respetar la cultura del lugar.
-              </p>
-              <p className="text-pt-muted text-lg leading-relaxed mb-8">
-                Aquí no importa si vienes acompañado o solo, si llevas años jugando al pádel o si acabas de
-                empezar. Lo único que necesitas son ganas de vivir la aventura.
-              </p>
-              <Link href="/sobre" className="inline-flex items-center gap-2 font-display font-medium text-base text-pt-green hover:gap-3 transition-all">
-                Conoce el equipo y la historia
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-            <div className="lg:col-span-7 grid gap-3 lg:gap-4">
-              <div className="aspect-[16/9] relative rounded-2xl overflow-hidden">
-                <Img src="/photos/bali/entrenos/3.jpg" alt="Grupo de Padel Travellers en la pista de Bali Padel Academy" fill className="object-cover" sizes="(max-width:1024px) 100vw, 55vw" />
-              </div>
-              <div className="aspect-[16/9] relative rounded-2xl overflow-hidden">
-                <Img src="/photos/bali/ubud-norte/1.jpg" alt="Terrazas de arroz con palmeras en el norte de Ubud" fill className="object-cover" sizes="(max-width:1024px) 100vw, 55vw" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* DESTINOS */}
+        {/* DESTINOS — 2026-12-23: justo después de las cifras (solo la mitad de las visitas llegaba a verlos) */}
         <section id="destinos" className="bg-pt-cream/50 py-10 lg:py-10 px-6 lg:px-12">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">Viajes</span>
-              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 leading-[1.05] text-pt-green">
+              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-pt-green">
                 Nuestros destinos
               </h2>
             </div>
@@ -226,11 +186,48 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ¿Qué es Padel Travellers? */}
+        <section className="px-6 lg:px-12 py-10 lg:py-10 max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-5">
+              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-pt-green mb-8">
+                Viajes que combinan
+                <br />
+                <span className="accent text-pt-clay">pádel y aventura</span>
+              </h2>
+              <p className="text-pt-muted text-lg leading-relaxed mb-5">
+                Padel Travellers nació como la unión de dos pasiones: viajar y el pádel. Diseñamos viajes en
+                grupo a destinos que conocemos bien, donde se combinan pista, cultura y descubrimiento.
+              </p>
+              <p className="text-pt-muted text-lg leading-relaxed mb-5">
+                Somos viajeros, jugadores y apasionados de los sitios que elegimos. Nuestra misión es abrir
+                esas puertas al resto del mundo, vivir cada destino como locales: enseñar los rincones que nos
+                inspiran, colaborar con proveedores de la zona y respetar la cultura del lugar.
+              </p>
+              <p className="text-pt-muted text-lg leading-relaxed mb-8">
+                Aquí no importa si vienes acompañado o solo, si llevas años jugando al pádel o si acabas de
+                empezar. Lo único que necesitas son ganas de vivir la aventura.
+              </p>
+              <Link href="/sobre" className="inline-flex items-center gap-2 font-display font-medium text-base text-pt-green hover:gap-3 transition-all">
+                Conoce el equipo y la historia
+                <span aria-hidden>→</span>
+              </Link>
+            </div>
+            <div className="lg:col-span-7 grid gap-3 lg:gap-4">
+              <div className="aspect-[16/9] relative rounded-2xl overflow-hidden">
+                <Img src="/photos/bali/entrenos/3.jpg" alt="Grupo de Padel Travellers en la pista de Bali Padel Academy" fill className="object-cover" sizes="(max-width:1024px) 100vw, 55vw" />
+              </div>
+              <div className="aspect-[16/9] relative rounded-2xl overflow-hidden">
+                <Img src="/photos/bali/ubud-norte/1.jpg" alt="Terrazas de arroz con palmeras en el norte de Ubud" fill className="object-cover" sizes="(max-width:1024px) 100vw, 55vw" />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ¿POR QUÉ PADEL TRAVELLERS? — 5 pilares en zigzag con mosaico de fotos */}
         <section className="py-12 lg:py-16 px-6 lg:px-12 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-            <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">¿Por qué Padel Travellers?</span>
-            <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 leading-[1.05] text-pt-green">
+            <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-pt-green">
               Cinco cosas
               <br />
               <span className="accent text-pt-clay">que nos hacen diferentes</span>
@@ -270,8 +267,7 @@ export default function Home() {
         <section className="py-10 lg:py-10 px-6 lg:px-12">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-10">
-              <span className="font-display uppercase tracking-[0.12em] text-base md:text-lg font-semibold text-pt-clay">Reseñas</span>
-              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl mt-2 text-pt-green leading-[1.05]">
+              <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-pt-green leading-[1.05]">
                 Lo que dicen
                 <br />
                 <span className="accent text-pt-clay">nuestros viajeros</span>
